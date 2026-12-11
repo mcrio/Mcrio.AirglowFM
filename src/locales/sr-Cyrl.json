@@ -187,7 +187,6 @@
     "title": "О апликацији",
     "version": "Верзија {version}",
     "publisher": "Издавач",
-    "developedBy": "Развио",
     "website": "Веб-сајт",
     "support": "Подршка",
     "email": "Пошаљи имејл на {address}",
@@ -195,7 +194,6 @@
     "stationDirectoryText": "Станице долазе из Radio Browser-а, бесплатног именика заједнице који није повезан са Airglow FM-ом.",
     "licenses": "Лиценце отвореног кода",
     "llmCredit": "Настало уз помоћ LLM-а, који је неуморно куцао и није тражио ни кафу ни заслуге.",
-    "mitLicense": "MIT лиценца",
     "openFailed": "Линк није могао да се отвори: {error}"
   },
   "licenses": {

@@ -6,7 +6,7 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 
 ## [1.0.0] - 2026-12-11
 
-First public release.
+First public release, under the Mozilla Public License 2.0.
 
 ### Player
 

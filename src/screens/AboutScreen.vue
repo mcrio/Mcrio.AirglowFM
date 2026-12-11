@@ -44,13 +44,12 @@ async function open(url: string) {
         :style="{ background: 'var(--ag-surface)', borderColor: 'var(--ag-surface-border)' }"
         :aria-label="t('about.publisher')"
       >
-        <div class="flex h-[42px] items-center justify-between gap-4 border-b border-divider">
+        <div class="flex min-h-[42px] items-center justify-between gap-4 border-b border-divider py-2">
           <span class="shrink-0 text-muted">{{ t("about.publisher") }}</span>
-          <span class="min-w-0 truncate font-semibold">{{ about.publisher }}</span>
-        </div>
-        <div v-if="about.developer" class="flex h-[42px] items-center justify-between gap-4 border-b border-divider">
-          <span class="shrink-0 text-muted">{{ t("about.developedBy") }}</span>
-          <span class="min-w-0 truncate font-semibold">{{ about.developer }}</span>
+          <span class="flex min-w-0 flex-col items-end">
+            <span class="max-w-full truncate font-semibold">{{ about.publisher }}</span>
+            <span v-if="about.developer" class="max-w-full truncate text-muted">{{ about.developer }}</span>
+          </span>
         </div>
         <div class="flex h-[42px] items-center justify-between gap-4 border-b border-divider">
           <span class="shrink-0 text-muted">{{ t("about.website") }}</span>
@@ -98,7 +97,7 @@ async function open(url: string) {
 
       <p class="m-0 mt-auto px-1 text-center text-xs leading-relaxed text-muted">
         {{ t("about.llmCredit") }}<br />
-        © {{ about.copyrightYear }} {{ about.copyrightHolders }} · {{ t("about.mitLicense") }}
+        © {{ about.copyrightYear }} {{ about.copyrightHolders }} · {{ about.license }}
       </p>
       <p v-if="error" class="m-0 px-1 text-center text-xs text-favorite" aria-live="polite">{{ error }}</p>
     </div>

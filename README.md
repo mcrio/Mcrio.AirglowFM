@@ -94,8 +94,16 @@ the Flatpak offline sources (`scripts/flatpak-sources.sh`).
 
 ## License
 
-Airglow FM is free software under the [MIT License](LICENSE),
-© 2026 Nikola Josipović and TRI Media.
+Copyright © 2026 Nikola Josipović and TRI Media.
+
+Airglow FM is free software under the [Mozilla Public License 2.0](LICENSE):
+
+> This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy
+> of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+In short: you may use, share and build on Airglow FM, also inside other products, but if you
+distribute a modified version of its files, those files stay under the MPL and their source must
+be available.
 
 It includes the Fraunhofer FDK AAC decoder, which has its own license and grants no patent
 rights; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Because of it, Airglow FM must not
