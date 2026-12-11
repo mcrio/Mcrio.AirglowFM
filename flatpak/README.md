@@ -11,7 +11,7 @@ Wayland app id is still the binary name `airglow-fm`; the desktop file matches i
 | `cargo-sources.json`, `node-sources.json` | Every crate and npm package, so the build runs offline. Generated. |
 | `rs.trimedia.apps.airglow_fm.metainfo.xml` | AppStream: store text, screenshots, releases. |
 | `rs.trimedia.apps.airglow_fm.desktop` | Launcher entry. |
-| `screenshots/` | Store screenshots (the 400 × 720 window at 2×), served from GitHub. |
+| `../docs/screenshots/` | Store screenshots (the window at 2×, dark and light), served from GitHub. |
 
 ## How the build works
 

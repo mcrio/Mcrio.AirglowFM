@@ -4,12 +4,13 @@ A small, fast internet radio player for Linux, Windows and macOS. Search tens of
 stations from the community [Radio Browser](https://www.radio-browser.info/) directory, browse by
 genre, country and language, and keep your favorites one click away.
 
-<p align="center">
-  <img src="flatpak/screenshots/1-player-dark.png" width="200" alt="Player, dark theme" />
-  <img src="flatpak/screenshots/2-browse-light.png" width="200" alt="Browse, light theme" />
-  <img src="flatpak/screenshots/3-equalizer-dark.png" width="200" alt="Equalizer, dark theme" />
-  <img src="flatpak/screenshots/4-about-dark.png" width="200" alt="About, dark theme" />
-</p>
+| | Player | Browse | Equalizer | About |
+| --- | :---: | :---: | :---: | :---: |
+| **Dark** | <img src="docs/screenshots/player-dark.png" width="190" alt="Player, dark theme" /> | <img src="docs/screenshots/browse-dark.png" width="190" alt="Browse, dark theme" /> | <img src="docs/screenshots/equalizer-dark.png" width="190" alt="Equalizer, dark theme" /> | <img src="docs/screenshots/about-dark.png" width="190" alt="About, dark theme" /> |
+| **Light** | <img src="docs/screenshots/player-light.png" width="190" alt="Player, light theme" /> | <img src="docs/screenshots/browse-light.png" width="190" alt="Browse, light theme" /> | <img src="docs/screenshots/equalizer-light.png" width="190" alt="Equalizer, light theme" /> | <img src="docs/screenshots/about-light.png" width="190" alt="About, light theme" /> |
+
+The theme follows your system; the sun/moon button switches it. Screenshots show the Linux build
+with its Glow title bar; Windows and macOS use the native title bar. Station names are sample data.
 
 ## Features
 

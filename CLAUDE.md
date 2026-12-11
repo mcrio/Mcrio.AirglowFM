@@ -47,7 +47,8 @@ src-tauri/src/
   audio/                  playback engine (see below)
   radio_browser/          API client, mirror failover (servers.rs), models
 src-tauri/tests/fixtures/ short MP3 / AAC / Vorbis tones for the pipeline tests
-flatpak/                  Flathub manifest, metainfo, desktop file, screenshots (see flatpak/README.md)
+flatpak/                  Flathub manifest, metainfo, desktop file, offline sources (see flatpak/README.md)
+docs/screenshots/         README and Flathub screenshots, every main screen in dark and light (800 × 1504)
 scripts/                  gen-licenses.mjs, flatpak-sources.sh, linux-dev-desktop-entry.sh
 ```
 
