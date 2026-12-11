@@ -3,7 +3,16 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { writeText } from "@tauri-apps/plugin-clipboard-manager";
 import { openUrl } from "@tauri-apps/plugin-opener";
-import type { Category, EqSettings, PlayerEvent, SearchQuery, Station, TrayInfo } from "./types";
+import type {
+  Category,
+  EqSettings,
+  MediaCommand,
+  MediaInfo,
+  PlayerEvent,
+  SearchQuery,
+  Station,
+  TrayInfo,
+} from "./types";
 
 export const api = {
   playStation: (station: Pick<Station, "stationuuid" | "url" | "url_resolved">) =>
@@ -28,6 +37,8 @@ export const api = {
   /** The OS's preferred UI languages (BCP 47), most preferred first. */
   systemLocales: () => invoke<string[]>("system_locales"),
   setTrayInfo: (info: TrayInfo) => invoke<void>("set_tray_info", { info }),
+  /** What the system media controls show (MPRIS, Windows media flyout, macOS Now Playing). */
+  setMediaInfo: (info: MediaInfo) => invoke<void>("set_media_info", { info }),
   /** The "close to tray" setting the backend uses now (its platform default before the UI sets it). */
   closeToTray: () => invoke<boolean>("close_to_tray"),
   setCloseToTray: (on: boolean) => invoke<void>("set_close_to_tray", { on }),
@@ -36,6 +47,11 @@ export const api = {
 /** Play/Stop picked in the tray menu. */
 export function onTrayTogglePlay(handler: () => void): Promise<UnlistenFn> {
   return listen("tray://toggle-play", () => handler());
+}
+
+/** A media key or the system media controls asked for play, pause, play/pause or stop. */
+export function onMediaCommand(handler: (command: MediaCommand) => void): Promise<UnlistenFn> {
+  return listen<MediaCommand>("media://command", (e) => handler(e.payload));
 }
 
 export function onPlayerEvent(handler: (e: PlayerEvent) => void): Promise<UnlistenFn> {

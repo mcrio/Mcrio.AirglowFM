@@ -37,7 +37,8 @@ src/                      Vue UI
                           WaveBars, EqSlider, AppIcon, LanguagePicker (self-contained list, used by the Language screen)
   stores/                 Pinia: player (playback + volume + EQ), library (favorites, recents), theme,
                           browse (search, genre/country/language picks, Filters options), language,
-                          tray (sends the tray menu's text, "Close to tray" setting)
+                          tray (sends the tray menu's text, "Close to tray" setting),
+                          mediaControls (sends what the system media controls show, handles media keys)
   i18n/index.ts           vue-i18n setup, LANGUAGES (endonyms, sorted), matchLocale (OS tags → our locale)
   locales/*.json          UI strings; en.json is the source (see Translations below)
   lib/names.ts            country/language names in the UI language via Intl.DisplayNames
@@ -52,6 +53,8 @@ src-tauri/src/
   lib.rs                  app setup, plugins, managed state
   commands.rs             the whole invoke surface; keep commands thin
   tray.rs                 tray icon + menu (station, song, Play/Stop, Show/Hide, Quit), "close to tray"
+  media_controls/         system media controls + media keys: mpris.rs (Linux, zbus), windows.rs (SMTC),
+                          macos.rs (Now Playing)
   audio/                  playback engine (see below)
   radio_browser/          API client, mirror failover (servers.rs), models
 src-tauri/tests/fixtures/ short MP3 / AAC / Vorbis tones for the pipeline tests
@@ -185,6 +188,15 @@ Linux the tray image is written to the app cache folder so the host can read it 
 the Flatpak builds libayatana-appindicator from `flatpak/modules/` (copied from Flathub's
 shared-modules) and talks to `org.kde.StatusNotifierWatcher`. On macOS a Dock click reopens the
 window.
+
+Media keys and system media controls: `media_controls/` shows what the UI sends (`set_media_info`:
+station, song, state text, logo URL, playing/paused/stopped) in MPRIS (Linux), SMTC (Windows, tied
+to the main window's HWND) and Now Playing (macOS), and sends Play, Pause, Toggle and Stop back as
+`media://command`; Pause stops (a live stream can't pause). A picked station that isn't playing is
+reported as paused, so the Play key resumes it. Next, previous and seeking are off. No keyboard
+shortcuts in the app (Nikola's call): media keys come only through these system controls. The MPRIS
+name is `org.mpris.MediaPlayer2.<FLATPAK_ID>` in Flatpak (owned without extra finish-args) and
+`org.mpris.MediaPlayer2.airglow_fm` elsewhere. Windows and macOS work on the main thread only.
 
 Linux builds need `libasound2-dev` plus the Tauri WebKitGTK packages (see README).
 Building on Windows/macOS needs a C++ toolchain for FDK AAC.

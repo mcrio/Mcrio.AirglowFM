@@ -27,6 +27,7 @@ finish-args:
   # Tray icon (StatusNotifierItem). The icon image is written to the app's cache folder, which
   # the host can read, so no extra filesystem access is needed.
   - --talk-name=org.kde.StatusNotifierWatcher
+  # Media controls (MPRIS) need no entry: the app may own org.mpris.MediaPlayer2.<app id> by default.
 
 modules:
   # The tray icon loads libayatana-appindicator at runtime; the GNOME runtime doesn't ship it.

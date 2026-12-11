@@ -72,3 +72,17 @@ export interface TrayInfo {
   playing: boolean;
   labels: { play: string; stop: string; show: string; hide: string; quit: string };
 }
+
+/** Mirrors `media_controls::MediaInfo`: what the system media controls show, in the UI language. */
+export interface MediaInfo {
+  station: string | null;
+  song: string | null;
+  /** Shown under the station when there is no song: "Connecting…", "Live", ... */
+  status: string | null;
+  artUrl: string | null;
+  /** "playing" covers connecting and reconnecting; "paused" is a picked station that isn't playing. */
+  playback: "stopped" | "paused" | "playing";
+}
+
+/** A media key or system media control (`media://command`). */
+export type MediaCommand = "play" | "pause" | "toggle" | "stop";

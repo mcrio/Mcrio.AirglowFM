@@ -16,6 +16,7 @@ import { useBrowseStore } from "./stores/browse";
 import { useLibraryStore } from "./stores/library";
 import { usePlayerStore } from "./stores/player";
 import { useThemeStore } from "./stores/theme";
+import { useMediaControlsStore } from "./stores/mediaControls";
 import { useTrayStore } from "./stores/tray";
 
 /** The design's five screens plus Settings, Language, About and Licenses, in a 400-wide window: a plain
@@ -47,7 +48,7 @@ onMounted(async () => {
   customTitleBar.value = !(await getCurrentWindow().isDecorated());
   await Promise.all([theme.load(), library.load(), browse.load()]);
   await player.init();
-  await useTrayStore().init();
+  await Promise.all([useTrayStore().init(), useMediaControlsStore().init()]);
 });
 
 function navigate(to: Screen) {

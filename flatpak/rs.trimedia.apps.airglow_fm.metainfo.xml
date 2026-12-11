@@ -252,6 +252,11 @@
   </languages>
 
   <releases>
+    <release version="1.1.0" date="2026-12-11">
+      <description>
+        <p>Media keys and the desktop's media controls: see the station and song in the panel and on the lock screen, and play or stop from there or with the media keys.</p>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-12-11">
       <description>
         <p>First release.</p>
