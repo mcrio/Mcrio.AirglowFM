@@ -34,7 +34,7 @@ async function open(url: string) {
       <span class="size-11 shrink-0" />
     </header>
 
-    <div class="flex min-h-0 grow flex-col gap-4 overflow-y-auto">
+    <div class="flex min-h-0 grow flex-col gap-4 scroll-list">
       <div class="flex flex-col items-center gap-0.5 text-center">
         <img :src="appIcon" alt="" width="80" height="80" class="mb-1.5 size-20" draggable="false" />
         <h1 class="m-0 text-2xl font-bold">{{ about.appName }}</h1>

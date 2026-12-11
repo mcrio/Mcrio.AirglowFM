@@ -19,7 +19,7 @@ const { t } = useI18n();
       <span class="size-11 shrink-0" />
     </header>
 
-    <div class="flex min-h-0 grow flex-col overflow-y-auto">
+    <div class="flex min-h-0 grow flex-col scroll-list">
       <LanguagePicker class="shrink-0" @picked="emit('back')" />
     </div>
 

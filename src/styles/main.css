@@ -129,6 +129,37 @@
   }
 }
 
+/* Slim Glow scrollbars. Styling them also turns WebKitGTK's and macOS's overlay scrollbars, which
+   widen over the content on hover, into classic ones that sit in their own 12 px gutter. */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  min-height: 40px;
+  border: 4px solid transparent;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--ag-muted) 40%, transparent);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  border-width: 3px;
+  background-color: var(--ag-accent);
+}
+
+/* A vertical list whose scrollbar gutter sits in the screen's right padding, so the bar never covers
+   the play buttons and the rows stay aligned with the header. The gutter is always there (an empty
+   track is invisible), so nothing shifts when a list grows long enough to scroll. */
+@utility scroll-list {
+  overflow-y: scroll;
+  margin-right: -12px;
+}
+
 /* Sideways chip rows scroll by wheel or drag; the bar would eat into the 34 px row. */
 @utility no-scrollbar {
   scrollbar-width: none;

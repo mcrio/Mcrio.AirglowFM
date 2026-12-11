@@ -69,7 +69,18 @@
     "sort": "並び順：{order}",
     "searching": "検索中",
     "noStations": "局が見つかりません。",
-    "showMore": "さらに表示"
+    "showMore": "さらに表示",
+    "allGenres": "すべてのジャンル",
+    "allCountries": "すべての国",
+    "allLanguages": "すべての言語",
+    "filterGenres": "ジャンルを入力…",
+    "filterCountries": "国を入力…",
+    "filterLanguages": "言語を入力…",
+    "suggested": "おすすめ",
+    "yourCountry": "あなたの国",
+    "yourLanguage": "あなたの言語",
+    "noMatch": "「{query}」に一致するものはありません。",
+    "stationCount": "{n} 局"
   },
   "filters": {
     "title": "フィルター",

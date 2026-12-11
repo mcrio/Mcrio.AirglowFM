@@ -32,6 +32,7 @@ src/                      Vue UI
   App.vue                 screen switch (no router; 5 design screens + About, Licenses, Language; Browse kept alive)
   screens/                one component per design screen, plus About, Licenses and Language (reached from About)
   components/             StationTile (logo + initials fallback), StationRow, NowPlayingBar, ToggleSwitch,
+                          CategoryPicker (Browse "All countries/…" list),
                           WaveBars, EqSlider, AppIcon, LanguagePicker (self-contained; can move to a Settings screen)
   stores/                 Pinia: player (playback + volume + EQ), library (favorites, recents), theme,
                           browse (search, genre/country/language picks, Filters options), language
@@ -107,7 +108,7 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
 - Accessibility as in the design: real `<button>`s, `aria-label` on icon-only buttons,
   44 px touch targets.
 - Persist user data only through `lib/persist.ts`. Saved settings: theme, language, volume, muted,
-  equalizer, filters, lastStation (settings.json); favorites, recents (library.json). The store plugin
+  equalizer, filters, lastStation, recentPicks (settings.json); favorites, recents (library.json). The store plugin
   saves 300 ms after a change and again on exit.
 
 ## Translations

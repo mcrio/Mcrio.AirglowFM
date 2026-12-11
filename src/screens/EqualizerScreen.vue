@@ -40,7 +40,7 @@ function reset() {
       />
     </header>
 
-    <div class="-mx-5 flex min-h-0 grow flex-col gap-4 overflow-y-auto px-5">
+    <div class="scroll-list -ml-5 flex min-h-0 grow flex-col gap-4 pl-5">
       <div class="flex shrink-0 flex-wrap gap-2" role="group" :aria-label="t('equalizer.presets')">
         <button
           v-for="p in EQ_PRESETS"

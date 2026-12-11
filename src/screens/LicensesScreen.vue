@@ -80,7 +80,7 @@ async function openRepo(url: string) {
       {{ failed ? t("licenses.loadFailed") : t("common.loading") }}
     </div>
 
-    <ul v-else class="m-0 -mt-1 flex min-h-0 grow list-none flex-col gap-1 overflow-y-auto p-0">
+    <ul v-else class="m-0 -mt-1 flex min-h-0 grow list-none flex-col gap-1 scroll-list p-0">
       <li v-for="p in packages" :key="keyOf(p)" class="flex flex-col">
         <button
           class="flex min-h-11 w-full items-center gap-3 rounded-[14px] px-3 py-1.5 text-left text-fg"

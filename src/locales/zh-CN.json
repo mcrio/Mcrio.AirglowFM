@@ -69,7 +69,18 @@
     "sort": "排序：{order}",
     "searching": "正在搜索",
     "noStations": "未找到电台。",
-    "showMore": "显示更多"
+    "showMore": "显示更多",
+    "allGenres": "全部流派",
+    "allCountries": "全部国家/地区",
+    "allLanguages": "全部语言",
+    "filterGenres": "输入流派…",
+    "filterCountries": "输入国家/地区…",
+    "filterLanguages": "输入语言…",
+    "suggested": "推荐",
+    "yourCountry": "你的国家/地区",
+    "yourLanguage": "你的语言",
+    "noMatch": "没有与“{query}”匹配的结果。",
+    "stationCount": "{n} 个电台"
   },
   "filters": {
     "title": "筛选",
