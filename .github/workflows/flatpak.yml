@@ -34,7 +34,7 @@ jobs:
       - name: Install Flatpak and the build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y flatpak dbus-daemon
+          sudo apt-get install -y flatpak dbus-daemon ostree
           flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
           flatpak install --user -y --noninteractive flathub org.flatpak.Builder \
             org.gnome.Platform//51 org.gnome.Sdk//51 \
@@ -44,7 +44,12 @@ jobs:
         working-directory: flatpak
         run: |
           dbus-run-session flatpak run org.flatpak.Builder --user --disable-rofiles-fuse \
+            --mirror-screenshots-url=https://dl.flathub.org/media/ \
             --force-clean --repo=repo build-dir rs.trimedia.apps.airglow_fm.yml
+          # Commit the mirrored screenshots like Flathub does, so the repo lint can check them.
+          if [ -d build-dir/files/share/app-info/media ]; then
+            ostree commit --repo=repo --canonical-permissions --branch=screenshots/x86_64 build-dir/files/share/app-info/media
+          fi
           flatpak build-bundle repo airglow-fm.flatpak rs.trimedia.apps.airglow_fm
 
       # Both lints check that the repository, issue tracker and screenshot URLs resolve, which
