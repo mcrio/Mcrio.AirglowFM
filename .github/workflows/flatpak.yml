@@ -44,23 +44,24 @@ jobs:
         working-directory: flatpak
         run: |
           dbus-run-session flatpak run org.flatpak.Builder --user --disable-rofiles-fuse \
-            --mirror-screenshots-url=https://dl.flathub.org/media/ \
+            --mirror-screenshots-url=https://dl.flathub.org/media --compose-url-policy=full \
             --force-clean --repo=repo build-dir rs.trimedia.apps.airglow_fm.yml
-          # Commit the mirrored screenshots like Flathub does, so the repo lint can check them.
+          # Mirror screenshots and remote icons the way Flathub's builder does: --compose-url-policy=full
+          # writes absolute dl.flathub.org/media URLs into the catalog (the default writes partial ones
+          # plus a media_baseurl, which the repo lint reports as external screenshot URLs and unmirrored
+          # icons). Then commit the mirrored media like Flathub does, so the repo lint can check them.
           if [ -d build-dir/files/share/app-info/media ]; then
             ostree commit --repo=repo --canonical-permissions --branch=screenshots/x86_64 build-dir/files/share/app-info/media
           fi
           flatpak build-bundle repo airglow-fm.flatpak rs.trimedia.apps.airglow_fm
 
       # Both lints check that the repository, issue tracker and screenshot URLs resolve, which
-      # they can't while the repository is private. They become blocking once it is public.
+      # they can only do while the repository is public.
       - name: Lint metainfo
-        continue-on-error: ${{ github.event.repository.private }}
         working-directory: flatpak
         run: dbus-run-session flatpak run --command=flatpak-builder-lint org.flatpak.Builder appstream rs.trimedia.apps.airglow_fm.metainfo.xml
 
       - name: Lint built repo
-        continue-on-error: ${{ github.event.repository.private }}
         working-directory: flatpak
         run: dbus-run-session flatpak run --command=flatpak-builder-lint org.flatpak.Builder repo repo
 
