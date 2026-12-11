@@ -20,8 +20,6 @@
   "player": {
     "browse": "Esplora",
     "searchStations": "Cerca stazioni",
-    "lightTheme": "Passa al tema chiaro",
-    "darkTheme": "Passa al tema scuro",
     "equalizerOn": "Equalizzatore (attivo)",
     "equalizerOff": "Equalizzatore (disattivato)",
     "stationDetails": "Dettagli della stazione",
@@ -35,8 +33,7 @@
     "muted": "Muto",
     "volume": "Volume",
     "favorites": "Preferiti",
-    "favoritesEmpty": "Tocca il cuore di una stazione per tenerla qui.",
-    "about": "Informazioni su Airglow FM"
+    "favoritesEmpty": "Tocca il cuore di una stazione per tenerla qui."
   },
   "nowPlaying": {
     "openPlayer": "Apri il player",
@@ -144,6 +141,14 @@
     "title": "Lingua",
     "system": "Lingua di sistema",
     "systemHint": "Ora: {language}"
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "theme": "Tema",
+    "system": "Sistema",
+    "light": "Chiaro",
+    "dark": "Scuro",
+    "about": "Informazioni su Airglow FM"
   },
   "errors": {
     "radioBrowser": "L’elenco delle stazioni non risponde",

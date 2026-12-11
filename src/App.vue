@@ -7,6 +7,7 @@ import FiltersScreen from "./screens/FiltersScreen.vue";
 import LanguageScreen from "./screens/LanguageScreen.vue";
 import LicensesScreen from "./screens/LicensesScreen.vue";
 import PlayerScreen from "./screens/PlayerScreen.vue";
+import SettingsScreen from "./screens/SettingsScreen.vue";
 import StationScreen from "./screens/StationScreen.vue";
 import TitleBar from "./components/TitleBar.vue";
 import { getCurrentWindow } from "@tauri-apps/api/window";
@@ -16,10 +17,19 @@ import { useLibraryStore } from "./stores/library";
 import { usePlayerStore } from "./stores/player";
 import { useThemeStore } from "./stores/theme";
 
-/** The design's five screens plus Language, About and Licenses, in a 400-wide window: a plain
+/** The design's five screens plus Settings, Language, About and Licenses, in a 400-wide window: a plain
  *  switch, no router. Browse is kept alive so its results and scroll position survive a trip to
  *  Filters or Station details. */
-type Screen = "player" | "browse" | "filters" | "equalizer" | "station" | "language" | "about" | "licenses";
+type Screen =
+  | "player"
+  | "browse"
+  | "filters"
+  | "equalizer"
+  | "station"
+  | "settings"
+  | "language"
+  | "about"
+  | "licenses";
 const screen = ref<Screen>("player");
 /** Our own title bar where the window has no native one (Linux, see TitleBar.vue). */
 const customTitleBar = ref(false);
@@ -70,7 +80,8 @@ function openStation(s: Station) {
         <BrowseScreen v-if="screen === 'browse'" @navigate="navigate" @open="openStation" />
         <FiltersScreen v-else-if="screen === 'filters'" @navigate="navigate" />
         <EqualizerScreen v-else-if="screen === 'equalizer'" @navigate="navigate" />
-        <LanguageScreen v-else-if="screen === 'language'" @back="screen = 'about'" @navigate="navigate" />
+        <SettingsScreen v-else-if="screen === 'settings'" @back="screen = 'player'" @navigate="navigate" />
+        <LanguageScreen v-else-if="screen === 'language'" @back="screen = 'settings'" @navigate="navigate" />
         <StationScreen
           v-else-if="screen === 'station' && detail"
           :key="detail.stationuuid"
@@ -78,7 +89,7 @@ function openStation(s: Station) {
           @back="screen = detailFrom"
           @navigate="navigate"
         />
-        <AboutScreen v-else-if="screen === 'about'" @back="screen = 'player'" @navigate="navigate" />
+        <AboutScreen v-else-if="screen === 'about'" @back="screen = 'settings'" @navigate="navigate" />
         <LicensesScreen v-else-if="screen === 'licenses'" @back="screen = 'about'" />
         <PlayerScreen v-else @navigate="navigate" @open="openStation" />
       </KeepAlive>

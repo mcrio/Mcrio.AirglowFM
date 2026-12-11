@@ -20,8 +20,6 @@
   "player": {
     "browse": "Istraži",
     "searchStations": "Pretraži stanice",
-    "lightTheme": "Pređi na svetlu temu",
-    "darkTheme": "Pređi na tamnu temu",
     "equalizerOn": "Ekvilajzer (uključen)",
     "equalizerOff": "Ekvilajzer (isključen)",
     "stationDetails": "Detalji stanice",
@@ -35,8 +33,7 @@
     "muted": "Bez zvuka",
     "volume": "Jačina zvuka",
     "favorites": "Omiljene",
-    "favoritesEmpty": "Dodirni srce kod stanice da je sačuvaš ovde.",
-    "about": "O aplikaciji Airglow FM"
+    "favoritesEmpty": "Dodirni srce kod stanice da je sačuvaš ovde."
   },
   "nowPlaying": {
     "openPlayer": "Otvori plejer",
@@ -144,6 +141,14 @@
     "title": "Jezik",
     "system": "Jezik sistema",
     "systemHint": "Trenutno: {language}"
+  },
+  "settings": {
+    "title": "Podešavanja",
+    "theme": "Tema",
+    "system": "Sistemska",
+    "light": "Svetla",
+    "dark": "Tamna",
+    "about": "O aplikaciji Airglow FM"
   },
   "errors": {
     "radioBrowser": "Imenik stanica ne odgovara",

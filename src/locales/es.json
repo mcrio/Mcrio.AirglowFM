@@ -20,8 +20,6 @@
   "player": {
     "browse": "Explorar",
     "searchStations": "Buscar emisoras",
-    "lightTheme": "Cambiar al tema claro",
-    "darkTheme": "Cambiar al tema oscuro",
     "equalizerOn": "Ecualizador (activado)",
     "equalizerOff": "Ecualizador (desactivado)",
     "stationDetails": "Detalles de la emisora",
@@ -35,8 +33,7 @@
     "muted": "Silencio",
     "volume": "Volumen",
     "favorites": "Favoritos",
-    "favoritesEmpty": "Toca el corazón de una emisora para guardarla aquí.",
-    "about": "Acerca de Airglow FM"
+    "favoritesEmpty": "Toca el corazón de una emisora para guardarla aquí."
   },
   "nowPlaying": {
     "openPlayer": "Abrir el reproductor",
@@ -144,6 +141,14 @@
     "title": "Idioma",
     "system": "Idioma del sistema",
     "systemHint": "Ahora: {language}"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "theme": "Tema",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "about": "Acerca de Airglow FM"
   },
   "errors": {
     "radioBrowser": "El directorio de emisoras no responde",

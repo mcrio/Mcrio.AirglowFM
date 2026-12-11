@@ -20,8 +20,6 @@
   "player": {
     "browse": "Entdecken",
     "searchStations": "Sender suchen",
-    "lightTheme": "Zum hellen Design wechseln",
-    "darkTheme": "Zum dunklen Design wechseln",
     "equalizerOn": "Equalizer (an)",
     "equalizerOff": "Equalizer (aus)",
     "stationDetails": "Senderdetails",
@@ -35,8 +33,7 @@
     "muted": "Stumm",
     "volume": "Lautstärke",
     "favorites": "Favoriten",
-    "favoritesEmpty": "Tippe bei einem Sender auf das Herz, um ihn hier zu speichern.",
-    "about": "Über Airglow FM"
+    "favoritesEmpty": "Tippe bei einem Sender auf das Herz, um ihn hier zu speichern."
   },
   "nowPlaying": {
     "openPlayer": "Player öffnen",
@@ -144,6 +141,14 @@
     "title": "Sprache",
     "system": "Systemsprache",
     "systemHint": "Aktuell {language}"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "theme": "Design",
+    "system": "System",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "about": "Über Airglow FM"
   },
   "errors": {
     "radioBrowser": "Das Senderverzeichnis antwortet nicht",

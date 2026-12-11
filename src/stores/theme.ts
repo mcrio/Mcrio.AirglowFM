@@ -4,7 +4,7 @@ import { settingsFile } from "../lib/persist";
 
 export type ThemeMode = "system" | "light" | "dark";
 
-/** Follows the system theme until the user presses the sun/moon button. */
+/** Follows the system theme until the user picks Light or Dark in Settings (and again after "System"). */
 export const useThemeStore = defineStore("theme", () => {
   const mode = ref<ThemeMode>("system");
   const media = window.matchMedia("(prefers-color-scheme: dark)");
@@ -20,10 +20,10 @@ export const useThemeStore = defineStore("theme", () => {
     if (saved === "light" || saved === "dark" || saved === "system") mode.value = saved;
   }
 
-  function toggle() {
-    mode.value = isDark.value ? "light" : "dark";
-    void settingsFile.set("theme", mode.value);
+  function set(next: ThemeMode) {
+    mode.value = next;
+    void settingsFile.set("theme", next);
   }
 
-  return { mode, isDark, load, toggle };
+  return { mode, isDark, load, set };
 });

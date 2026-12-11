@@ -20,8 +20,6 @@
   "player": {
     "browse": "Przeglądaj",
     "searchStations": "Szukaj stacji",
-    "lightTheme": "Przełącz na jasny motyw",
-    "darkTheme": "Przełącz na ciemny motyw",
     "equalizerOn": "Korektor (włączony)",
     "equalizerOff": "Korektor (wyłączony)",
     "stationDetails": "Szczegóły stacji",
@@ -35,8 +33,7 @@
     "muted": "Wyciszone",
     "volume": "Głośność",
     "favorites": "Ulubione",
-    "favoritesEmpty": "Dotknij serca przy stacji, aby ją tu zachować.",
-    "about": "O aplikacji Airglow FM"
+    "favoritesEmpty": "Dotknij serca przy stacji, aby ją tu zachować."
   },
   "nowPlaying": {
     "openPlayer": "Otwórz odtwarzacz",
@@ -144,6 +141,14 @@
     "title": "Język",
     "system": "Język systemu",
     "systemHint": "Teraz: {language}"
+  },
+  "settings": {
+    "title": "Ustawienia",
+    "theme": "Motyw",
+    "system": "Systemowy",
+    "light": "Jasny",
+    "dark": "Ciemny",
+    "about": "O aplikacji Airglow FM"
   },
   "errors": {
     "radioBrowser": "Katalog stacji nie odpowiada",
