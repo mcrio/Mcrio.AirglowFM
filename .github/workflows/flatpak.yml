@@ -47,11 +47,17 @@ jobs:
             --force-clean --repo=repo build-dir rs.trimedia.apps.airglow_fm.yml
           flatpak build-bundle repo airglow-fm.flatpak rs.trimedia.apps.airglow_fm
 
-      - name: Lint
+      # Both lints check that the repository, issue tracker and screenshot URLs resolve, which
+      # they can't while the repository is private. They become blocking once it is public.
+      - name: Lint metainfo
+        continue-on-error: ${{ github.event.repository.private }}
         working-directory: flatpak
-        run: |
-          dbus-run-session flatpak run --command=flatpak-builder-lint org.flatpak.Builder appstream rs.trimedia.apps.airglow_fm.metainfo.xml
-          dbus-run-session flatpak run --command=flatpak-builder-lint org.flatpak.Builder repo repo
+        run: dbus-run-session flatpak run --command=flatpak-builder-lint org.flatpak.Builder appstream rs.trimedia.apps.airglow_fm.metainfo.xml
+
+      - name: Lint built repo
+        continue-on-error: ${{ github.event.repository.private }}
+        working-directory: flatpak
+        run: dbus-run-session flatpak run --command=flatpak-builder-lint org.flatpak.Builder repo repo
 
       - uses: actions/upload-artifact@v4
         with:
