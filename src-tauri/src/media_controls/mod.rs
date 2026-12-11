@@ -88,6 +88,8 @@ pub enum Playback {
 pub enum Command {
     Play,
     Pause,
+    /// Windows has no play/pause button of its own (its media key arrives as Play or Pause).
+    #[cfg_attr(target_os = "windows", allow(dead_code))]
     Toggle,
     Stop,
 }
