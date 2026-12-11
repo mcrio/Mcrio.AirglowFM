@@ -34,19 +34,33 @@ impl EqSettings {
         }
         self
     }
-
-    fn is_flat(&self) -> bool {
-        self.gains_db.iter().all(|g| g.abs() < 0.01)
-    }
 }
 
 const UNITY: Coefficients<f32> = Coefficients { a1: 0.0, a2: 0.0, b0: 1.0, b1: 0.0, b2: 0.0 };
 
+/// Gains move towards their target at this rate, so a preset switch or a slider drag ramps
+/// over at most ~100 ms instead of jumping (which clicks, and "zippers" while dragging).
+const SLEW_DB_PER_SEC: f32 = 240.0;
+/// Coefficients are recomputed once per this many frames while a ramp is running.
+const RAMP_BLOCK_FRAMES: u32 = 32;
+
 /// Stereo equalizer state.
+///
+/// Turning the EQ off ramps every band to 0 dB, then bypasses the filters entirely; turning it
+/// on ramps up from flat. A peaking biquad at 0 dB is exactly unity, so entering and leaving
+/// the bypass is seamless.
 pub struct Equalizer {
     sample_rate: f32,
     /// `filters[channel][band]`
     filters: [[DirectForm2Transposed<f32>; BANDS]; 2],
+    /// Effective gains we're heading to (all 0 when the EQ is off).
+    target_db: [f32; BANDS],
+    /// Gains the filters use right now.
+    current_db: [f32; BANDS],
+    /// Largest gain change per ramp block.
+    step_db: f32,
+    frames_to_step: u32,
+    /// False once every band has reached 0 dB: the filters are skipped (bit-transparent).
     active: bool,
     /// Linear pre-gain that keeps boosted bands from clipping.
     preamp: f32,
@@ -57,24 +71,58 @@ impl Equalizer {
         let mut eq = Self {
             sample_rate: sample_rate as f32,
             filters: std::array::from_fn(|_| std::array::from_fn(|_| DirectForm2Transposed::<f32>::new(UNITY))),
+            target_db: [0.0; BANDS],
+            current_db: [0.0; BANDS],
+            step_db: SLEW_DB_PER_SEC * RAMP_BLOCK_FRAMES as f32 / sample_rate.max(1) as f32,
+            frames_to_step: 0,
             active: false,
             preamp: 1.0,
         };
-        eq.apply(settings);
+        // Start at the saved settings without a ramp.
+        eq.set_target(settings);
+        eq.current_db = eq.target_db;
+        eq.update_filters();
         eq
     }
 
-    /// Recompute coefficients. Filter state is kept so changes don't click.
-    pub fn apply(&mut self, settings: &EqSettings) {
+    /// New settings from the UI. The filters glide to them over the next few blocks.
+    pub fn set_target(&mut self, settings: &EqSettings) {
         let settings = settings.sanitized();
-        self.active = settings.enabled && !settings.is_flat();
-        let max_boost = settings.gains_db.iter().copied().fold(0.0_f32, f32::max);
+        self.target_db = if settings.enabled { settings.gains_db } else { [0.0; BANDS] };
+    }
+
+    /// Move `current_db` one step towards the target and recompute what changed.
+    fn step(&mut self) {
+        if self.current_db == self.target_db {
+            return;
+        }
+        for (cur, &target) in self.current_db.iter_mut().zip(&self.target_db) {
+            let diff = target - *cur;
+            *cur = if diff.abs() <= self.step_db { target } else { *cur + self.step_db.copysign(diff) };
+        }
+        self.update_filters();
+    }
+
+    fn update_filters(&mut self) {
+        let was_active = self.active;
+        self.active = self.current_db.iter().any(|g| *g != 0.0);
+        if !self.active {
+            // Bypassed: drop stale filter state so the next ramp starts clean.
+            if was_active {
+                for f in self.filters.iter_mut().flatten() {
+                    f.update_coefficients(UNITY);
+                    f.reset_state();
+                }
+            }
+            self.preamp = 1.0;
+            return;
+        }
+        let max_boost = self.current_db.iter().copied().fold(0.0_f32, f32::max);
         // Half the largest boost as headroom: keeps loud boosts sane without making
         // every preset noticeably quieter.
         self.preamp = db_to_linear(-max_boost * 0.5);
-
         for (band, &freq) in BAND_FREQS_HZ.iter().enumerate() {
-            let coeffs = band_coefficients(self.sample_rate, freq, settings.gains_db[band]);
+            let coeffs = band_coefficients(self.sample_rate, freq, self.current_db[band]);
             for channel in &mut self.filters {
                 channel[band].update_coefficients(coeffs);
             }
@@ -83,6 +131,11 @@ impl Equalizer {
 
     #[inline]
     pub fn process_frame(&mut self, left: f32, right: f32) -> (f32, f32) {
+        if self.frames_to_step == 0 {
+            self.frames_to_step = RAMP_BLOCK_FRAMES;
+            self.step();
+        }
+        self.frames_to_step -= 1;
         if !self.active {
             return (left, right);
         }
@@ -100,7 +153,7 @@ impl Equalizer {
 
 fn band_coefficients(sample_rate: f32, freq: f32, gain_db: f32) -> Coefficients<f32> {
     // Skip bands at or above Nyquist (e.g. 14 kHz on a 22.05 kHz device) and flat bands.
-    if gain_db.abs() < 0.01 || freq >= sample_rate * 0.45 {
+    if gain_db == 0.0 || freq >= sample_rate * 0.45 {
         return UNITY;
     }
     let (Ok(fs), Ok(f0)) = (Hertz::<f32>::from_hz(sample_rate), Hertz::<f32>::from_hz(freq)) else {
@@ -166,5 +219,37 @@ mod tests {
     fn band_above_nyquist_is_skipped() {
         let c = band_coefficients(22_050.0, 14_000.0, 6.0);
         assert_eq!(c.b0, 1.0);
+    }
+
+    #[test]
+    fn changes_ramp_instead_of_jumping() {
+        let rate = 48_000.0;
+        let mut eq = Equalizer::new(rate as u32, &EqSettings::default());
+        eq.set_target(&EqSettings { enabled: true, gains_db: [12.0, 0.0, -12.0, 0.0, 12.0] });
+        // First block: barely moved from flat.
+        let (l, _) = eq.process_frame(0.5, 0.5);
+        assert!((l - 0.5).abs() < 0.01, "first frame after a change was {l}");
+        assert!(eq.current_db[0] > 0.0 && eq.current_db[0] < 1.0);
+        // After 120 ms the target is reached.
+        for _ in 0..(rate * 0.12) as usize {
+            eq.process_frame(0.0, 0.0);
+        }
+        assert_eq!(eq.current_db, [12.0, 0.0, -12.0, 0.0, 12.0]);
+    }
+
+    #[test]
+    fn turning_off_ramps_down_then_bypasses() {
+        let rate = 48_000.0;
+        let on = EqSettings { enabled: true, gains_db: [6.0, 3.0, 0.0, -3.0, 6.0] };
+        let mut eq = Equalizer::new(rate as u32, &on);
+        assert!(eq.active);
+        eq.set_target(&EqSettings { enabled: false, ..on });
+        eq.process_frame(0.1, 0.1);
+        assert!(eq.active, "still filtering while ramping down");
+        for _ in 0..(rate * 0.12) as usize {
+            eq.process_frame(0.1, -0.1);
+        }
+        assert!(!eq.active);
+        assert_eq!(eq.process_frame(0.3, -0.7), (0.3, -0.7));
     }
 }
