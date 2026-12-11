@@ -9,6 +9,7 @@
     "any": "Bilo koji",
     "kbps": "{n} kbit/s",
     "connecting": "Povezivanje…",
+    "reconnecting": "Ponovno povezivanje…",
     "addToFavorites": "Dodaj u favorite",
     "removeFromFavorites": "Ukloni iz favorita",
     "notListed": "Nije navedeno"
@@ -148,7 +149,14 @@
     "system": "Sustav",
     "light": "Svijetla",
     "dark": "Tamna",
+    "closeToTray": "Zatvori u traku sustava",
+    "closeToTrayHint": "Nastavi svirati u traci sustava kad se prozor zatvori",
     "about": "O aplikaciji Airglow FM"
+  },
+  "tray": {
+    "show": "Prikaži prozor",
+    "hide": "Sakrij prozor",
+    "quit": "Zatvori Airglow FM"
   },
   "errors": {
     "radioBrowser": "Imenik postaja ne odgovara",
@@ -165,6 +173,7 @@
     "outputOpen": "Nije moguće otvoriti izlaz zvuka",
     "outputStuck": "Izlaz zvuka ne odgovara",
     "ended": "Postaja je prekinula stream",
+    "lost": "Veza s postajom je izgubljena",
     "unknownFormat": "Neprepoznat format streama",
     "noAudio": "Stream nema zvuka",
     "noAudioFormat": "Nedostaje format zvuka streama",

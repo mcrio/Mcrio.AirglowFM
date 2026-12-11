@@ -9,6 +9,7 @@
     "any": "Tümü",
     "kbps": "{n} kbps",
     "connecting": "Bağlanıyor…",
+    "reconnecting": "Yeniden bağlanıyor…",
     "addToFavorites": "Favorilere ekle",
     "removeFromFavorites": "Favorilerden çıkar",
     "notListed": "Belirtilmemiş"
@@ -148,7 +149,14 @@
     "system": "Sistem",
     "light": "Açık",
     "dark": "Koyu",
+    "closeToTray": "Kapatınca tepsiye küçült",
+    "closeToTrayHint": "Pencere kapatıldığında tepside çalmaya devam et",
     "about": "Airglow FM hakkında"
+  },
+  "tray": {
+    "show": "Pencereyi göster",
+    "hide": "Pencereyi gizle",
+    "quit": "Airglow FM'den çık"
   },
   "errors": {
     "radioBrowser": "İstasyon dizini yanıt vermiyor",
@@ -165,6 +173,7 @@
     "outputOpen": "Ses çıkışı açılamıyor",
     "outputStuck": "Ses çıkışı yanıt vermiyor",
     "ended": "İstasyon yayını sonlandırdı",
+    "lost": "İstasyonla bağlantı kesildi",
     "unknownFormat": "Tanınmayan yayın biçimi",
     "noAudio": "Yayında ses yok",
     "noAudioFormat": "Yayının ses biçimi eksik",

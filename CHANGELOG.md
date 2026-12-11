@@ -1,0 +1,39 @@
+# Changelog
+
+All notable changes to Airglow FM. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and the project uses [Semantic Versioning](https://semver.org/). Release notes for Flathub live in
+`flatpak/rs.trimedia.apps.airglow_fm.metainfo.xml`; keep the two in step.
+
+## [1.0.0] - 2026-12-11
+
+First public release, under the Mozilla Public License 2.0.
+
+### Player
+
+- Internet radio from the community [Radio Browser](https://www.radio-browser.info/) directory,
+  with mirror failover.
+- Plays MP3, AAC and HE-AAC (Fraunhofer FDK AAC), Ogg Vorbis and FLAC streams, including
+  `.pls` and `.m3u` playlists. Audio plays natively through the system output, not the webview.
+- Live song titles from the stream (ICY metadata).
+- Crossfade when switching stations, and a short fade out on stop.
+- Five-band equalizer with presets.
+- Reconnects by itself when the stream drops: retries with backoff for up to two minutes,
+  shows "Reconnecting…", and restarts the station after the computer wakes from sleep or the
+  audio device changes.
+
+### Stations
+
+- Search by name, browse by genre, country and language, and filter by codec and bitrate.
+- Favorites and recently played stations; station details with voting.
+
+### Desktop
+
+- Tray icon with the current station and song, Play/Stop, Show/Hide window and Quit.
+- "Close to tray" in Settings: on by default on Windows and macOS, off on Linux.
+- Launching the app again brings the running window back.
+- Light and dark themes following the system, or picked in Settings.
+- 14 languages: English, German, Spanish, French, Croatian, Italian, Japanese, Polish,
+  Portuguese (Brazil), Russian, Serbian (Cyrillic and Latin), Turkish and Chinese (Simplified).
+- Windows, macOS and Linux (Flathub).
+
+[1.0.0]: https://github.com/mcrio/Mcrio.AirglowFM/releases/tag/v1.0.0

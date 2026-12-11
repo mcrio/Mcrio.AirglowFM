@@ -24,8 +24,15 @@ finish-args:
   - --share=network
   # cpal plays through ALSA, which the runtime routes to PulseAudio/PipeWire.
   - --socket=pulseaudio
+  # Tray icon (StatusNotifierItem). The icon image is written to the app's cache folder, which
+  # the host can read, so no extra filesystem access is needed.
+  - --talk-name=org.kde.StatusNotifierWatcher
 
 modules:
+  # The tray icon loads libayatana-appindicator at runtime; the GNOME runtime doesn't ship it.
+  # Copied from github.com/flathub/shared-modules (see modules/README.md).
+  - modules/libayatana-appindicator/libayatana-appindicator-gtk3.json
+
   - name: airglow-fm
     buildsystem: simple
     build-options:
@@ -60,5 +67,6 @@ modules:
           - flatpak/.flatpak-builder
           - flatpak/build-dir
           - flatpak/repo
+          - flatpak/modules
       - node-sources.json
       - cargo-sources.json

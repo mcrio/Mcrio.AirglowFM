@@ -9,6 +9,7 @@
     "any": "Dowolny",
     "kbps": "{n} kb/s",
     "connecting": "Łączenie…",
+    "reconnecting": "Ponowne łączenie…",
     "addToFavorites": "Dodaj do ulubionych",
     "removeFromFavorites": "Usuń z ulubionych",
     "notListed": "Nie podano"
@@ -148,7 +149,14 @@
     "system": "Systemowy",
     "light": "Jasny",
     "dark": "Ciemny",
+    "closeToTray": "Zamykaj do zasobnika",
+    "closeToTrayHint": "Graj dalej w zasobniku po zamknięciu okna",
     "about": "O aplikacji Airglow FM"
+  },
+  "tray": {
+    "show": "Pokaż okno",
+    "hide": "Ukryj okno",
+    "quit": "Zakończ Airglow FM"
   },
   "errors": {
     "radioBrowser": "Katalog stacji nie odpowiada",
@@ -165,6 +173,7 @@
     "outputOpen": "Nie można otworzyć wyjścia audio",
     "outputStuck": "Wyjście audio nie odpowiada",
     "ended": "Stacja zakończyła strumień",
+    "lost": "Utracono połączenie ze stacją",
     "unknownFormat": "Nierozpoznany format strumienia",
     "noAudio": "Strumień nie zawiera dźwięku",
     "noAudioFormat": "Brak formatu audio strumienia",

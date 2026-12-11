@@ -9,6 +9,7 @@
     "any": "Cualquiera",
     "kbps": "{n} kbps",
     "connecting": "Conectando…",
+    "reconnecting": "Reconectando…",
     "addToFavorites": "Añadir a favoritos",
     "removeFromFavorites": "Quitar de favoritos",
     "notListed": "No indicado"
@@ -148,7 +149,14 @@
     "system": "Sistema",
     "light": "Claro",
     "dark": "Oscuro",
+    "closeToTray": "Cerrar a la bandeja",
+    "closeToTrayHint": "Seguir sonando en la bandeja al cerrar la ventana",
     "about": "Acerca de Airglow FM"
+  },
+  "tray": {
+    "show": "Mostrar ventana",
+    "hide": "Ocultar ventana",
+    "quit": "Salir de Airglow FM"
   },
   "errors": {
     "radioBrowser": "El directorio de emisoras no responde",
@@ -165,6 +173,7 @@
     "outputOpen": "No se puede abrir la salida de audio",
     "outputStuck": "La salida de audio no responde",
     "ended": "La emisora finalizó la emisión",
+    "lost": "Se perdió la conexión con la emisora",
     "unknownFormat": "Formato de emisión no reconocido",
     "noAudio": "La emisión no tiene audio",
     "noAudioFormat": "Falta el formato de audio de la emisión",

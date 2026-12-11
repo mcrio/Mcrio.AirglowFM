@@ -11,6 +11,7 @@ Wayland app id is still the binary name `airglow-fm`; the desktop file matches i
 | `cargo-sources.json`, `node-sources.json` | Every crate and npm package, so the build runs offline. Generated. |
 | `rs.trimedia.apps.airglow_fm.metainfo.xml` | AppStream: store text, screenshots, releases. |
 | `rs.trimedia.apps.airglow_fm.desktop` | Launcher entry. |
+| `modules/` | libayatana-appindicator (the tray icon) and its build dependencies, copied from Flathub's shared modules. |
 | `../docs/screenshots/` | Store screenshots (the window at 2×, dark and light), served from GitHub. |
 
 ## How the build works
@@ -40,7 +41,7 @@ flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest rs.trime
 ## Releasing
 
 1. Bump `version` in `package.json`, add a `<release>` to the metainfo, merge, then tag
-   (`git tag v0.1.0 && git push --tags`).
+   (`git tag v1.0.0 && git push --tags`). Keep `CHANGELOG.md` in step with the release notes.
 2. The Flathub copy of the manifest is this file with the `type: dir` source replaced by the
    tagged release:
 
@@ -48,13 +49,13 @@ flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest rs.trime
    sources:
      - type: git
        url: https://github.com/mcrio/Mcrio.AirglowFM.git
-       tag: v0.1.0
+       tag: v1.0.0
        commit: <full commit hash of the tag>
      - node-sources.json
      - cargo-sources.json
    ```
 
-   Copy `node-sources.json` and `cargo-sources.json` next to it.
+   Copy `node-sources.json`, `cargo-sources.json` and the `modules/` folder next to it.
 
 ### First submission
 

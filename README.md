@@ -23,6 +23,11 @@ bar. Station names are sample data.
 - Favorites and recently played, saved locally
 - Light and dark themes that follow your system
 - Plays MP3, AAC and HE-AAC, Ogg Vorbis and FLAC streams
+- Reconnects by itself after network drops and sleep
+- Tray icon with playback controls; optionally keeps playing when the window is closed
+- 14 languages
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each release.
 
 Airglow FM is built with [Tauri 2](https://tauri.app/): a Rust core and a Vue 3 + TypeScript +
 Tailwind CSS interface in a fixed 400 × 720 mini-player window. Audio is fetched, decoded,

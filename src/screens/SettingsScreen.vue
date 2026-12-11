@@ -2,18 +2,21 @@
 import { useI18n } from "vue-i18n";
 import AppIcon from "../components/AppIcon.vue";
 import NowPlayingBar from "../components/NowPlayingBar.vue";
+import ToggleSwitch from "../components/ToggleSwitch.vue";
 import { endonym } from "../i18n";
 import { about } from "../lib/about";
 import { useLanguageStore } from "../stores/language";
 import { type ThemeMode, useThemeStore } from "../stores/theme";
+import { useTrayStore } from "../stores/tray";
 
-/** Settings, behind the gear on the player: theme (System, Light, Dark), the UI language (opens the
- *  Language screen) and About. Every choice is saved by its store. */
+/** Settings, behind the gear on the player: theme (System, Light, Dark), "Close to tray", the UI
+ *  language (opens the Language screen) and About. Every choice is saved by its store. */
 const emit = defineEmits<{ back: []; navigate: ["language" | "about" | "player"] }>();
 
 const { t } = useI18n();
 const theme = useThemeStore();
 const language = useLanguageStore();
+const tray = useTrayStore();
 
 const THEMES: { mode: ThemeMode; icon: "monitor" | "sun" | "moon"; label: string }[] = [
   { mode: "system", icon: "monitor", label: "settings.system" },
@@ -56,6 +59,21 @@ const THEMES: { mode: ThemeMode; icon: "monitor" | "sun" | "moon"; label: string
             <span class="max-w-full truncate">{{ t(o.label) }}</span>
           </button>
         </div>
+      </section>
+
+      <section
+        class="flex shrink-0 items-center gap-3 rounded-[20px] border py-1 pr-3 pl-4 text-[13px]"
+        :style="{ background: 'var(--ag-surface)', borderColor: 'var(--ag-surface-border)' }"
+      >
+        <span class="flex min-w-0 grow flex-col gap-0.5 py-2">
+          <span class="font-semibold text-fg">{{ t("settings.closeToTray") }}</span>
+          <span class="text-xs text-muted">{{ t("settings.closeToTrayHint") }}</span>
+        </span>
+        <ToggleSwitch
+          :checked="tray.closeToTray"
+          :label="t('settings.closeToTray')"
+          @toggle="tray.setCloseToTray(!tray.closeToTray)"
+        />
       </section>
 
       <section

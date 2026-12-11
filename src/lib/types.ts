@@ -50,7 +50,7 @@ export interface EqSettings {
   gainsDb: [number, number, number, number, number];
 }
 
-export type PlayerState = "connecting" | "playing" | "stopped" | "error";
+export type PlayerState = "connecting" | "reconnecting" | "playing" | "stopped" | "error";
 
 export type PlayerEvent =
   | {
@@ -62,3 +62,13 @@ export type PlayerEvent =
       message: string | null;
     }
   | { kind: "title"; stationId: string; title: string };
+
+/** Mirrors `tray::TrayInfo`: the tray menu's contents in the UI language. */
+export interface TrayInfo {
+  station: string | null;
+  /** Song title or a state such as "Reconnecting…". */
+  status: string | null;
+  /** Playing or connecting: the menu offers Stop. */
+  playing: boolean;
+  labels: { play: string; stop: string; show: string; hide: string; quit: string };
+}

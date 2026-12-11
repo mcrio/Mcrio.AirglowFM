@@ -7,6 +7,7 @@ use crate::audio::eq::EqSettings;
 use crate::error::{AppError, AppResult};
 use crate::radio_browser::models::{Category, SearchQuery, Station, VoteResult};
 use crate::radio_browser::{CategoryKind, RadioBrowser};
+use crate::tray::{self, TrayInfo, TrayState};
 
 /// Starts a station: reports the click to Radio Browser (required by its usage rules), then
 /// plays the resolved stream URL. A failed click never blocks playback.
@@ -93,4 +94,23 @@ pub async fn vote_station(rb: State<'_, RadioBrowser>, stationuuid: String) -> A
 #[tauri::command]
 pub fn system_locales() -> Vec<String> {
     crate::locale::system_locales()
+}
+
+/// Updates the tray menu: station, song or state, and the labels in the UI language.
+#[tauri::command]
+pub fn set_tray_info(app: tauri::AppHandle, info: TrayInfo) {
+    if let Err(e) = tray::set_info(&app, info) {
+        log::warn!("can't update the tray menu: {e}");
+    }
+}
+
+/// The current "close to tray" setting (the platform default until the UI sends the saved one).
+#[tauri::command]
+pub fn close_to_tray(state: State<'_, TrayState>) -> bool {
+    state.close_to_tray()
+}
+
+#[tauri::command]
+pub fn set_close_to_tray(state: State<'_, TrayState>, on: bool) {
+    state.set_close_to_tray(on);
 }

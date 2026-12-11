@@ -252,9 +252,16 @@
   </languages>
 
   <releases>
-    <release version="0.1.0" date="2026-12-11">
+    <release version="1.0.0" date="2026-12-11">
       <description>
         <p>First release.</p>
+        <ul>
+          <li>Search tens of thousands of stations, or browse by genre, country and language</li>
+          <li>Crossfade between stations, a five-band equalizer, favorites and recently played</li>
+          <li>Reconnects by itself after network drops and sleep</li>
+          <li>Tray icon with playback controls, and an option to keep playing when the window is closed</li>
+          <li>Available in 14 languages</li>
+        </ul>
       </description>
     </release>
   </releases>

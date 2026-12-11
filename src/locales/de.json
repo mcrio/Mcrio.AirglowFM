@@ -9,6 +9,7 @@
     "any": "Alle",
     "kbps": "{n} kbit/s",
     "connecting": "Verbinde…",
+    "reconnecting": "Verbinde erneut…",
     "addToFavorites": "Zu Favoriten hinzufügen",
     "removeFromFavorites": "Aus Favoriten entfernen",
     "notListed": "Nicht angegeben"
@@ -148,7 +149,14 @@
     "system": "System",
     "light": "Hell",
     "dark": "Dunkel",
+    "closeToTray": "In den Infobereich schließen",
+    "closeToTrayHint": "Beim Schließen des Fensters im Infobereich weiterspielen",
     "about": "Über Airglow FM"
+  },
+  "tray": {
+    "show": "Fenster anzeigen",
+    "hide": "Fenster ausblenden",
+    "quit": "Airglow FM beenden"
   },
   "errors": {
     "radioBrowser": "Das Senderverzeichnis antwortet nicht",
@@ -165,6 +173,7 @@
     "outputOpen": "Die Audioausgabe kann nicht geöffnet werden",
     "outputStuck": "Die Audioausgabe reagiert nicht",
     "ended": "Der Sender hat den Stream beendet",
+    "lost": "Die Verbindung zum Sender ist abgebrochen",
     "unknownFormat": "Unbekanntes Stream-Format",
     "noAudio": "Der Stream enthält keinen Ton",
     "noAudioFormat": "Das Audioformat des Streams fehlt",

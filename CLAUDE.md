@@ -36,7 +36,8 @@ src/                      Vue UI
                           CategoryPicker (Browse "All countries/…" list),
                           WaveBars, EqSlider, AppIcon, LanguagePicker (self-contained list, used by the Language screen)
   stores/                 Pinia: player (playback + volume + EQ), library (favorites, recents), theme,
-                          browse (search, genre/country/language picks, Filters options), language
+                          browse (search, genre/country/language picks, Filters options), language,
+                          tray (sends the tray menu's text, "Close to tray" setting)
   i18n/index.ts           vue-i18n setup, LANGUAGES (endonyms, sorted), matchLocale (OS tags → our locale)
   locales/*.json          UI strings; en.json is the source (see Translations below)
   lib/names.ts            country/language names in the UI language via Intl.DisplayNames
@@ -50,6 +51,7 @@ src/                      Vue UI
 src-tauri/src/
   lib.rs                  app setup, plugins, managed state
   commands.rs             the whole invoke surface; keep commands thin
+  tray.rs                 tray icon + menu (station, song, Play/Stop, Show/Hide, Quit), "close to tray"
   audio/                  playback engine (see below)
   radio_browser/          API client, mirror failover (servers.rs), models
 src-tauri/tests/fixtures/ short MP3 / AAC / Vorbis tones for the pipeline tests
@@ -79,8 +81,15 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
   `try_lock` + a version counter), no logging.
 - Symphonia's own AAC decoder is deliberately **not** registered (it conflicts with FDK).
 - Resampler follows the decoded buffer's rate, not the headers (HE-AAC doubles it).
-- Reconnects up to 4 times with backoff; a connection that lasted 15 s resets the counter.
-- Events to the UI: `player://event`, `{kind: "state" | "title", stationId, ...}`. The UI
+- Reconnects with backoff (1, 2, 4, 8, then 10 s): up to 4 retries before a station has ever
+  played, then for up to 2 minutes after each drop (state `reconnecting`, error "Lost the
+  connection to the station"); a connection that lasted 15 s counts as recovered. HTTP reads
+  time out after 12 s, so a dead connection is noticed soon after the buffer runs dry.
+- The control thread restarts the active station when the system wakes from sleep (a 250 ms
+  tick that took 8 s or more of wall-clock time) or when the output device errors. Stop
+  cancels everything; nothing reconnects after it.
+- Events to the UI: `player://event`, `{kind: "state" | "title", stationId, ...}`; states are connecting, reconnecting, playing,
+  stopped, error. The UI
   ignores events for a station it has switched away from.
 - EQ bands: 60, 230, 910, 3600, 14000 Hz, ±12 dB, Q 0.9, applies to every station.
 
@@ -93,7 +102,9 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
   offline (`flatpak/`). After any lock file change run `scripts/flatpak-sources.sh` and commit
   `flatpak/cargo-sources.json` and `flatpak/node-sources.json` (the Flatpak CI job checks them).
 - The version lives only in `package.json`: `tauri.conf.json` points at it and the UI gets it
-  through Vite's `define` (`__APP_VERSION__`). Bump it there and add a `<release>` to the metainfo.
+  through Vite's `define` (`__APP_VERSION__`); `build.rs` passes it to Rust as `AIRGLOW_VERSION`
+  (the user agent), so Cargo.toml's version is unused. Bump it there, add a `<release>` to the
+  metainfo and an entry to `CHANGELOG.md`.
 - After adding, removing or updating a dependency, run `node scripts/gen-licenses.mjs` and commit
   `src/generated/licenses.json` (CI checks it on Linux).
 
@@ -110,7 +121,7 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
 - Accessibility as in the design: real `<button>`s, `aria-label` on icon-only buttons,
   44 px touch targets.
 - Persist user data only through `lib/persist.ts`. Saved settings: theme, language, volume, muted,
-  equalizer, filters, lastStation, recentPicks (settings.json); favorites, recents (library.json). The store plugin
+  equalizer, filters, lastStation, recentPicks, closeToTray (settings.json); favorites, recents (library.json). The store plugin
   saves 300 ms after a change and again on exit.
 
 ## Translations
@@ -160,6 +171,17 @@ On Linux Tauri resizes from a 5 px edge with no cursor; `App.vue` adds `ns-resiz
 The window starts hidden; `fit_to_screen` in `lib.rs` shrinks it to the monitor's work area, then
 shows it. Showing it only after setup also matters on Linux: mapped with GTK's frame first, it
 keeps the frame's shadow margins as extra size once decorations go off.
+
+Tray: `tray.rs` builds the menu from what the UI sends (`set_tray_info`, already translated) and
+sends Play/Stop back as `tray://toggle-play`. Left-click toggles the window on Windows and macOS;
+Linux trays (StatusNotifierItem, libayatana-appindicator) only open the menu. "Close to tray"
+(Settings) is on by default on Windows and macOS and off on Linux, because stock GNOME shows no
+tray icons. The single-instance plugin makes a second launch show the running window, so a window
+closed to an invisible tray is never lost (under Flatpak its D-Bus name uses `FLATPAK_ID`). On
+Linux the tray image is written to the app cache folder so the host can read it from a Flatpak;
+the Flatpak builds libayatana-appindicator from `flatpak/modules/` (copied from Flathub's
+shared-modules) and talks to `org.kde.StatusNotifierWatcher`. On macOS a Dock click reopens the
+window.
 
 Linux builds need `libasound2-dev` plus the Tauri WebKitGTK packages (see README).
 Building on Windows/macOS needs a C++ toolchain for FDK AAC.

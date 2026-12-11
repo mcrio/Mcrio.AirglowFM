@@ -9,6 +9,7 @@
     "any": "Any",
     "kbps": "{n} kbps",
     "connecting": "Connecting…",
+    "reconnecting": "Reconnecting…",
     "addToFavorites": "Add to favorites",
     "removeFromFavorites": "Remove from favorites",
     "notListed": "Not listed"
@@ -148,7 +149,14 @@
     "system": "System",
     "light": "Light",
     "dark": "Dark",
+    "closeToTray": "Close to tray",
+    "closeToTrayHint": "Keep playing in the tray when the window is closed",
     "about": "About Airglow FM"
+  },
+  "tray": {
+    "show": "Show window",
+    "hide": "Hide window",
+    "quit": "Quit Airglow FM"
   },
   "errors": {
     "radioBrowser": "The station directory didn't respond",
@@ -165,6 +173,7 @@
     "outputOpen": "Can't open audio output",
     "outputStuck": "Audio output is not responding",
     "ended": "The station ended the stream",
+    "lost": "Lost the connection to the station",
     "unknownFormat": "Unrecognised stream format",
     "noAudio": "The stream has no audio",
     "noAudioFormat": "The stream's audio format is missing",
