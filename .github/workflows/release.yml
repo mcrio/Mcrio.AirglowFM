@@ -23,7 +23,7 @@ jobs:
     outputs:
       release_id: ${{ steps.release.outputs.id }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Tag matches package.json
         run: |
@@ -94,7 +94,7 @@ jobs:
             bundles: nsis
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Linux packages
         if: runner.os == 'Linux'
@@ -104,7 +104,7 @@ jobs:
             libayatana-appindicator3-dev librsvg2-dev libasound2-dev pkg-config \
             patchelf xdg-utils file
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -128,7 +128,7 @@ jobs:
           retryAttempts: 2
 
       # The same files as workflow artifacts, handy if the release upload failed.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: airglow-fm-${{ github.ref_name }}-${{ matrix.name }}
           if-no-files-found: error
