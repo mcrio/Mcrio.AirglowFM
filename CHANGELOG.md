@@ -10,6 +10,9 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 
 - The dark theme is now the default. A theme you already picked in Settings is kept, and System
   (follow the desktop's theme) and Light are still there.
+- "Close to tray" is now off by default on every platform (it was on for Windows and macOS), so
+  closing the window quits the app. The tray icon stays, the switch is still in Settings, and a
+  choice you already saved is kept.
 
 ## [1.1.0] - 2026-12-11
 
