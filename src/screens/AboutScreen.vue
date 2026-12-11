@@ -97,7 +97,7 @@ async function open(url: string) {
 
       <p class="m-0 mt-auto px-1 text-center text-xs leading-relaxed text-muted">
         {{ t("about.llmCredit") }}<br />
-        © {{ about.copyrightYear }} {{ about.copyrightHolders }} · {{ t("about.mitLicense") }}
+        © {{ about.copyrightYear }} {{ about.copyrightHolders }} · {{ about.license }}
       </p>
       <p v-if="error" class="m-0 px-1 text-center text-xs text-favorite" aria-live="polite">{{ error }}</p>
     </div>

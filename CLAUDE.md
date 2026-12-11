@@ -86,7 +86,8 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
 
 ## Publishing
 
-- Open source under MIT (`LICENSE`, © Nikola Josipović and TRI Media). Never GPL (FDK AAC).
+- Open source under the Mozilla Public License 2.0 (`LICENSE` is the unmodified MPL text; © Nikola
+  Josipović and TRI Media, stated in the README). Never GPL (FDK AAC).
 - Publisher is TRI Media (https://www.trimedia.rs/, info@trimedia.rs); developer Nikola Josipović.
   Linux ships on Flathub only for now; app id `rs.trimedia.apps.airglow_fm`, built from source
   offline (`flatpak/`). After any lock file change run `scripts/flatpak-sources.sh` and commit
