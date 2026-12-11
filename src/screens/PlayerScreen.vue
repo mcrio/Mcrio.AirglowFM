@@ -49,22 +49,25 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
 
     <section class="glass-card flex flex-col gap-3.5">
       <div class="flex items-center gap-3.5">
-        <StationTile
-          :name="player.station?.name ?? 'Airglow FM'"
-          :favicon="player.station?.favicon"
-          :seed="player.station?.stationuuid ?? 'airglow'"
-          :size="64"
-          :radius="18"
-        />
+        <!-- Logo and name together open Station details. -->
         <button
-          class="flex min-w-0 grow flex-col gap-[3px] text-left text-fg"
+          class="flex min-w-0 grow items-center gap-3.5 text-left text-fg"
           :disabled="!player.station"
           aria-label="Station details"
           @click="emit('navigate', 'station')"
         >
-          <h1 class="m-0 truncate text-[22px] font-bold">{{ player.station?.name ?? "Pick a station" }}</h1>
-          <span class="truncate text-[13px] text-muted">
-            {{ player.station ? stationMeta(player.station) : "Browse or search to start listening" }}
+          <StationTile
+            :name="player.station?.name ?? 'Airglow FM'"
+            :favicon="player.station?.favicon"
+            :seed="player.station?.stationuuid ?? 'airglow'"
+            :size="64"
+            :radius="18"
+          />
+          <span class="flex min-w-0 grow flex-col gap-[3px]">
+            <h1 class="m-0 truncate text-[22px] font-bold">{{ player.station?.name ?? "Pick a station" }}</h1>
+            <span class="truncate text-[13px] text-muted">
+              {{ player.station ? stationMeta(player.station) : "Browse or search to start listening" }}
+            </span>
           </span>
         </button>
         <button

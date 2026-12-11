@@ -28,6 +28,7 @@ const results = ref<Station[]>([]);
 const loading = ref(false);
 const error = ref<string | null>(null);
 const hasMore = ref(false);
+const appending = ref(false);
 let requestId = 0;
 
 const categories = ref<Record<CategoryTab, Pick[] | null>>({ tags: null, countries: null, languages: null });
@@ -78,6 +79,7 @@ const heading = computed(() => {
 async function search(append = false) {
   const id = ++requestId;
   loading.value = true;
+  appending.value = append;
   error.value = null;
   try {
     const offset = append ? results.value.length : 0;
@@ -232,27 +234,36 @@ onMounted(() => {
       </button>
     </div>
 
-    <div ref="listEl" class="-mt-2 flex min-h-0 grow flex-col overflow-y-auto" :aria-busy="loading">
-      <p v-if="error" class="px-1 text-[13px] text-favorite">{{ error }}</p>
-      <p v-else-if="loading && results.length === 0" class="px-1 text-[13px] text-muted">Loading…</p>
-      <p v-else-if="!loading && results.length === 0" class="px-1 text-[13px] text-muted">No stations found.</p>
-      <StationRow
-        v-for="s in results"
-        :key="s.stationuuid"
-        :station="s"
-        :playing="player.station?.stationuuid === s.stationuuid && player.isActive"
-        with-favorite
-        @play="play"
-        @open="emit('open', $event)"
-      />
-      <button
-        v-if="hasMore && results.length > 0 && !error"
-        class="pill-button mx-auto my-3 shrink-0"
-        :disabled="loading"
-        @click="search(true)"
+    <div class="relative -mt-2 flex min-h-0 grow flex-col">
+      <!-- Shown on every search, including when older results stay on screen meanwhile. -->
+      <div v-if="loading" class="loading-bar absolute inset-x-1 top-0 z-10" role="progressbar" aria-label="Searching" />
+      <div
+        ref="listEl"
+        class="flex min-h-0 grow flex-col overflow-y-auto transition-opacity"
+        :class="loading && !appending ? 'opacity-50' : ''"
+        :aria-busy="loading"
       >
-        {{ loading ? "Loading…" : "Show more" }}
-      </button>
+        <p v-if="error" class="px-1 text-[13px] text-favorite">{{ error }}</p>
+        <p v-else-if="loading && results.length === 0" class="px-1 text-[13px] text-muted">Loading…</p>
+        <p v-else-if="!loading && results.length === 0" class="px-1 text-[13px] text-muted">No stations found.</p>
+        <StationRow
+          v-for="s in results"
+          :key="s.stationuuid"
+          :station="s"
+          :playing="player.station?.stationuuid === s.stationuuid && player.isActive"
+          with-favorite
+          @play="play"
+          @open="emit('open', $event)"
+        />
+        <button
+          v-if="hasMore && results.length > 0 && !error"
+          class="pill-button mx-auto my-3 shrink-0"
+          :disabled="loading"
+          @click="search(true)"
+        >
+          {{ loading ? "Loading…" : "Show more" }}
+        </button>
+      </div>
     </div>
 
     <NowPlayingBar @open="emit('navigate', 'player')" />
