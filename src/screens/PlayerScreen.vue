@@ -42,7 +42,13 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
       >
         <AppIcon :name="theme.isDark ? 'sun' : 'moon'" />
       </button>
-      <button class="icon-button" aria-label="Equalizer" @click="emit('navigate', 'equalizer')">
+      <!-- Faint accent tint while the EQ is on, so it's noticeable without drawing the eye. -->
+      <button
+        class="icon-button"
+        :class="player.eq.enabled ? 'border-accent/30 bg-accent/15 dark:border-accent/40 dark:bg-accent/25' : ''"
+        :aria-label="player.eq.enabled ? 'Equalizer (on)' : 'Equalizer (off)'"
+        @click="emit('navigate', 'equalizer')"
+      >
         <AppIcon name="eq" />
       </button>
       <button class="icon-button" aria-label="About Airglow FM" @click="emit('navigate', 'about')">
