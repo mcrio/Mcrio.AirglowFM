@@ -5,6 +5,8 @@ import EqualizerScreen from "./screens/EqualizerScreen.vue";
 import FiltersScreen from "./screens/FiltersScreen.vue";
 import PlayerScreen from "./screens/PlayerScreen.vue";
 import StationScreen from "./screens/StationScreen.vue";
+import TitleBar from "./components/TitleBar.vue";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import type { Station } from "./lib/types";
 import { useBrowseStore } from "./stores/browse";
 import { useLibraryStore } from "./stores/library";
@@ -15,6 +17,8 @@ import { useThemeStore } from "./stores/theme";
  *  results and scroll position survive a trip to Filters or Station details. */
 type Screen = "player" | "browse" | "filters" | "equalizer" | "station";
 const screen = ref<Screen>("player");
+/** Our own title bar where the window has no native one (Linux, see TitleBar.vue). */
+const customTitleBar = ref(false);
 /** Station shown in Station details, and the screen its back button returns to. */
 const detail = ref<Station | null>(null);
 const detailFrom = ref<Screen>("player");
@@ -25,6 +29,7 @@ const player = usePlayerStore();
 const browse = useBrowseStore();
 
 onMounted(async () => {
+  customTitleBar.value = !(await getCurrentWindow().isDecorated());
   await Promise.all([theme.load(), library.load(), browse.load()]);
   await player.init();
 });
@@ -47,17 +52,23 @@ function openStation(s: Station) {
 </script>
 
 <template>
-  <KeepAlive include="BrowseScreen">
-    <BrowseScreen v-if="screen === 'browse'" @navigate="navigate" @open="openStation" />
-    <FiltersScreen v-else-if="screen === 'filters'" @navigate="navigate" />
-    <EqualizerScreen v-else-if="screen === 'equalizer'" @navigate="navigate" />
-    <StationScreen
-      v-else-if="screen === 'station' && detail"
-      :key="detail.stationuuid"
-      :station="detail"
-      @back="screen = detailFrom"
-      @navigate="navigate"
-    />
-    <PlayerScreen v-else @navigate="navigate" @open="openStation" />
-  </KeepAlive>
+  <!-- Without native decorations there is no window border or shadow, so draw a hairline. -->
+  <div class="flex h-full flex-col" :class="customTitleBar ? 'ring-1 ring-line ring-inset' : ''">
+    <TitleBar v-if="customTitleBar" />
+    <div class="min-h-0 grow">
+      <KeepAlive include="BrowseScreen">
+        <BrowseScreen v-if="screen === 'browse'" @navigate="navigate" @open="openStation" />
+        <FiltersScreen v-else-if="screen === 'filters'" @navigate="navigate" />
+        <EqualizerScreen v-else-if="screen === 'equalizer'" @navigate="navigate" />
+        <StationScreen
+          v-else-if="screen === 'station' && detail"
+          :key="detail.stationuuid"
+          :station="detail"
+          @back="screen = detailFrom"
+          @navigate="navigate"
+        />
+        <PlayerScreen v-else @navigate="navigate" @open="openStation" />
+      </KeepAlive>
+    </div>
+  </div>
 </template>

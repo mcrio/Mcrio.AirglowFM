@@ -107,5 +107,11 @@ Linux taskbar icon: the window's Wayland app id is the binary name `airglow-fm` 
 keep the binary name and that line in step. Dev builds have no desktop file, so they show a
 generic icon unless `scripts/linux-dev-desktop-entry.sh` was run.
 
+Linux window chrome: GTK3 (WebKitGTK) can't use server-side decorations on Wayland, so it
+draws its own tall header bar that KDE can't replace. `src-tauri/tauri.linux.conf.json` turns
+decorations off and makes the window 32 px taller; `components/TitleBar.vue` (shown when
+`isDecorated()` is false) draws the Glow title bar with drag, minimize and close. Windows and
+macOS keep their native title bars. Window size changes must be made in both config files.
+
 Linux builds need `libasound2-dev` plus the Tauri WebKitGTK packages (see README).
 Building on Windows/macOS needs a C++ toolchain for FDK AAC.
