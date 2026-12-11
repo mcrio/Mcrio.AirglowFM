@@ -178,7 +178,6 @@
     "title": "About",
     "version": "Version {version}",
     "publisher": "Publisher",
-    "developedBy": "Developed by",
     "website": "Website",
     "support": "Support",
     "email": "Email {address}",
