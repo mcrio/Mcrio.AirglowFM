@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Airglow FM app icon, "Rising signal". Master for 48 px and up. Tile follows the macOS 824/1024 grid. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1630"/>
+      <stop offset="1" stop-color="#0b0b10"/>
+    </linearGradient>
+    <radialGradient id="haze" cx="0.3" cy="0.15" r="0.7">
+      <stop offset="0" stop-color="#7c3aed" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>
+    <clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="184"/></clipPath>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="184" fill="url(#bg)"/>
+  <rect x="100" y="100" width="824" height="824" rx="184" fill="url(#haze)"/>
+  <g clip-path="url(#tile)">
+    <circle cx="512" cy="1560" r="840" fill="none" stroke="url(#glow)" stroke-width="80" filter="url(#blur)" opacity="0.9"/>
+    <circle cx="512" cy="1560" r="840" fill="none" stroke="url(#glow)" stroke-width="34"/>
+    <circle cx="512" cy="1560" r="822" fill="#07070b"/>
+  </g>
+  <g fill="none" stroke="url(#glow)" stroke-linecap="round" stroke-width="54">
+    <path d="M388 536 A175 175 0 0 1 636 536"/>
+    <path d="M296 444 A305 305 0 0 1 728 444"/>
+  </g>
+  <circle cx="512" cy="660" r="96" fill="#a78bfa" opacity="0.55" filter="url(#blur)"/>
+  <circle cx="512" cy="660" r="54" fill="#f4f3f8"/>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="182.5" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="3"/>
+</svg>
