@@ -112,6 +112,8 @@ draws its own tall header bar that KDE can't replace. `src-tauri/tauri.linux.con
 decorations off and makes the window 32 px taller; `components/TitleBar.vue` (shown when
 `isDecorated()` is false) draws the Glow title bar with drag, minimize and close. Windows and
 macOS keep their native title bars. Window size changes must be made in both config files.
+The Linux window starts hidden (`visible: false`) and `lib.rs` shows it in setup: mapped with
+GTK's frame first, it keeps the frame's shadow margins as extra size once decorations go off.
 
 Linux builds need `libasound2-dev` plus the Tauri WebKitGTK packages (see README).
 Building on Windows/macOS needs a C++ toolchain for FDK AAC.

@@ -31,6 +31,13 @@ pub fn run() {
             // The UI sends the saved volume and EQ on startup; these are just safe defaults.
             app.manage(Player::new(events, 0.6, EqSettings::default()));
             app.manage(RadioBrowser::new()?);
+            // tauri.linux.conf.json creates the window hidden. GTK would otherwise map it with its
+            // client-side frame and keep the frame's shadow margins as extra content size when
+            // decorations are turned off (KWin showed 450 x 802 instead of 400 x 752).
+            #[cfg(target_os = "linux")]
+            if let Some(window) = app.get_webview_window("main") {
+                window.show()?;
+            }
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
