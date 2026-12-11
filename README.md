@@ -105,6 +105,11 @@ then push a matching tag (`git tag v1.2.3 && git push origin v1.2.3`). The Relea
 the Linux and Windows installers, attaches them to a **draft** GitHub release with the changelog
 entry as its notes, and stops there: review the draft and publish it by hand.
 
+To try the installers before tagging, open the **Actions** tab, pick **Build test installers (no
+release)**, click **Run workflow**, choose the branch and the platforms, and start it. It builds
+the same Linux and Windows installers without a tag, version check or release; download them from
+the run's **Artifacts** section (kept for 14 days).
+
 ## License
 
 Copyright © 2026 Nikola Josipović and TRI Media.
