@@ -27,7 +27,7 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
 
 <template>
   <main class="flex h-full flex-col gap-4 p-5">
-    <header class="flex h-11 items-center gap-2">
+    <header class="flex h-11 shrink-0 items-center gap-2">
       <button class="pill-button" @click="emit('navigate', 'browse')">
         <AppIcon name="menu" :size="16" />Browse
       </button>
@@ -50,7 +50,7 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
       </button>
     </header>
 
-    <section class="glass-card flex flex-col gap-3.5">
+    <section class="glass-card flex shrink-0 flex-col gap-3.5">
       <div class="flex items-center gap-3.5">
         <!-- Logo and name together open Station details. -->
         <button
@@ -137,7 +137,7 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
       </div>
     </section>
 
-    <div class="flex items-baseline justify-between px-1">
+    <div class="flex shrink-0 items-baseline justify-between px-1">
       <h2 class="m-0 text-[17px] font-bold">Favorites</h2>
     </div>
 

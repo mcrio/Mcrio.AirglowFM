@@ -7,17 +7,21 @@ import FiltersScreen from "./screens/FiltersScreen.vue";
 import LicensesScreen from "./screens/LicensesScreen.vue";
 import PlayerScreen from "./screens/PlayerScreen.vue";
 import StationScreen from "./screens/StationScreen.vue";
+import TitleBar from "./components/TitleBar.vue";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import type { Station } from "./lib/types";
 import { useBrowseStore } from "./stores/browse";
 import { useLibraryStore } from "./stores/library";
 import { usePlayerStore } from "./stores/player";
 import { useThemeStore } from "./stores/theme";
 
-/** The design's five screens plus About and Licenses, in a fixed 400×720 window: a plain switch,
- *  no router. Browse is kept alive so its results and scroll position survive a trip to Filters or
+/** The design's five screens plus About and Licenses, in a 400-wide window: a plain switch, no
+ *  router. Browse is kept alive so its results and scroll position survive a trip to Filters or
  *  Station details. */
 type Screen = "player" | "browse" | "filters" | "equalizer" | "station" | "about" | "licenses";
 const screen = ref<Screen>("player");
+/** Our own title bar where the window has no native one (Linux, see TitleBar.vue). */
+const customTitleBar = ref(false);
 /** Station shown in Station details, and the screen its back button returns to. */
 const detail = ref<Station | null>(null);
 const detailFrom = ref<Screen>("player");
@@ -28,6 +32,7 @@ const player = usePlayerStore();
 const browse = useBrowseStore();
 
 onMounted(async () => {
+  customTitleBar.value = !(await getCurrentWindow().isDecorated());
   await Promise.all([theme.load(), library.load(), browse.load()]);
   await player.init();
 });
@@ -50,19 +55,31 @@ function openStation(s: Station) {
 </script>
 
 <template>
-  <KeepAlive include="BrowseScreen">
-    <BrowseScreen v-if="screen === 'browse'" @navigate="navigate" @open="openStation" />
-    <FiltersScreen v-else-if="screen === 'filters'" @navigate="navigate" />
-    <EqualizerScreen v-else-if="screen === 'equalizer'" @navigate="navigate" />
-    <StationScreen
-      v-else-if="screen === 'station' && detail"
-      :key="detail.stationuuid"
-      :station="detail"
-      @back="screen = detailFrom"
-      @navigate="navigate"
-    />
-    <AboutScreen v-else-if="screen === 'about'" @back="screen = 'player'" @navigate="navigate" />
-    <LicensesScreen v-else-if="screen === 'licenses'" @back="screen = 'about'" />
-    <PlayerScreen v-else @navigate="navigate" @open="openStation" />
-  </KeepAlive>
+  <!-- Without native decorations there is no window border or shadow, so draw a hairline. -->
+  <div class="relative flex h-full flex-col" :class="customTitleBar ? 'ring-1 ring-line ring-inset' : ''">
+    <!-- Tauri resizes an undecorated window from a 5 px border but shows no cursor there; these
+         strips only add the cursor. The width is fixed, so just the top and bottom edges. -->
+    <template v-if="customTitleBar">
+      <div class="absolute inset-x-0 top-0 z-50 h-[5px] cursor-ns-resize" aria-hidden="true" />
+      <div class="absolute inset-x-0 bottom-0 z-50 h-[5px] cursor-ns-resize" aria-hidden="true" />
+    </template>
+    <TitleBar v-if="customTitleBar" />
+    <div class="min-h-0 grow">
+      <KeepAlive include="BrowseScreen">
+        <BrowseScreen v-if="screen === 'browse'" @navigate="navigate" @open="openStation" />
+        <FiltersScreen v-else-if="screen === 'filters'" @navigate="navigate" />
+        <EqualizerScreen v-else-if="screen === 'equalizer'" @navigate="navigate" />
+        <StationScreen
+          v-else-if="screen === 'station' && detail"
+          :key="detail.stationuuid"
+          :station="detail"
+          @back="screen = detailFrom"
+          @navigate="navigate"
+        />
+        <AboutScreen v-else-if="screen === 'about'" @back="screen = 'player'" @navigate="navigate" />
+        <LicensesScreen v-else-if="screen === 'licenses'" @back="screen = 'about'" />
+        <PlayerScreen v-else @navigate="navigate" @open="openStation" />
+      </KeepAlive>
+    </div>
+  </div>
 </template>
