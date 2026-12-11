@@ -7,7 +7,7 @@ Wayland app id is still the binary name `airglow-fm`; the desktop file matches i
 
 | File | What |
 | --- | --- |
-| `rs.trimedia.apps.airglow_fm.yml` | Manifest: GNOME 51 runtime, Rust and Node 22 SDK extensions, builds from source. |
+| `rs.trimedia.apps.airglow_fm.yml` | Manifest: GNOME 51 runtime, Rust and Node 24 SDK extensions, builds from source. |
 | `cargo-sources.json`, `node-sources.json` | Every crate and npm package, so the build runs offline. Generated. |
 | `rs.trimedia.apps.airglow_fm.metainfo.xml` | AppStream: store text, screenshots, releases. |
 | `rs.trimedia.apps.airglow_fm.desktop` | Launcher entry. |
@@ -29,8 +29,8 @@ Flathub and fails if they are stale.
 ## Build and test locally
 
 ```sh
-flatpak install flathub org.gnome.Sdk//51 org.freedesktop.Sdk.Extension.rust-stable//25.08 \
-  org.freedesktop.Sdk.Extension.node22//25.08 org.flatpak.Builder
+flatpak install flathub org.gnome.Sdk//51 org.freedesktop.Sdk.Extension.rust-stable//26.08 \
+  org.freedesktop.Sdk.Extension.node24//26.08 org.flatpak.Builder
 cd flatpak
 flatpak run org.flatpak.Builder --user --install --force-clean build-dir rs.trimedia.apps.airglow_fm.yml
 flatpak run rs.trimedia.apps.airglow_fm

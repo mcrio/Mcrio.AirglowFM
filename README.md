@@ -63,8 +63,8 @@ developing, run `scripts/linux-dev-desktop-entry.sh` once (`--remove` to undo).
 ### Flatpak
 
 ```sh
-flatpak install flathub org.gnome.Sdk//51 org.freedesktop.Sdk.Extension.rust-stable//25.08 \
-  org.freedesktop.Sdk.Extension.node22//25.08 org.flatpak.Builder
+flatpak install flathub org.gnome.Sdk//51 org.freedesktop.Sdk.Extension.rust-stable//26.08 \
+  org.freedesktop.Sdk.Extension.node24//26.08 org.flatpak.Builder
 cd flatpak
 flatpak run org.flatpak.Builder --user --install --force-clean build-dir rs.trimedia.apps.airglow_fm.yml
 flatpak run rs.trimedia.apps.airglow_fm
