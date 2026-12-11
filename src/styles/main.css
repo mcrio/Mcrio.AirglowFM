@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* Light/dark is a class on <html>, set by the theme store (system by default, manual toggle). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * "Glow" design tokens, taken from the design canvas. Components use the Tailwind names
+ * (bg-surface, text-muted, border-line, ...) so both themes come from these variables.
+ */
+:root {
+  --ag-bg: #f6f5fb;
+  --ag-fg: #1a1730;
+  --ag-muted: #5d5a72;
+  --ag-surface: rgb(255 255 255 / 0.7);
+  --ag-surface-border: rgb(255 255 255 / 0.9);
+  --ag-control: rgb(255 255 255 / 0.6);
+  --ag-line: rgb(26 23 48 / 0.14);
+  --ag-divider: rgb(26 23 48 / 0.08);
+  --ag-accent: #7c3aed;
+  --ag-live: #0f766e;
+  --ag-favorite: #db2777;
+  --ag-glow-1: rgb(124 58 237 / 0.2);
+  --ag-glow-2: rgb(20 184 166 / 0.16);
+  --ag-card-shadow: 0 12px 32px rgb(76 52 160 / 0.12);
+  --ag-play-bg: #1a1730;
+  --ag-play-fg: #ffffff;
+  --ag-play-ring: rgb(255 255 255 / 0.7);
+  --ag-wave-1: #7c3aed;
+  --ag-wave-2: rgb(13 148 136 / 0.7);
+  color-scheme: light;
+}
+
+.dark {
+  --ag-bg: #0b0b10;
+  --ag-fg: #f4f3f8;
+  --ag-muted: #a9a7b8;
+  --ag-surface: rgb(255 255 255 / 0.06);
+  --ag-surface-border: rgb(255 255 255 / 0.12);
+  --ag-control: rgb(255 255 255 / 0.04);
+  --ag-line: rgb(255 255 255 / 0.16);
+  --ag-divider: rgb(255 255 255 / 0.07);
+  --ag-accent: #a78bfa;
+  --ag-live: #5eead4;
+  --ag-favorite: #f472b6;
+  --ag-glow-1: rgb(124 58 237 / 0.38);
+  --ag-glow-2: rgb(20 184 166 / 0.22);
+  --ag-card-shadow: none;
+  --ag-play-bg: rgb(20 20 28 / 0.85);
+  --ag-play-fg: #ffffff;
+  --ag-play-ring: rgb(11 11 16 / 0.6);
+  --ag-wave-1: #a78bfa;
+  --ag-wave-2: rgb(94 234 212 / 0.7);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --color-bg: var(--ag-bg);
+  --color-fg: var(--ag-fg);
+  --color-muted: var(--ag-muted);
+  --color-surface: var(--ag-surface);
+  --color-control: var(--ag-control);
+  --color-line: var(--ag-line);
+  --color-divider: var(--ag-divider);
+  --color-accent: var(--ag-accent);
+  --color-live: var(--ag-live);
+  --color-favorite: var(--ag-favorite);
+}
+
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+    margin: 0;
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased select-none;
+    background-image:
+      radial-gradient(circle at 10% 0%, var(--ag-glow-1), transparent 48%),
+      radial-gradient(circle at 100% 62%, var(--ag-glow-2), transparent 46%);
+    overflow: hidden;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ag-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Frosted card used for the now-playing panel and the EQ. */
+  .glass-card {
+    @apply rounded-3xl border p-5;
+    background: var(--ag-surface);
+    border-color: var(--ag-surface-border);
+    box-shadow: var(--ag-card-shadow);
+    backdrop-filter: blur(20px);
+  }
+  /* Round 44px icon button in the top bars. */
+  .icon-button {
+    @apply flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-control text-fg;
+  }
+  /* Pill button/link (Browse, Reset, chips). */
+  .pill-button {
+    @apply flex h-10 items-center gap-2 rounded-full border border-line bg-control px-4 text-[13px] text-fg;
+  }
+  .range {
+    @apply w-full;
+    accent-color: var(--ag-accent);
+  }
+}

@@ -1,0 +1,150 @@
+<script setup lang="ts">
+import { computed } from "vue";
+import AppIcon from "../components/AppIcon.vue";
+import StationRow from "../components/StationRow.vue";
+import StationTile from "../components/StationTile.vue";
+import WaveBars from "../components/WaveBars.vue";
+import { formatLabel, stationMeta } from "../lib/station";
+import { useLibraryStore } from "../stores/library";
+import { usePlayerStore } from "../stores/player";
+import { useThemeStore } from "../stores/theme";
+
+const emit = defineEmits<{ navigate: ["browse" | "equalizer" | "station"] }>();
+
+const player = usePlayerStore();
+const library = useLibraryStore();
+const theme = useThemeStore();
+
+const statusLine = computed(() => {
+  if (player.state === "error") return player.error ?? "Can't play this station";
+  if (player.state === "connecting") return "Connecting…";
+  return formatLabel(player.codec, player.bitrateKbps);
+});
+const volumeLabel = computed(() => (player.muted || player.volume === 0 ? "Muted" : `${player.volume}%`));
+const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid));
+</script>
+
+<template>
+  <main class="flex h-full flex-col gap-4 p-5">
+    <header class="flex h-11 items-center gap-2">
+      <button class="pill-button" @click="emit('navigate', 'browse')">
+        <AppIcon name="menu" :size="16" />Browse
+      </button>
+      <span class="grow" />
+      <button class="icon-button" aria-label="Search stations" @click="emit('navigate', 'browse')">
+        <AppIcon name="search" />
+      </button>
+      <button
+        class="icon-button"
+        :aria-label="theme.isDark ? 'Switch to light theme' : 'Switch to dark theme'"
+        @click="theme.toggle()"
+      >
+        <AppIcon :name="theme.isDark ? 'sun' : 'moon'" />
+      </button>
+      <button class="icon-button" aria-label="Equalizer" @click="emit('navigate', 'equalizer')">
+        <AppIcon name="eq" />
+      </button>
+    </header>
+
+    <section class="glass-card flex flex-col gap-3.5">
+      <div class="flex items-center gap-3.5">
+        <StationTile
+          :name="player.station?.name ?? 'Airglow FM'"
+          :favicon="player.station?.favicon"
+          :seed="player.station?.stationuuid ?? 'airglow'"
+          :size="64"
+          :radius="18"
+        />
+        <button
+          class="flex min-w-0 grow flex-col gap-[3px] text-left text-fg"
+          :disabled="!player.station"
+          aria-label="Station details"
+          @click="emit('navigate', 'station')"
+        >
+          <h1 class="m-0 truncate text-[22px] font-bold">{{ player.station?.name ?? "Pick a station" }}</h1>
+          <span class="truncate text-[13px] text-muted">
+            {{ player.station ? stationMeta(player.station) : "Browse or search to start listening" }}
+          </span>
+        </button>
+        <button
+          v-if="player.station"
+          class="flex size-11 shrink-0 items-center justify-center rounded-full"
+          :class="isFavorite ? 'text-favorite' : 'text-muted'"
+          :aria-label="isFavorite ? 'Remove from favorites' : 'Add to favorites'"
+          :aria-pressed="isFavorite"
+          @click="library.toggleFavorite(player.station)"
+        >
+          <AppIcon name="heart" :size="22" :filled="isFavorite" />
+        </button>
+      </div>
+
+      <div class="relative">
+        <WaveBars :active="player.state === 'playing'" />
+        <button
+          class="absolute top-1/2 left-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 dark:border-white/30"
+          :style="{
+            background: 'var(--ag-play-bg)',
+            color: 'var(--ag-play-fg)',
+            boxShadow: '0 0 0 8px var(--ag-play-ring)',
+          }"
+          :disabled="!player.station"
+          :aria-label="player.isActive ? 'Stop' : 'Play'"
+          @click="player.togglePlay()"
+        >
+          <AppIcon :name="player.isActive ? 'pause' : 'play'" :size="22" />
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center gap-1 text-center" aria-live="polite">
+        <span class="line-clamp-2 text-[15px] font-semibold">
+          {{ player.title ?? (player.station ? player.station.name : "Nothing playing") }}
+        </span>
+        <span class="text-xs tracking-[0.04em] text-muted">
+          <span v-if="player.state === 'playing'" class="font-bold text-live">● LIVE</span>
+          <template v-if="player.state === 'playing' && statusLine"> · </template>
+          <span :class="player.state === 'error' ? 'text-favorite' : ''">{{ statusLine }}</span>
+        </span>
+      </div>
+
+      <div class="-mt-1 -mb-2 -ml-2 flex h-11 items-center gap-2.5">
+        <button
+          class="flex size-11 shrink-0 items-center justify-center rounded-full text-fg"
+          :aria-label="player.muted ? 'Unmute' : 'Mute'"
+          :aria-pressed="player.muted"
+          @click="player.setMuted(!player.muted)"
+        >
+          <AppIcon :name="player.muted || player.volume === 0 ? 'mute' : 'volume'" :size="20" />
+        </button>
+        <label class="flex grow items-center">
+          <span class="sr-only">Volume</span>
+          <input
+            class="range"
+            type="range"
+            min="0"
+            max="100"
+            :value="player.volume"
+            @input="player.setVolume(Number(($event.target as HTMLInputElement).value))"
+          />
+        </label>
+        <span class="w-11 shrink-0 text-right text-xs text-muted">{{ volumeLabel }}</span>
+      </div>
+    </section>
+
+    <div class="flex items-baseline justify-between px-1">
+      <h2 class="m-0 text-[17px] font-bold">Favorites</h2>
+    </div>
+
+    <div class="-mt-1.5 flex min-h-0 grow flex-col gap-1 overflow-y-auto">
+      <StationRow
+        v-for="s in library.favorites"
+        :key="s.stationuuid"
+        :station="s"
+        :playing="player.station?.stationuuid === s.stationuuid && player.isActive"
+        @play="player.play"
+      />
+      <p v-if="library.favorites.length === 0" class="px-1 text-[13px] text-muted">
+        Tap the heart on a station to keep it here.
+      </p>
+    </div>
+  </main>
+</template>

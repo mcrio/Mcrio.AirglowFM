@@ -1,0 +1,98 @@
+# Airglow FM
+
+Lightweight cross-platform (Windows, macOS, Linux) desktop internet radio player.
+Tauri 2 + Rust backend, Vue 3 + TypeScript + Tailwind CSS 4 + Pinia frontend, built with Vite.
+
+## Source of truth
+
+- **Design**: the "Glow" design canvas (https://claude.ai/artifact/XUnzw5DBZ5fAWCHEmw9tPa) is
+  authoritative for layout, colors and type. Five screens, each in dark and light: player,
+  browse/search, filters, station details, equalizer. Window is a fixed 400 × 720 mini player.
+  Station names in the mockups are example data. EQ sliders are static in the mockup but must
+  be draggable in the app.
+- **Stack proposal**: https://claude.ai/artifact/4cifpo6sTESKdLZDinYgnu
+
+## Decisions (don't revisit without asking)
+
+- Tauri, not Electron: small download and memory use.
+- Audio plays through Rust (cpal), never through the webview `<audio>` element.
+- Station data from the Radio Browser API only. Rules: descriptive user agent
+  (`AirglowFM/<version>`), pick a mirror from `all.api.radio-browser.info` with failover,
+  report a click (`/json/url/{uuid}`) every time the user starts a station.
+- Theme follows the system by default; the sun/moon button switches manually.
+- AAC is decoded by Fraunhofer FDK AAC (HE-AAC support). Its license is not GPL-compatible:
+  never relicense the app as GPL, and keep `licenses/FDK-AAC-NOTICE.txt` bundled.
+- Out of scope: adding stations to the directory, map view, Opus and HLS streams (v1).
+  HLS stations are filtered out of search results.
+
+## Layout
+
+```
+src/                      Vue UI
+  App.vue                 screen switch (no router; 5 screens)
+  screens/                one component per design screen
+  components/             StationTile (logo + initials fallback), StationRow, WaveBars, AppIcon
+  stores/                 Pinia: player (playback + volume + EQ), library (favorites, recents), theme
+  lib/api.ts              typed wrappers for every Rust command + the player event
+  lib/types.ts            TS mirrors of the Rust types (keep in sync)
+  lib/persist.ts          tauri-plugin-store files: settings.json, library.json
+  styles/main.css         Tailwind + Glow tokens (CSS variables, light in :root, dark in .dark)
+src-tauri/src/
+  lib.rs                  app setup, plugins, managed state
+  commands.rs             the whole invoke surface; keep commands thin
+  audio/                  playback engine (see below)
+  radio_browser/          API client, mirror failover (servers.rs), models
+src-tauri/tests/fixtures/ short MP3 / AAC / Vorbis tones for the pipeline tests
+```
+
+## Audio pipeline
+
+```
+HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip (icy-metadata)
+  → Symphonia probe/demux → decode (Symphonia MP3/Vorbis/FLAC, FDK for AAC)
+  → stereo f32 → rubato resample to device rate → rtrb ring buffer
+  → cpal callback: EQ (5 biquads) → volume → device format
+```
+
+- Threads: `audio-control` owns the cpal stream (not `Send`); one `audio-decoder` thread per
+  station start, stopped via a cancel flag and never joined; the cpal callback.
+- The cpal callback must stay real-time safe: no allocation, no blocking locks (EQ updates use
+  `try_lock` + a version counter), no logging.
+- Symphonia's own AAC decoder is deliberately **not** registered (it conflicts with FDK).
+- Resampler follows the decoded buffer's rate, not the headers (HE-AAC doubles it).
+- Reconnects up to 4 times with backoff; a connection that lasted 15 s resets the counter.
+- Events to the UI: `player://event`, `{kind: "state" | "title", stationId, ...}`. The UI
+  ignores events for a station it has switched away from.
+- EQ bands: 60, 230, 910, 3600, 14000 Hz, ±12 dB, Q 0.9, applies to every station.
+
+## Conventions
+
+- Rust: edition 2024, `rustfmt.toml` (width 120). `cargo clippy --all-targets -- -D warnings`
+  must be clean. Errors to the UI are plain user-facing sentences (see `error.rs`).
+- Radio Browser fields keep their API names end to end (`stationuuid`, `url_resolved`, ...).
+  Our own types use camelCase on the wire (`#[serde(rename_all = "camelCase")]`).
+- Frontend: `<script setup lang="ts">`, Composition API, Pinia setup stores. Style with the
+  token classes (`bg-surface`, `text-muted`, `border-line`, `text-accent`, ...) and the
+  component classes in `main.css` (`glass-card`, `icon-button`, `pill-button`), not raw hex.
+  Both themes must work for every change.
+- Accessibility as in the design: real `<button>`s, `aria-label` on icon-only buttons,
+  44 px touch targets.
+- Persist user data only through `lib/persist.ts`.
+- Keep npm `@tauri-apps/*` packages on the same minor version as their Rust crates
+  (the Tauri CLI warns on mismatch).
+
+## Commands
+
+```sh
+npm install
+npm run tauri dev                    # run with hot reload
+npx vue-tsc --noEmit                 # type-check UI
+npm run build                        # build UI only
+cd src-tauri
+cargo test                           # unit + local-HTTP pipeline tests (no network needed)
+cargo clippy --all-targets -- -D warnings
+cargo fmt --check
+```
+
+Linux builds need `libasound2-dev` plus the Tauri WebKitGTK packages (see README).
+Building on Windows/macOS needs a C++ toolchain for FDK AAC.

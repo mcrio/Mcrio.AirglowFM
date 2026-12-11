@@ -1,0 +1,64 @@
+/** Radio Browser station, as passed through by the Rust backend (API field names). */
+export interface Station {
+  stationuuid: string;
+  name: string;
+  url: string;
+  url_resolved: string;
+  homepage: string;
+  favicon: string;
+  tags: string;
+  country: string;
+  countrycode: string;
+  state: string;
+  language: string;
+  languagecodes: string;
+  votes: number;
+  codec: string;
+  bitrate: number;
+  hls: number;
+  lastcheckok: number;
+  lastchecktime_iso8601: string;
+  clickcount: number;
+  clicktrend: number;
+}
+
+export interface Category {
+  name: string;
+  code?: string;
+  iso_639?: string;
+  stationcount: number;
+}
+
+export type SortOrder = "popular" | "trending" | "topVoted" | "name" | "random";
+
+export interface SearchQuery {
+  name?: string;
+  tag?: string;
+  countrycode?: string;
+  language?: string;
+  order?: SortOrder;
+  codec?: string;
+  bitrateMin?: number;
+  hideBroken?: boolean;
+  limit?: number;
+  offset?: number;
+}
+
+export interface EqSettings {
+  enabled: boolean;
+  /** dB per band, -12..12: 60 Hz, 230 Hz, 910 Hz, 3.6 kHz, 14 kHz */
+  gainsDb: [number, number, number, number, number];
+}
+
+export type PlayerState = "connecting" | "playing" | "stopped" | "error";
+
+export type PlayerEvent =
+  | {
+      kind: "state";
+      stationId: string;
+      state: PlayerState;
+      codec: string | null;
+      bitrateKbps: number | null;
+      message: string | null;
+    }
+  | { kind: "title"; stationId: string; title: string };

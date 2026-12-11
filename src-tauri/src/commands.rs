@@ -1,0 +1,89 @@
+//! Everything the UI can call. Keep these thin: logic lives in `audio` and `radio_browser`.
+
+use tauri::State;
+
+use crate::audio::Player;
+use crate::audio::eq::EqSettings;
+use crate::error::{AppError, AppResult};
+use crate::radio_browser::models::{Category, SearchQuery, Station, VoteResult};
+use crate::radio_browser::{CategoryKind, RadioBrowser};
+
+/// Starts a station: reports the click to Radio Browser (required by its usage rules), then
+/// plays the resolved stream URL. A failed click never blocks playback.
+#[tauri::command]
+pub async fn play_station(
+    player: State<'_, Player>,
+    rb: State<'_, RadioBrowser>,
+    stationuuid: String,
+    url: String,
+) -> AppResult<()> {
+    let resolved = match rb.click(&stationuuid).await {
+        Ok(u) => u,
+        Err(e) => {
+            log::warn!("click report failed for {stationuuid}: {e}");
+            None
+        }
+    };
+    let url = resolved.unwrap_or(url);
+    if !(url.starts_with("http://") || url.starts_with("https://")) {
+        return Err(AppError::Audio("This station has no playable stream address".into()));
+    }
+    player.play(stationuuid, url);
+    Ok(())
+}
+
+#[tauri::command]
+pub fn stop(player: State<'_, Player>) {
+    player.stop();
+}
+
+/// `volume` is the slider position, 0.0..=1.0.
+#[tauri::command]
+pub fn set_volume(player: State<'_, Player>, volume: f32) {
+    player.set_volume(volume);
+}
+
+#[tauri::command]
+pub fn set_muted(player: State<'_, Player>, muted: bool) {
+    player.set_muted(muted);
+}
+
+#[tauri::command]
+pub fn set_equalizer(player: State<'_, Player>, settings: EqSettings) {
+    player.set_eq(settings);
+}
+
+#[tauri::command]
+pub fn is_buffering(player: State<'_, Player>) -> bool {
+    player.is_buffering()
+}
+
+#[tauri::command]
+pub async fn search_stations(rb: State<'_, RadioBrowser>, query: SearchQuery) -> AppResult<Vec<Station>> {
+    rb.search(&query).await.map_err(AppError::RadioBrowser)
+}
+
+#[tauri::command]
+pub async fn list_categories(
+    rb: State<'_, RadioBrowser>,
+    kind: String,
+    limit: Option<u32>,
+) -> AppResult<Vec<Category>> {
+    let kind = match kind.as_str() {
+        "tags" => CategoryKind::Tags,
+        "countries" => CategoryKind::Countries,
+        "languages" => CategoryKind::Languages,
+        other => return Err(AppError::RadioBrowser(format!("unknown category kind: {other}"))),
+    };
+    rb.categories(kind, limit.unwrap_or(100)).await.map_err(AppError::RadioBrowser)
+}
+
+#[tauri::command]
+pub async fn stations_by_uuid(rb: State<'_, RadioBrowser>, uuids: Vec<String>) -> AppResult<Vec<Station>> {
+    rb.stations_by_uuid(&uuids).await.map_err(AppError::RadioBrowser)
+}
+
+#[tauri::command]
+pub async fn vote_station(rb: State<'_, RadioBrowser>, stationuuid: String) -> AppResult<VoteResult> {
+    rb.vote(&stationuuid).await.map_err(AppError::RadioBrowser)
+}

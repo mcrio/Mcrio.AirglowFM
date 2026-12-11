@@ -1,0 +1,41 @@
+import { defineStore } from "pinia";
+import { computed, ref } from "vue";
+import { libraryFile } from "../lib/persist";
+import type { Station } from "../lib/types";
+
+const MAX_RECENTS = 30;
+
+/** Favorites and recently played, saved locally. Full station records are stored so the
+ *  lists work offline and don't need an API call on startup. */
+export const useLibraryStore = defineStore("library", () => {
+  const favorites = ref<Station[]>([]);
+  const recents = ref<Station[]>([]);
+
+  const favoriteIds = computed(() => new Set(favorites.value.map((s) => s.stationuuid)));
+
+  async function load() {
+    favorites.value = (await libraryFile.get<Station[]>("favorites")) ?? [];
+    recents.value = (await libraryFile.get<Station[]>("recents")) ?? [];
+  }
+
+  function isFavorite(id: string | undefined): boolean {
+    return !!id && favoriteIds.value.has(id);
+  }
+
+  function toggleFavorite(station: Station) {
+    favorites.value = isFavorite(station.stationuuid)
+      ? favorites.value.filter((s) => s.stationuuid !== station.stationuuid)
+      : [station, ...favorites.value];
+    void libraryFile.set("favorites", favorites.value);
+  }
+
+  function addRecent(station: Station) {
+    recents.value = [station, ...recents.value.filter((s) => s.stationuuid !== station.stationuuid)].slice(
+      0,
+      MAX_RECENTS,
+    );
+    void libraryFile.set("recents", recents.value);
+  }
+
+  return { favorites, recents, load, isFavorite, toggleFavorite, addRecent };
+});

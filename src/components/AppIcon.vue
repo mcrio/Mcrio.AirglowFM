@@ -1,0 +1,57 @@
+<script setup lang="ts">
+/** Stroke icons from the design canvas. Decorative: give the parent button an aria-label. */
+defineProps<{
+  name: "menu" | "search" | "sun" | "moon" | "eq" | "heart" | "play" | "pause" | "volume" | "mute" | "back";
+  size?: number;
+  filled?: boolean;
+}>();
+</script>
+
+<template>
+  <svg
+    :width="size ?? 18"
+    :height="size ?? 18"
+    viewBox="0 0 24 24"
+    :fill="filled ? 'currentColor' : 'none'"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path v-if="name === 'menu'" d="M4 7h16M4 12h16M4 17h16" />
+    <template v-else-if="name === 'search'">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </template>
+    <template v-else-if="name === 'sun'">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </template>
+    <path v-else-if="name === 'moon'" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+    <template v-else-if="name === 'eq'">
+      <path d="M6 4v16M12 4v16M18 4v16" />
+      <circle cx="6" cy="14" r="2" class="fill-bg" />
+      <circle cx="12" cy="8" r="2" class="fill-bg" />
+      <circle cx="18" cy="16" r="2" class="fill-bg" />
+    </template>
+    <path
+      v-else-if="name === 'heart'"
+      d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5c-2.2 4.6-9.2 9-9.2 9z"
+    />
+    <path v-else-if="name === 'play'" d="M7 4v16l13-8z" fill="currentColor" stroke="none" />
+    <template v-else-if="name === 'pause'">
+      <rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none" />
+      <rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none" />
+    </template>
+    <template v-else-if="name === 'volume'">
+      <path d="M11 5 6 9H2v6h4l5 4z" />
+      <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+    </template>
+    <template v-else-if="name === 'mute'">
+      <path d="M11 5 6 9H2v6h4l5 4z" />
+      <path d="m16 9 6 6M22 9l-6 6" />
+    </template>
+    <path v-else-if="name === 'back'" d="m15 6-6 6 6 6" />
+  </svg>
+</template>
