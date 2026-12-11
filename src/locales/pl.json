@@ -168,8 +168,7 @@
     "email": "Napisz na {address}",
     "stationDirectory": "Katalog stacji",
     "stationDirectoryText": "Stacje pochodzą z Radio Browser, darmowego katalogu społeczności, niezwiązanego z Airglow FM.",
-    "sourceCode": "Kod źródłowy",
-    "licenses": "Licencje",
+    "licenses": "Licencje open source",
     "llmCredit": "Powstało przy pomocy LLM, który niestrudzenie pisał i nie prosił ani o kawę, ani o uznanie.",
     "mitLicense": "Licencja MIT",
     "openFailed": "Nie udało się otworzyć linku: {error}"

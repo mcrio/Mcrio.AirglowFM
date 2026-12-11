@@ -168,8 +168,7 @@
     "email": "Enviar e-mail para {address}",
     "stationDirectory": "Diretório de rádios",
     "stationDirectoryText": "As rádios vêm do Radio Browser, um diretório comunitário gratuito sem vínculo com o Airglow FM.",
-    "sourceCode": "Código-fonte",
-    "licenses": "Licenças",
+    "licenses": "Licenças de código aberto",
     "llmCredit": "Feito com a ajuda de um LLM, que digitou sem parar e não pediu nem café nem crédito.",
     "mitLicense": "Licença MIT",
     "openFailed": "Não foi possível abrir o link: {error}"

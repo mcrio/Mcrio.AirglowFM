@@ -168,8 +168,7 @@
     "email": "Pošalji imejl na {address}",
     "stationDirectory": "Imenik stanica",
     "stationDirectoryText": "Stanice dolaze iz Radio Browser-a, besplatnog imenika zajednice koji nije povezan sa Airglow FM-om.",
-    "sourceCode": "Izvorni kod",
-    "licenses": "Licence",
+    "licenses": "Licence otvorenog koda",
     "llmCredit": "Nastalo uz pomoć LLM-a, koji je neumorno kucao i nije tražio ni kafu ni zasluge.",
     "mitLicense": "MIT licenca",
     "openFailed": "Link nije mogao da se otvori: {error}"

@@ -168,8 +168,7 @@
     "email": "发送邮件至 {address}",
     "stationDirectory": "电台目录",
     "stationDirectoryText": "电台数据来自 Radio Browser，这是一个免费的社区目录，与 Airglow FM 无关联。",
-    "sourceCode": "源代码",
-    "licenses": "许可证",
+    "licenses": "开源许可证",
     "llmCredit": "在 LLM 的协助下完成：它不知疲倦地敲代码，既不要咖啡也不要署名。",
     "mitLicense": "MIT 许可证",
     "openFailed": "无法打开链接：{error}"

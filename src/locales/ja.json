@@ -168,8 +168,7 @@
     "email": "{address} にメール",
     "stationDirectory": "局のディレクトリ",
     "stationDirectoryText": "局の情報は Radio Browser から取得しています。Airglow FM とは提携していない、無料のコミュニティディレクトリです。",
-    "sourceCode": "ソースコード",
-    "licenses": "ライセンス",
+    "licenses": "オープンソースライセンス",
     "llmCredit": "LLM の協力で作られました。疲れ知らずにタイプし、コーヒーもクレジットも求めませんでした。",
     "mitLicense": "MIT ライセンス",
     "openFailed": "リンクを開けませんでした：{error}"
