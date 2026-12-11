@@ -60,11 +60,17 @@ const ENDONYMS: Record<Locale, string> = {
   "zh-CN": "中文（简体）",
 };
 
+/** Sorts as another name: Serbian in Cyrillic goes right after Serbian in Latin, not among the
+ *  Cyrillic names at the end. */
+const SORT_AS: Partial<Record<Locale, string>> = { "sr-Cyrl": `${ENDONYMS["sr-Latn"]}\u{10FFFF}` };
+
 /** Alphabetical by endonym with the root collation, so the order is the same whatever the UI
- *  language is: Latin script first, then Cyrillic, then Chinese and Japanese. */
+ *  language is: Latin script first (with both Serbian scripts together), then Cyrillic, then
+ *  Chinese and Japanese. */
 export const LANGUAGES: { code: Locale; name: string }[] = (Object.keys(ENDONYMS) as Locale[])
-  .map((code) => ({ code, name: ENDONYMS[code] }))
-  .sort((a, b) => a.name.localeCompare(b.name, "und"));
+  .map((code) => ({ code, name: ENDONYMS[code], key: SORT_AS[code] ?? ENDONYMS[code] }))
+  .sort((a, b) => a.key.localeCompare(b.key, "und"))
+  .map(({ code, name }) => ({ code, name }));
 
 export function endonym(code: Locale): string {
   return ENDONYMS[code];
