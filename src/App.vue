@@ -15,7 +15,6 @@ import type { Station } from "./lib/types";
 import { useBrowseStore } from "./stores/browse";
 import { useLibraryStore } from "./stores/library";
 import { usePlayerStore } from "./stores/player";
-import { useThemeStore } from "./stores/theme";
 import { useMediaControlsStore } from "./stores/mediaControls";
 import { useTrayStore } from "./stores/tray";
 
@@ -39,14 +38,13 @@ const customTitleBar = ref(false);
 const detail = ref<Station | null>(null);
 const detailFrom = ref<Screen>("player");
 
-const theme = useThemeStore();
 const library = useLibraryStore();
 const player = usePlayerStore();
 const browse = useBrowseStore();
 
 onMounted(async () => {
   customTitleBar.value = !(await getCurrentWindow().isDecorated());
-  await Promise.all([theme.load(), library.load(), browse.load()]);
+  await Promise.all([library.load(), browse.load()]);
   await player.init();
   await Promise.all([useTrayStore().init(), useMediaControlsStore().init()]);
 });

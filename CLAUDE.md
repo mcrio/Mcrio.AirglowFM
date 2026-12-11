@@ -19,7 +19,9 @@ Tauri 2 + Rust backend, Vue 3 + TypeScript + Tailwind CSS 4 + Pinia frontend, bu
 - Station data from the Radio Browser API only. Rules: descriptive user agent
   (`AirglowFM/<version>`), pick a mirror from `all.api.radio-browser.info` with failover,
   report a click (`/json/url/{uuid}`) every time the user starts a station.
-- Theme follows the system by default; Settings (gear on the player) offers System, Light, Dark.
+- Theme is Dark by default; Settings (gear on the player) offers System, Light, Dark. A saved choice is kept.
+  `index.html` starts with `class="dark"` and the window's `backgroundColor` is the dark bg, so nothing
+  flashes light on startup.
 - AAC is decoded by Fraunhofer FDK AAC (HE-AAC support). Its license is not GPL-compatible:
   never relicense the app as GPL, and keep `licenses/FDK-AAC-NOTICE.txt` bundled.
 - Out of scope: adding stations to the directory, map view, Opus and HLS streams (v1).

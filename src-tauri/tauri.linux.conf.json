@@ -12,6 +12,7 @@
         "resizable": true,
         "maximizable": false,
         "center": true,
+        "backgroundColor": "#0b0b10",
         "decorations": false,
         "visible": false
       }

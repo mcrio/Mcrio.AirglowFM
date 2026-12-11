@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Light/dark is a class on <html>, set by the theme store (system by default, manual toggle). */
+/* Light/dark is a class on <html>, set by the theme store (dark by default; System, Light, Dark in Settings). */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
