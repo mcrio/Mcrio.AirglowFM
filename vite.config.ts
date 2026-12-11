@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import VueI18nPlugin from "@intlify/unplugin-vue-i18n/vite";
 // @ts-expect-error type error without @types/node package
 import process from "node:process";
-import pkg from "./package.json";
+import pkg from "./package.json" with { type: "json" };
 
 const host = process.env.TAURI_DEV_HOST;
 
