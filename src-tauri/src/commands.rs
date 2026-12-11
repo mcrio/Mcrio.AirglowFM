@@ -5,6 +5,7 @@ use tauri::State;
 use crate::audio::Player;
 use crate::audio::eq::EqSettings;
 use crate::error::{AppError, AppResult};
+use crate::media_controls::{self, MediaInfo};
 use crate::radio_browser::models::{Category, SearchQuery, Station, VoteResult};
 use crate::radio_browser::{CategoryKind, RadioBrowser};
 use crate::tray::{self, TrayInfo, TrayState};
@@ -102,6 +103,12 @@ pub fn set_tray_info(app: tauri::AppHandle, info: TrayInfo) {
     if let Err(e) = tray::set_info(&app, info) {
         log::warn!("can't update the tray menu: {e}");
     }
+}
+
+/// Updates the system media controls (MPRIS, Windows media flyout, macOS Now Playing).
+#[tauri::command]
+pub fn set_media_info(app: tauri::AppHandle, info: MediaInfo) {
+    media_controls::set_info(&app, info);
 }
 
 /// The current "close to tray" setting (the platform default until the UI sends the saved one).

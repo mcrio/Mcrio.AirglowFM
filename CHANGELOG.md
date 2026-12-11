@@ -4,6 +4,16 @@ All notable changes to Airglow FM. The format follows [Keep a Changelog](https:/
 and the project uses [Semantic Versioning](https://semver.org/). Release notes for Flathub live in
 `flatpak/rs.trimedia.apps.airglow_fm.metainfo.xml`; keep the two in step.
 
+## [1.1.0] - 2026-12-11
+
+### Added
+
+- Media keys and the system media controls: the Play/Pause and Stop keys work, and the station,
+  the current song and Play/Pause/Stop appear in the desktop's media player (MPRIS: the KDE and
+  GNOME panels and lock screen), the Windows media flyout and lock screen, and macOS Control
+  Center / Now Playing. A live stream can't pause, so Pause stops it, like the player's button.
+  The app adds no keyboard shortcuts of its own.
+
 ## [1.0.0] - 2026-12-11
 
 First public release, under the Mozilla Public License 2.0.
@@ -36,4 +46,5 @@ First public release, under the Mozilla Public License 2.0.
   Portuguese (Brazil), Russian, Serbian (Cyrillic and Latin), Turkish and Chinese (Simplified).
 - Windows, macOS and Linux (Flathub).
 
+[1.1.0]: https://github.com/mcrio/Mcrio.AirglowFM/releases/tag/v1.1.0
 [1.0.0]: https://github.com/mcrio/Mcrio.AirglowFM/releases/tag/v1.0.0

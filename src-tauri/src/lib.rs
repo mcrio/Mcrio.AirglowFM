@@ -5,6 +5,7 @@ mod audio;
 mod commands;
 mod error;
 mod locale;
+mod media_controls;
 mod radio_browser;
 mod tray;
 
@@ -59,6 +60,8 @@ pub fn run() {
                 }
                 window.show()?;
             }
+            // After the window: Windows ties its media controls to it.
+            media_controls::start(app.handle());
             Ok(())
         })
         .on_window_event(|window, event| match event {
@@ -85,6 +88,7 @@ pub fn run() {
             commands::vote_station,
             commands::system_locales,
             commands::set_tray_info,
+            commands::set_media_info,
             commands::close_to_tray,
             commands::set_close_to_tray,
         ])
