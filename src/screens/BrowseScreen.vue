@@ -252,7 +252,15 @@ onMounted(() => {
   void loadCategories(browse.tab);
   void systemPlace().then((p) => (place.value = p));
 });
-onActivated(refreshRowRecents);
+const searchInput = ref<HTMLInputElement | null>(null);
+onActivated(() => {
+  refreshRowRecents();
+  if (browse.focusSearch) {
+    browse.focusSearch = false;
+    showAll.value = false;
+    void nextTick(() => searchInput.value?.focus());
+  }
+});
 </script>
 
 <template>
@@ -281,6 +289,7 @@ onActivated(refreshRowRecents);
       <AppIcon name="search" :size="16" />
       <span class="sr-only">{{ t("browse.searchLabel") }}</span>
       <input
+        ref="searchInput"
         v-model="browse.query"
         type="search"
         class="min-w-0 grow bg-transparent text-sm text-fg outline-none placeholder:text-muted"

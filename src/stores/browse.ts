@@ -72,6 +72,8 @@ export const useBrowseStore = defineStore("browse", () => {
   const tab = ref<CategoryTab>("tags");
   const picks = ref<Record<CategoryTab, Pick | null>>({ tags: null, countries: null, languages: null });
   /** Most recent first; saved in settings.json so they survive restarts. */
+  /** Set by the player's Search button: Browse focuses its search box when it next opens. */
+  const focusSearch = ref(false);
   const recentPicks = ref<Record<CategoryTab, Pick[]>>({ tags: [], countries: [], languages: [] });
 
   const filtersActive = computed(
@@ -144,6 +146,7 @@ export const useBrowseStore = defineStore("browse", () => {
     tab,
     picks,
     recentPicks,
+    focusSearch,
     filtersActive,
     searchQuery,
     load,

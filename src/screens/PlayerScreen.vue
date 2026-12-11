@@ -8,6 +8,7 @@ import WaveBars from "../components/WaveBars.vue";
 import { errorText } from "../lib/errors";
 import { formatLabel, stationMeta } from "../lib/station";
 import type { Station } from "../lib/types";
+import { useBrowseStore } from "../stores/browse";
 import { useLibraryStore } from "../stores/library";
 import { usePlayerStore } from "../stores/player";
 import { useThemeStore } from "../stores/theme";
@@ -17,6 +18,13 @@ const emit = defineEmits<{ navigate: ["browse" | "equalizer" | "station" | "abou
 const player = usePlayerStore();
 const library = useLibraryStore();
 const theme = useThemeStore();
+const browse = useBrowseStore();
+
+/** The magnifier opens Browse ready to type; the Browse button doesn't. */
+function openSearch() {
+  browse.focusSearch = true;
+  emit("navigate", "browse");
+}
 const { t, locale } = useI18n();
 
 const statusLine = computed(() => {
@@ -39,7 +47,7 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
         <AppIcon name="menu" :size="16" />{{ t("player.browse") }}
       </button>
       <span class="grow" />
-      <button class="icon-button" :aria-label="t('player.searchStations')" @click="emit('navigate', 'browse')">
+      <button class="icon-button" :aria-label="t('player.searchStations')" @click="openSearch">
         <AppIcon name="search" />
       </button>
       <button
