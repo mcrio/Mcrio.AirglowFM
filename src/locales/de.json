@@ -178,7 +178,6 @@
     "title": "Über",
     "version": "Version {version}",
     "publisher": "Herausgeber",
-    "developedBy": "Entwickelt von",
     "website": "Website",
     "support": "Support",
     "email": "E-Mail an {address}",
@@ -186,7 +185,6 @@
     "stationDirectoryText": "Die Sender stammen von Radio Browser, einem freien Community-Verzeichnis, das nicht mit Airglow FM verbunden ist.",
     "licenses": "Open-Source-Lizenzen",
     "llmCredit": "Entstanden mit Hilfe eines LLM, das unermüdlich tippte und weder Kaffee noch Anerkennung verlangte.",
-    "mitLicense": "MIT-Lizenz",
     "openFailed": "Der Link konnte nicht geöffnet werden: {error}"
   },
   "licenses": {

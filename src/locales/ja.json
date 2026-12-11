@@ -178,7 +178,6 @@
     "title": "このアプリについて",
     "version": "バージョン {version}",
     "publisher": "発行元",
-    "developedBy": "開発者",
     "website": "ウェブサイト",
     "support": "サポート",
     "email": "{address} にメール",
@@ -186,7 +185,6 @@
     "stationDirectoryText": "局の情報は Radio Browser から取得しています。Airglow FM とは提携していない、無料のコミュニティディレクトリです。",
     "licenses": "オープンソースライセンス",
     "llmCredit": "LLM の協力で作られました。疲れ知らずにタイプし、コーヒーもクレジットも求めませんでした。",
-    "mitLicense": "MIT ライセンス",
     "openFailed": "リンクを開けませんでした：{error}"
   },
   "licenses": {

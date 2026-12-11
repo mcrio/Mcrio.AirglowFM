@@ -178,7 +178,6 @@
     "title": "Hakkında",
     "version": "Sürüm {version}",
     "publisher": "Yayıncı",
-    "developedBy": "Geliştiren",
     "website": "Web sitesi",
     "support": "Destek",
     "email": "E-posta gönder: {address}",
@@ -186,7 +185,6 @@
     "stationDirectoryText": "İstasyonlar, Airglow FM ile bağlantısı olmayan ücretsiz bir topluluk dizini olan Radio Browser'dan gelir.",
     "licenses": "Açık kaynak lisansları",
     "llmCredit": "Yorulmadan yazan, ne kahve ne de övgü isteyen bir LLM'in desteğiyle geliştirildi.",
-    "mitLicense": "MIT Lisansı",
     "openFailed": "Bağlantı açılamadı: {error}"
   },
   "licenses": {

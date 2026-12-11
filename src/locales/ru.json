@@ -178,7 +178,6 @@
     "title": "О программе",
     "version": "Версия {version}",
     "publisher": "Издатель",
-    "developedBy": "Разработчик",
     "website": "Сайт",
     "support": "Поддержка",
     "email": "Написать на {address}",
@@ -186,7 +185,6 @@
     "stationDirectoryText": "Станции берутся из Radio Browser — бесплатного каталога сообщества, не связанного с Airglow FM.",
     "licenses": "Лицензии открытого ПО",
     "llmCredit": "Создано при помощи LLM, которая неутомимо печатала и не просила ни кофе, ни благодарности.",
-    "mitLicense": "Лицензия MIT",
     "openFailed": "Не удалось открыть ссылку: {error}"
   },
   "licenses": {
