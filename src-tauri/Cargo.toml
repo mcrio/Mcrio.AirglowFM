@@ -1,0 +1,48 @@
+[package]
+name = "airglow-fm"
+version = "0.1.0"
+description = "Airglow FM, a lightweight desktop internet radio player"
+authors = ["Mcrio"]
+edition = "2024"
+rust-version = "1.85"
+
+[lib]
+# The `_lib` suffix keeps the lib name distinct from the bin name (Windows quirk, cargo#8519).
+name = "airglow_fm_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-store = "2"
+tauri-plugin-clipboard-manager = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+log = "0.4"
+
+# Networking (streams + Radio Browser API). rustls avoids OpenSSL on Linux.
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "query", "blocking", "http2"] }
+icy-metadata = "0.6"
+
+# Audio pipeline
+symphonia = { version = "0.6", default-features = false, features = ["mp3", "aac", "isomp4", "ogg", "vorbis", "flac", "wav", "pcm", "adpcm"] }
+symphonia-adapter-fdk-aac = "0.2"
+rubato = "5"
+biquad = "0.6"
+cpal = "0.18"
+rtrb = "0.4"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "macros"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
+

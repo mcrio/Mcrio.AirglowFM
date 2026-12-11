@@ -1,3 +1,49 @@
 # Airglow FM
 
-A lightweight, cross-platform desktop internet radio player (Windows, macOS, Linux), built with Tauri.
+A lightweight, cross-platform desktop internet radio player for Windows, macOS and Linux.
+Stations come from the community [Radio Browser](https://www.radio-browser.info/) directory.
+
+Built with [Tauri 2](https://tauri.app/) (Rust) and Vue 3 + TypeScript + Tailwind CSS.
+Audio is decoded and played in Rust, not in the webview, so playback behaves the same on
+every system.
+
+## Status
+
+Early development. Working now: search by name, play a station with live song titles,
+volume and mute, favorites and recently played (saved locally), light/dark theme. The
+equalizer engine is in place; its screen, browsing by genre/country/language, filters and
+station details are next.
+
+## Development
+
+Prerequisites:
+
+- Rust (stable, 1.85+) and Node.js 20+
+- Platform packages from the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
+  On Debian/Ubuntu also `libasound2-dev` for audio output:
+
+  ```sh
+  sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev \
+    libssl-dev libayatana-appindicator3-dev librsvg2-dev libasound2-dev pkg-config
+  ```
+
+- A C++ compiler (the FDK AAC decoder is compiled from source): MSVC Build Tools on
+  Windows, Xcode Command Line Tools on macOS, `build-essential` on Linux.
+
+```sh
+npm install
+npm run tauri dev       # run the app with hot reload
+npm run tauri build     # release build and installers
+```
+
+Checks (also run in CI):
+
+```sh
+npx vue-tsc --noEmit
+cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
+```
+
+## Licenses
+
+Third-party notices, including the Fraunhofer FDK AAC license, are in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
