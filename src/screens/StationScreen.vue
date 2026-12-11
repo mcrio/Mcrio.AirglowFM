@@ -42,6 +42,17 @@ onMounted(async () => {
 
 const isFavorite = computed(() => library.isFavorite(station.value.stationuuid));
 
+// Same rule as the player and the media controls: connecting or reconnecting counts as playing,
+// and pausing a live stream stops it. Colors match the play button on StationRow.
+const isThisPlaying = computed(
+  () => player.isActive && player.station?.stationuuid === station.value.stationuuid,
+);
+
+function togglePlay() {
+  if (isThisPlaying.value) void player.togglePlay();
+  else void player.play(station.value);
+}
+
 const place = computed(() =>
   [station.value.state, countryName(station.value.countrycode, station.value.country)]
     .filter((s) => s?.trim())
@@ -214,6 +225,15 @@ function showGenre(tag: string) {
           </span>
         </div>
       </section>
+
+      <button
+        class="flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border text-sm font-semibold"
+        :class="isThisPlaying ? 'border-accent bg-accent text-white' : 'border-line text-fg'"
+        @click="togglePlay"
+      >
+        <AppIcon :name="isThisPlaying ? 'pause' : 'play'" :size="16" />
+        {{ isThisPlaying ? t("station.pause") : t("common.play") }}
+      </button>
 
       <div class="flex shrink-0 gap-2">
         <button
