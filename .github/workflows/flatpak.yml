@@ -29,7 +29,7 @@ jobs:
           sudo docker image prune -af >/dev/null || true
           df -h /
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Flatpak and the build tools
         run: |
@@ -65,7 +65,7 @@ jobs:
         working-directory: flatpak
         run: dbus-run-session flatpak run --command=flatpak-builder-lint org.flatpak.Builder repo repo
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: airglow-fm-flatpak
           path: flatpak/airglow-fm.flatpak

@@ -36,7 +36,7 @@ jobs:
         exclude: ${{ fromJSON(inputs.platforms == 'Linux only' && '[{"os":"windows-latest"}]' || inputs.platforms == 'Windows only' && '[{"os":"ubuntu-22.04"}]' || '[]') }}
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Linux packages
         if: runner.os == 'Linux'
@@ -46,7 +46,7 @@ jobs:
             libayatana-appindicator3-dev librsvg2-dev libasound2-dev pkg-config \
             patchelf xdg-utils file
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -72,7 +72,7 @@ jobs:
           version=$(node -p "require('./package.json').version")
           echo "value=airglow-fm-${version}-${GITHUB_SHA::7}-${RUNNER_OS}" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.name.outputs.value }}
           if-no-files-found: error
