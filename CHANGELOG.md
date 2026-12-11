@@ -4,6 +4,13 @@ All notable changes to Airglow FM. The format follows [Keep a Changelog](https:/
 and the project uses [Semantic Versioning](https://semver.org/). Release notes for Flathub live in
 `flatpak/rs.trimedia.apps.airglow_fm.metainfo.xml`; keep the two in step.
 
+## [Unreleased]
+
+### Changed
+
+- The dark theme is now the default. A theme you already picked in Settings is kept, and System
+  (follow the desktop's theme) and Light are still there.
+
 ## [1.1.0] - 2026-12-11
 
 ### Added

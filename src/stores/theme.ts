@@ -4,9 +4,9 @@ import { settingsFile } from "../lib/persist";
 
 export type ThemeMode = "system" | "light" | "dark";
 
-/** Follows the system theme until the user picks Light or Dark in Settings (and again after "System"). */
+/** Dark until the user picks System or Light in Settings; "System" follows the OS theme. */
 export const useThemeStore = defineStore("theme", () => {
-  const mode = ref<ThemeMode>("system");
+  const mode = ref<ThemeMode>("dark");
   const media = window.matchMedia("(prefers-color-scheme: dark)");
   const systemDark = ref(media.matches);
   media.addEventListener("change", (e) => (systemDark.value = e.matches));
