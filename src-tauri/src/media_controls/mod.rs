@@ -58,7 +58,9 @@ impl MediaInfo {
         }
     }
 
-    /// The artwork URL, if it is one the system can load.
+    /// The artwork URL, if it is one the system can load. Not used on macOS, which would need the
+    /// image itself.
+    #[cfg_attr(target_os = "macos", allow(dead_code))]
     pub fn art_url(&self) -> Option<&str> {
         non_empty(self.art_url.as_deref()).filter(|u| u.starts_with("https://") || u.starts_with("http://"))
     }
