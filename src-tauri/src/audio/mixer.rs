@@ -19,7 +19,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use rtrb::{Consumer, Producer};
 
 /// How long a crossfade between two stations takes.
-pub const CROSSFADE_SECS: f32 = 2.0;
+pub const CROSSFADE_SECS: f32 = 1.0;
 /// Fade-out on stop, and fade-in of the first station (avoids clicks).
 pub const SHORT_FADE_SECS: f32 = 0.25;
 

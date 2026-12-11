@@ -59,7 +59,7 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
   cpal callback.
 - One output stream stays open for the app's lifetime (reopened on the next play if the device
   errors). `audio/mixer.rs` holds two slots: on a station switch the old station keeps playing
-  until the new one has buffered 0.75 s, then they crossfade over 2 s (equal-power). If the new
+  until the new one has buffered 0.75 s, then they crossfade over 1 s (equal-power). If the new
   station fails first, the old one fades out. Stop fades out over 0.25 s. Retired sources go
   back to the control thread through a queue, so nothing is freed in the callback.
 - The cpal callback must stay real-time safe: no allocation, no blocking locks (EQ updates use
