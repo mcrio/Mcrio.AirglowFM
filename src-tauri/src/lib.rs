@@ -6,8 +6,9 @@ mod commands;
 mod error;
 mod locale;
 mod radio_browser;
+mod tray;
 
-use tauri::{Emitter, LogicalSize, Manager, WebviewWindow};
+use tauri::{Emitter, LogicalSize, Manager, WebviewWindow, WindowEvent};
 
 use audio::eq::EqSettings;
 use audio::{EventSink, Player};
@@ -18,7 +19,18 @@ pub const PLAYER_EVENT: &str = "player://event";
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
+    // Registered first: a second launch only brings the running window back. That matters most where
+    // the tray icon can be hidden (GNOME without an extension) and the window was closed to the tray.
+    let single_instance =
+        tauri_plugin_single_instance::Builder::new().callback(|app, _args, _cwd| tray::show_window(app));
+    // Inside Flatpak the sandbox may only own D-Bus names under the app id.
+    #[cfg(target_os = "linux")]
+    let single_instance = match std::env::var("FLATPAK_ID") {
+        Ok(id) if !id.is_empty() => single_instance.dbus_id(id),
+        _ => single_instance,
+    };
+    let app = tauri::Builder::default()
+        .plugin(single_instance.build())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_store::Builder::new().build())
         .plugin(tauri_plugin_clipboard_manager::init())
@@ -32,6 +44,12 @@ pub fn run() {
             // The UI sends the saved volume and EQ on startup; these are just safe defaults.
             app.manage(Player::new(events, 0.6, EqSettings::default()));
             app.manage(RadioBrowser::new()?);
+            app.manage(tray::TrayState::new());
+            // Without a tray (GNOME without an extension, or no StatusNotifier host) the app still
+            // works; "close to tray" then just hides the window, and a second launch shows it.
+            if let Err(e) = tray::create(app.handle()) {
+                log::warn!("can't create the tray icon: {e}");
+            }
             // The window is created hidden: it is shrunk to fit the screen before anyone sees it, and
             // on Linux GTK would otherwise map it with its client-side frame and keep the frame's
             // shadow margins as extra content size once decorations are off.
@@ -42,6 +60,17 @@ pub fn run() {
                 window.show()?;
             }
             Ok(())
+        })
+        .on_window_event(|window, event| match event {
+            WindowEvent::CloseRequested { api, .. } if window.label() == "main" => {
+                if window.state::<tray::TrayState>().close_to_tray() {
+                    api.prevent_close();
+                    tray::hide_window(window.app_handle());
+                }
+            }
+            // Keeps Show/Hide in the tray menu right after minimizing or restoring.
+            WindowEvent::Focused(_) | WindowEvent::Resized(_) => tray::sync_visibility(window.app_handle()),
+            _ => {}
         })
         .invoke_handler(tauri::generate_handler![
             commands::play_station,
@@ -55,9 +84,19 @@ pub fn run() {
             commands::stations_by_uuid,
             commands::vote_station,
             commands::system_locales,
+            commands::set_tray_info,
+            commands::close_to_tray,
+            commands::set_close_to_tray,
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running Airglow FM");
+        .build(tauri::generate_context!())
+        .expect("error while building Airglow FM");
+    app.run(|_app, _event| {
+        // macOS: clicking the Dock icon brings back a window that was closed to the tray.
+        #[cfg(target_os = "macos")]
+        if let tauri::RunEvent::Reopen { has_visible_windows: false, .. } = _event {
+            tray::show_window(_app);
+        }
+    });
 }
 
 /// Room left for panels and docks when the platform can't report the work area (Wayland reports the

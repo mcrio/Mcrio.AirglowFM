@@ -149,7 +149,14 @@
     "system": "Sistem",
     "light": "Açık",
     "dark": "Koyu",
+    "closeToTray": "Kapatınca tepsiye küçült",
+    "closeToTrayHint": "Pencere kapatıldığında tepside çalmaya devam et",
     "about": "Airglow FM hakkında"
+  },
+  "tray": {
+    "show": "Pencereyi göster",
+    "hide": "Pencereyi gizle",
+    "quit": "Airglow FM'den çık"
   },
   "errors": {
     "radioBrowser": "İstasyon dizini yanıt vermiyor",

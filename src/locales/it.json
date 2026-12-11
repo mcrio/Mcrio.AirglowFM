@@ -149,7 +149,14 @@
     "system": "Sistema",
     "light": "Chiaro",
     "dark": "Scuro",
+    "closeToTray": "Chiudi nell'area di notifica",
+    "closeToTrayHint": "Continua a suonare nell'area di notifica quando la finestra è chiusa",
     "about": "Informazioni su Airglow FM"
+  },
+  "tray": {
+    "show": "Mostra finestra",
+    "hide": "Nascondi finestra",
+    "quit": "Esci da Airglow FM"
   },
   "errors": {
     "radioBrowser": "L’elenco delle stazioni non risponde",

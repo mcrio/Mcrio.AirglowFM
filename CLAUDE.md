@@ -36,7 +36,8 @@ src/                      Vue UI
                           CategoryPicker (Browse "All countries/…" list),
                           WaveBars, EqSlider, AppIcon, LanguagePicker (self-contained list, used by the Language screen)
   stores/                 Pinia: player (playback + volume + EQ), library (favorites, recents), theme,
-                          browse (search, genre/country/language picks, Filters options), language
+                          browse (search, genre/country/language picks, Filters options), language,
+                          tray (sends the tray menu's text, "Close to tray" setting)
   i18n/index.ts           vue-i18n setup, LANGUAGES (endonyms, sorted), matchLocale (OS tags → our locale)
   locales/*.json          UI strings; en.json is the source (see Translations below)
   lib/names.ts            country/language names in the UI language via Intl.DisplayNames
@@ -50,6 +51,7 @@ src/                      Vue UI
 src-tauri/src/
   lib.rs                  app setup, plugins, managed state
   commands.rs             the whole invoke surface; keep commands thin
+  tray.rs                 tray icon + menu (station, song, Play/Stop, Show/Hide, Quit), "close to tray"
   audio/                  playback engine (see below)
   radio_browser/          API client, mirror failover (servers.rs), models
 src-tauri/tests/fixtures/ short MP3 / AAC / Vorbis tones for the pipeline tests
@@ -116,7 +118,7 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
 - Accessibility as in the design: real `<button>`s, `aria-label` on icon-only buttons,
   44 px touch targets.
 - Persist user data only through `lib/persist.ts`. Saved settings: theme, language, volume, muted,
-  equalizer, filters, lastStation, recentPicks (settings.json); favorites, recents (library.json). The store plugin
+  equalizer, filters, lastStation, recentPicks, closeToTray (settings.json); favorites, recents (library.json). The store plugin
   saves 300 ms after a change and again on exit.
 
 ## Translations
@@ -166,6 +168,17 @@ On Linux Tauri resizes from a 5 px edge with no cursor; `App.vue` adds `ns-resiz
 The window starts hidden; `fit_to_screen` in `lib.rs` shrinks it to the monitor's work area, then
 shows it. Showing it only after setup also matters on Linux: mapped with GTK's frame first, it
 keeps the frame's shadow margins as extra size once decorations go off.
+
+Tray: `tray.rs` builds the menu from what the UI sends (`set_tray_info`, already translated) and
+sends Play/Stop back as `tray://toggle-play`. Left-click toggles the window on Windows and macOS;
+Linux trays (StatusNotifierItem, libayatana-appindicator) only open the menu. "Close to tray"
+(Settings) is on by default on Windows and macOS and off on Linux, because stock GNOME shows no
+tray icons. The single-instance plugin makes a second launch show the running window, so a window
+closed to an invisible tray is never lost (under Flatpak its D-Bus name uses `FLATPAK_ID`). On
+Linux the tray image is written to the app cache folder so the host can read it from a Flatpak;
+the Flatpak builds libayatana-appindicator from `flatpak/modules/` (copied from Flathub's
+shared-modules) and talks to `org.kde.StatusNotifierWatcher`. On macOS a Dock click reopens the
+window.
 
 Linux builds need `libasound2-dev` plus the Tauri WebKitGTK packages (see README).
 Building on Windows/macOS needs a C++ toolchain for FDK AAC.

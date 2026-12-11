@@ -149,7 +149,14 @@
     "system": "跟随系统",
     "light": "浅色",
     "dark": "深色",
+    "closeToTray": "关闭时最小化到托盘",
+    "closeToTrayHint": "关闭窗口后在托盘中继续播放",
     "about": "关于 Airglow FM"
+  },
+  "tray": {
+    "show": "显示窗口",
+    "hide": "隐藏窗口",
+    "quit": "退出 Airglow FM"
   },
   "errors": {
     "radioBrowser": "电台目录没有响应",

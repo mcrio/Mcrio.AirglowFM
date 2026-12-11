@@ -149,7 +149,14 @@
     "system": "Systemowy",
     "light": "Jasny",
     "dark": "Ciemny",
+    "closeToTray": "Zamykaj do zasobnika",
+    "closeToTrayHint": "Graj dalej w zasobniku po zamknięciu okna",
     "about": "O aplikacji Airglow FM"
+  },
+  "tray": {
+    "show": "Pokaż okno",
+    "hide": "Ukryj okno",
+    "quit": "Zakończ Airglow FM"
   },
   "errors": {
     "radioBrowser": "Katalog stacji nie odpowiada",

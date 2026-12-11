@@ -149,7 +149,14 @@
     "system": "Sistemska",
     "light": "Svetla",
     "dark": "Tamna",
+    "closeToTray": "Zatvaranje u sistemsku traku",
+    "closeToTrayHint": "Nastavi da sviraš u sistemskoj traci kad se prozor zatvori",
     "about": "O aplikaciji Airglow FM"
+  },
+  "tray": {
+    "show": "Prikaži prozor",
+    "hide": "Sakrij prozor",
+    "quit": "Zatvori Airglow FM"
   },
   "errors": {
     "radioBrowser": "Imenik stanica ne odgovara",

@@ -149,7 +149,14 @@
     "system": "System",
     "light": "Hell",
     "dark": "Dunkel",
+    "closeToTray": "In den Infobereich schließen",
+    "closeToTrayHint": "Beim Schließen des Fensters im Infobereich weiterspielen",
     "about": "Über Airglow FM"
+  },
+  "tray": {
+    "show": "Fenster anzeigen",
+    "hide": "Fenster ausblenden",
+    "quit": "Airglow FM beenden"
   },
   "errors": {
     "radioBrowser": "Das Senderverzeichnis antwortet nicht",

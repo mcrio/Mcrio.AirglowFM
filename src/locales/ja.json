@@ -149,7 +149,14 @@
     "system": "システム",
     "light": "ライト",
     "dark": "ダーク",
+    "closeToTray": "閉じるとトレイに格納",
+    "closeToTrayHint": "ウィンドウを閉じてもトレイで再生を続けます",
     "about": "Airglow FM について"
+  },
+  "tray": {
+    "show": "ウィンドウを表示",
+    "hide": "ウィンドウを隠す",
+    "quit": "Airglow FM を終了"
   },
   "errors": {
     "radioBrowser": "局のディレクトリが応答しません",

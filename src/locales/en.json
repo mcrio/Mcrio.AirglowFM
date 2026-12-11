@@ -149,7 +149,14 @@
     "system": "System",
     "light": "Light",
     "dark": "Dark",
+    "closeToTray": "Close to tray",
+    "closeToTrayHint": "Keep playing in the tray when the window is closed",
     "about": "About Airglow FM"
+  },
+  "tray": {
+    "show": "Show window",
+    "hide": "Hide window",
+    "quit": "Quit Airglow FM"
   },
   "errors": {
     "radioBrowser": "The station directory didn't respond",

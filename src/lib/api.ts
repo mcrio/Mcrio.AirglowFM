@@ -3,7 +3,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { writeText } from "@tauri-apps/plugin-clipboard-manager";
 import { openUrl } from "@tauri-apps/plugin-opener";
-import type { Category, EqSettings, PlayerEvent, SearchQuery, Station } from "./types";
+import type { Category, EqSettings, PlayerEvent, SearchQuery, Station, TrayInfo } from "./types";
 
 export const api = {
   playStation: (station: Pick<Station, "stationuuid" | "url" | "url_resolved">) =>
@@ -27,7 +27,16 @@ export const api = {
   copyText: (text: string) => writeText(text),
   /** The OS's preferred UI languages (BCP 47), most preferred first. */
   systemLocales: () => invoke<string[]>("system_locales"),
+  setTrayInfo: (info: TrayInfo) => invoke<void>("set_tray_info", { info }),
+  /** The "close to tray" setting the backend uses now (its platform default before the UI sets it). */
+  closeToTray: () => invoke<boolean>("close_to_tray"),
+  setCloseToTray: (on: boolean) => invoke<void>("set_close_to_tray", { on }),
 };
+
+/** Play/Stop picked in the tray menu. */
+export function onTrayTogglePlay(handler: () => void): Promise<UnlistenFn> {
+  return listen("tray://toggle-play", () => handler());
+}
 
 export function onPlayerEvent(handler: (e: PlayerEvent) => void): Promise<UnlistenFn> {
   return listen<PlayerEvent>("player://event", (e) => handler(e.payload));

@@ -149,7 +149,14 @@
     "system": "Sistema",
     "light": "Claro",
     "dark": "Oscuro",
+    "closeToTray": "Cerrar a la bandeja",
+    "closeToTrayHint": "Seguir sonando en la bandeja al cerrar la ventana",
     "about": "Acerca de Airglow FM"
+  },
+  "tray": {
+    "show": "Mostrar ventana",
+    "hide": "Ocultar ventana",
+    "quit": "Salir de Airglow FM"
   },
   "errors": {
     "radioBrowser": "El directorio de emisoras no responde",

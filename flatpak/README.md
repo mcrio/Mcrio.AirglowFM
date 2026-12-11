@@ -11,6 +11,7 @@ Wayland app id is still the binary name `airglow-fm`; the desktop file matches i
 | `cargo-sources.json`, `node-sources.json` | Every crate and npm package, so the build runs offline. Generated. |
 | `rs.trimedia.apps.airglow_fm.metainfo.xml` | AppStream: store text, screenshots, releases. |
 | `rs.trimedia.apps.airglow_fm.desktop` | Launcher entry. |
+| `modules/` | libayatana-appindicator (the tray icon) and its build dependencies, copied from Flathub's shared modules. |
 | `../docs/screenshots/` | Store screenshots (the window at 2×, dark and light), served from GitHub. |
 
 ## How the build works
@@ -54,7 +55,7 @@ flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest rs.trime
      - cargo-sources.json
    ```
 
-   Copy `node-sources.json` and `cargo-sources.json` next to it.
+   Copy `node-sources.json`, `cargo-sources.json` and the `modules/` folder next to it.
 
 ### First submission
 
