@@ -121,7 +121,7 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
 - Don't use `|` or `@` in messages (vue-i18n plural/linked syntax). Messages are precompiled at build
   time (`@intlify/unplugin-vue-i18n`), so the CSP needs no `unsafe-eval`.
 - The language follows the OS (`system_locales` command, sys-locale; `@latin` on Linux → sr-Latn)
-  until the user picks one on the Language screen. Language names are endonyms, sorted, no flags.
+  until the user picks one on the Language screen. Language names are endonyms, sorted (Serbian Cyrillic right after Serbian Latin), no flags.
 - Format numbers and dates with the active locale (`useI18n().locale`), not the webview default.
 - New Rust error messages shown to the user need a pattern in `lib/errors.ts` and keys in `errors.*`.
 - The Flatpak `.desktop` and `.metainfo.xml` carry translated Comment/Keywords and summary/description
