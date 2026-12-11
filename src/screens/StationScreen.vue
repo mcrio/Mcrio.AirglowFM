@@ -1,0 +1,245 @@
+<script lang="ts">
+// Radio Browser counts one vote per station per IP every 10 minutes; remember votes for this run.
+const votedIds = new Set<string>();
+</script>
+
+<script setup lang="ts">
+import { computed, onMounted, ref } from "vue";
+import AppIcon from "../components/AppIcon.vue";
+import NowPlayingBar from "../components/NowPlayingBar.vue";
+import StationTile from "../components/StationTile.vue";
+import { api } from "../lib/api";
+import type { Station } from "../lib/types";
+import { useBrowseStore } from "../stores/browse";
+import { useLibraryStore } from "../stores/library";
+import { usePlayerStore } from "../stores/player";
+
+/** Station details: homepage, language, stream, last check, tags, vote and copy stream link. */
+const props = defineProps<{ station: Station }>();
+const emit = defineEmits<{ back: []; navigate: ["player" | "browse"] }>();
+
+const library = useLibraryStore();
+const player = usePlayerStore();
+const browse = useBrowseStore();
+
+// Favorites and recents are saved copies, so fetch the current record (votes, last check) on open.
+const station = ref<Station>(props.station);
+onMounted(async () => {
+  try {
+    const [fresh] = await api.stationsByUuid([props.station.stationuuid]);
+    if (!fresh) return;
+    station.value = fresh;
+    library.refresh(fresh);
+    if (player.station?.stationuuid === fresh.stationuuid) player.station = fresh;
+  } catch {
+    // Offline: the saved copy is good enough.
+  }
+});
+
+const isFavorite = computed(() => library.isFavorite(station.value.stationuuid));
+
+function capitalize(s: string): string {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+const place = computed(() => [station.value.state, station.value.country].filter((s) => s?.trim()).join(", "));
+const tags = computed(() =>
+  [
+    ...new Set(
+      station.value.tags
+        .split(",")
+        .map((t) => t.trim().toLowerCase())
+        .filter(Boolean),
+    ),
+  ].slice(0, 8),
+);
+const homepage = computed(() => {
+  const url = station.value.homepage.trim();
+  if (!/^https?:\/\//i.test(url)) return null;
+  const label = url.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "");
+  return { url, label };
+});
+const language = computed(
+  () =>
+    station.value.language
+      .split(",")
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .map(capitalize)
+      .join(", ") || "Not listed",
+);
+const stream = computed(() => {
+  const s = station.value;
+  return [s.codec || null, s.bitrate ? `${s.bitrate} kbps` : null].filter(Boolean).join(" · ") || "Unknown";
+});
+const lastCheck = computed(() => {
+  const s = station.value;
+  if (!s.lastchecktime_iso8601) return { text: "Not checked yet", tone: "text-muted" };
+  return s.lastcheckok ? { text: "Online", tone: "text-live" } : { text: "Failed", tone: "text-favorite" };
+});
+const lastCheckWhen = computed(() => {
+  const t = Date.parse(station.value.lastchecktime_iso8601);
+  if (Number.isNaN(t)) return "";
+  return new Date(t).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+});
+const streamUrl = computed(() => station.value.url_resolved || station.value.url);
+
+const voted = ref(votedIds.has(props.station.stationuuid));
+const voting = ref(false);
+const notice = ref<{ text: string; error: boolean } | null>(null);
+
+async function vote() {
+  if (voted.value || voting.value) return;
+  voting.value = true;
+  notice.value = null;
+  try {
+    const r = await api.voteStation(station.value.stationuuid);
+    if (r.ok) {
+      voted.value = true;
+      votedIds.add(station.value.stationuuid);
+      station.value = { ...station.value, votes: station.value.votes + 1 };
+      notice.value = { text: "Thanks, your vote was counted.", error: false };
+    } else {
+      notice.value = { text: r.message ? `Vote not counted: ${r.message}` : "Vote not counted.", error: true };
+    }
+  } catch (e) {
+    notice.value = { text: String(e), error: true };
+  } finally {
+    voting.value = false;
+  }
+}
+
+async function copyStream() {
+  try {
+    await api.copyText(streamUrl.value);
+    notice.value = { text: "Stream link copied.", error: false };
+  } catch (e) {
+    notice.value = { text: `Couldn't copy the link: ${e}`, error: true };
+  }
+}
+
+async function openHomepage() {
+  if (!homepage.value) return;
+  try {
+    await api.openUrl(homepage.value.url);
+  } catch (e) {
+    notice.value = { text: `Couldn't open the homepage: ${e}`, error: true };
+  }
+}
+
+function showGenre(tag: string) {
+  browse.showGenre(tag);
+  emit("navigate", "browse");
+}
+</script>
+
+<template>
+  <main class="flex h-full flex-col gap-4 p-5">
+    <header class="flex h-11 shrink-0 items-center gap-2">
+      <button class="icon-button" aria-label="Back" @click="emit('back')">
+        <AppIcon name="back" />
+      </button>
+      <span class="grow text-center text-[17px] font-bold">Station</span>
+      <button
+        class="icon-button"
+        :class="isFavorite ? 'text-favorite!' : 'text-muted!'"
+        :aria-label="isFavorite ? 'Remove from favorites' : 'Add to favorites'"
+        :aria-pressed="isFavorite"
+        @click="library.toggleFavorite(station)"
+      >
+        <AppIcon name="heart" :size="20" :filled="isFavorite" />
+      </button>
+    </header>
+
+    <div class="flex min-h-0 grow flex-col gap-4 overflow-y-auto">
+      <div class="flex flex-col items-center gap-1 text-center">
+        <div class="mb-2">
+          <StationTile
+            :name="station.name"
+            :favicon="station.favicon"
+            :seed="station.stationuuid"
+            :size="96"
+            :radius="26"
+          />
+        </div>
+        <h1 class="m-0 line-clamp-2 text-2xl font-bold">{{ station.name }}</h1>
+        <span v-if="place" class="text-[13px] text-muted">{{ place }}</span>
+      </div>
+
+      <div v-if="tags.length" class="flex flex-wrap justify-center gap-1.5" role="group" aria-label="Tags">
+        <button
+          v-for="t in tags"
+          :key="t"
+          class="flex h-7 items-center rounded-full border border-line px-3 text-xs text-fg"
+          :aria-label="`Browse ${t} stations`"
+          @click="showGenre(t)"
+        >
+          {{ t }}
+        </button>
+      </div>
+
+      <section
+        class="flex shrink-0 flex-col rounded-[20px] border px-4 py-1 text-[13px]"
+        :style="{ background: 'var(--ag-surface)', borderColor: 'var(--ag-surface-border)' }"
+        aria-label="Details"
+      >
+        <div class="flex h-[42px] items-center justify-between gap-4 border-b border-divider">
+          <span class="shrink-0 text-muted">Homepage</span>
+          <button
+            v-if="homepage"
+            class="min-w-0 truncate font-semibold text-accent"
+            :title="homepage.url"
+            @click="openHomepage"
+          >
+            {{ homepage.label }}
+          </button>
+          <span v-else class="text-muted">Not listed</span>
+        </div>
+        <div class="flex h-[42px] items-center justify-between gap-4 border-b border-divider">
+          <span class="shrink-0 text-muted">Language</span><span class="min-w-0 truncate">{{ language }}</span>
+        </div>
+        <div class="flex h-[42px] items-center justify-between gap-4 border-b border-divider">
+          <span class="shrink-0 text-muted">Stream</span><span class="min-w-0 truncate">{{ stream }}</span>
+        </div>
+        <div class="flex h-[42px] items-center justify-between gap-4">
+          <span class="shrink-0 text-muted">Last check</span>
+          <span class="min-w-0 truncate font-semibold" :class="lastCheck.tone" :title="lastCheckWhen">
+            {{ lastCheck.text }}
+          </span>
+        </div>
+      </section>
+
+      <div class="flex shrink-0 gap-2">
+        <button
+          class="flex h-11 flex-1 items-center justify-center gap-2 rounded-full border text-[13px] font-semibold transition-colors"
+          :class="voted ? 'border-fg bg-fg text-bg' : 'border-line bg-control text-fg'"
+          :aria-pressed="voted"
+          :disabled="voting"
+          @click="vote"
+        >
+          <AppIcon name="vote" :size="16" />
+          {{ voted ? "Voted" : "Vote" }}
+          <span class="font-normal opacity-70">{{ station.votes.toLocaleString() }}</span>
+        </button>
+        <button
+          class="flex h-11 flex-1 items-center justify-center gap-2 rounded-full border border-line bg-control text-[13px] font-semibold text-fg"
+          :disabled="!streamUrl"
+          @click="copyStream"
+        >
+          <AppIcon name="copy" :size="16" />
+          Copy stream link
+        </button>
+      </div>
+
+      <p
+        class="m-0 min-h-4 px-1 text-center text-xs"
+        :class="notice?.error ? 'text-favorite' : 'text-muted'"
+        aria-live="polite"
+      >
+        {{ notice?.text }}
+      </p>
+    </div>
+
+    <NowPlayingBar @open="emit('navigate', 'player')" />
+  </main>
+</template>

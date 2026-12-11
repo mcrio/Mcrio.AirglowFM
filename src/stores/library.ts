@@ -37,5 +37,23 @@ export const useLibraryStore = defineStore("library", () => {
     void libraryFile.set("recents", recents.value);
   }
 
-  return { favorites, recents, load, isFavorite, toggleFavorite, addRecent };
+  /** Swaps in a fresher copy of a saved station (from Station details), keeping list order. */
+  function refresh(station: Station) {
+    const swap = (list: Station[]) =>
+      list.some((s) => s.stationuuid === station.stationuuid)
+        ? list.map((s) => (s.stationuuid === station.stationuuid ? station : s))
+        : null;
+    const favs = swap(favorites.value);
+    if (favs) {
+      favorites.value = favs;
+      void libraryFile.set("favorites", favs);
+    }
+    const recs = swap(recents.value);
+    if (recs) {
+      recents.value = recs;
+      void libraryFile.set("recents", recs);
+    }
+  }
+
+  return { favorites, recents, load, isFavorite, toggleFavorite, addRecent, refresh };
 });

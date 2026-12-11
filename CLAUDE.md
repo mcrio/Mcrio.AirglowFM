@@ -29,10 +29,12 @@ Tauri 2 + Rust backend, Vue 3 + TypeScript + Tailwind CSS 4 + Pinia frontend, bu
 
 ```
 src/                      Vue UI
-  App.vue                 screen switch (no router; 5 screens)
+  App.vue                 screen switch (no router; 5 screens; Browse kept alive)
   screens/                one component per design screen
-  components/             StationTile (logo + initials fallback), StationRow, WaveBars, AppIcon
-  stores/                 Pinia: player (playback + volume + EQ), library (favorites, recents), theme
+  components/             StationTile (logo + initials fallback), StationRow, NowPlayingBar, ToggleSwitch,
+                          WaveBars, EqSlider, AppIcon
+  stores/                 Pinia: player (playback + volume + EQ), library (favorites, recents), theme,
+                          browse (search, genre/country/language picks, Filters options)
   lib/api.ts              typed wrappers for every Rust command + the player event
   lib/types.ts            TS mirrors of the Rust types (keep in sync)
   lib/persist.ts          tauri-plugin-store files: settings.json, library.json

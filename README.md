@@ -9,10 +9,10 @@ every system.
 
 ## Status
 
-Early development. Working now: search by name, play a station with live song titles,
-volume and mute, favorites and recently played (saved locally), light/dark theme. The
-equalizer engine is in place; its screen, browsing by genre/country/language, filters and
-station details are next.
+Early development. Working now: search by name, browse by genre, country and language,
+filters (sort, codec, minimum bitrate, hide broken stations), station details with voting
+and copy stream link, play a station with live song titles, volume and mute, a 5-band
+equalizer, favorites and recently played (saved locally), light/dark theme.
 
 ## Development
 

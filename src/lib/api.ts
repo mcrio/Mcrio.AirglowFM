@@ -1,6 +1,8 @@
 /** Typed wrappers for the Rust commands in `src-tauri/src/commands.rs`. */
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
+import { writeText } from "@tauri-apps/plugin-clipboard-manager";
+import { openUrl } from "@tauri-apps/plugin-opener";
 import type { Category, EqSettings, PlayerEvent, SearchQuery, Station } from "./types";
 
 export const api = {
@@ -20,6 +22,9 @@ export const api = {
   stationsByUuid: (uuids: string[]) => invoke<Station[]>("stations_by_uuid", { uuids }),
   voteStation: (stationuuid: string) =>
     invoke<{ ok: boolean; message: string }>("vote_station", { stationuuid }),
+  /** Opens an http(s) link in the default browser. */
+  openUrl: (url: string) => openUrl(url),
+  copyText: (text: string) => writeText(text),
 };
 
 export function onPlayerEvent(handler: (e: PlayerEvent) => void): Promise<UnlistenFn> {

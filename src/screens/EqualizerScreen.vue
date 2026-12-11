@@ -3,6 +3,7 @@ import { computed } from "vue";
 import AppIcon from "../components/AppIcon.vue";
 import EqSlider from "../components/EqSlider.vue";
 import NowPlayingBar from "../components/NowPlayingBar.vue";
+import ToggleSwitch from "../components/ToggleSwitch.vue";
 import { EQ_BAND_LABELS, EQ_MAX_DB, EQ_PRESETS, type EqGains, matchingPreset } from "../lib/eq";
 import { usePlayerStore } from "../stores/player";
 
@@ -28,34 +29,19 @@ function reset() {
         <AppIcon name="back" />
       </button>
       <h1 class="m-0 grow text-center text-[17px] font-bold">Equalizer</h1>
-      <button
-        class="relative h-11 w-[52px] shrink-0"
-        role="switch"
-        :aria-checked="player.eq.enabled"
-        aria-label="Equalizer on or off"
-        @click="player.setEqualizer({ ...player.eq, enabled: !player.eq.enabled })"
-      >
-        <span
-          class="absolute top-[7px] left-0 h-[30px] w-[52px] rounded-full transition-colors"
-          :class="player.eq.enabled ? 'bg-accent' : 'bg-line'"
-        />
-        <span
-          class="absolute top-2.5 size-6 rounded-full bg-white shadow-sm transition-[left]"
-          :class="player.eq.enabled ? 'left-[25px]' : 'left-[3px]'"
-        />
-      </button>
+      <ToggleSwitch
+        :checked="player.eq.enabled"
+        label="Equalizer on or off"
+        @toggle="player.setEqualizer({ ...player.eq, enabled: !player.eq.enabled })"
+      />
     </header>
 
     <div class="flex flex-wrap gap-2" role="group" aria-label="Presets">
       <button
         v-for="p in EQ_PRESETS"
         :key="p.name"
-        class="h-[34px] rounded-full border px-3.5 text-[13px] font-medium transition-colors"
-        :class="
-          player.eq.enabled && activePreset === p.name
-            ? 'border-fg bg-fg text-bg'
-            : 'border-line bg-control text-fg'
-        "
+        class="chip"
+        :class="{ 'chip-on': player.eq.enabled && activePreset === p.name }"
         :aria-pressed="player.eq.enabled && activePreset === p.name"
         @click="pickPreset(p.gainsDb)"
       >
