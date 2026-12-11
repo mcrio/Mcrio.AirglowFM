@@ -35,6 +35,7 @@ rubato = "5"
 biquad = "0.6"
 cpal = "0.18"
 rtrb = "0.4"
+sys-locale = "0.3.2"
 
 [dev-dependencies]
 tokio = { version = "1", features = ["rt", "macros"] }

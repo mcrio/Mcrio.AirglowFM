@@ -1,27 +1,34 @@
 <script setup lang="ts">
 import { computed } from "vue";
+import { useI18n } from "vue-i18n";
 import AppIcon from "../components/AppIcon.vue";
 import StationRow from "../components/StationRow.vue";
 import StationTile from "../components/StationTile.vue";
 import WaveBars from "../components/WaveBars.vue";
+import { errorText } from "../lib/errors";
 import { formatLabel, stationMeta } from "../lib/station";
 import type { Station } from "../lib/types";
 import { useLibraryStore } from "../stores/library";
 import { usePlayerStore } from "../stores/player";
 import { useThemeStore } from "../stores/theme";
 
-const emit = defineEmits<{ navigate: ["browse" | "equalizer" | "station"]; open: [Station] }>();
+const emit = defineEmits<{ navigate: ["browse" | "equalizer" | "station" | "language"]; open: [Station] }>();
 
 const player = usePlayerStore();
 const library = useLibraryStore();
 const theme = useThemeStore();
+const { t, locale } = useI18n();
 
 const statusLine = computed(() => {
-  if (player.state === "error") return player.error ?? "Can't play this station";
-  if (player.state === "connecting") return "Connecting…";
+  if (player.state === "error") return player.error ? errorText(player.error) : t("player.cantPlay");
+  if (player.state === "connecting") return t("common.connecting");
   return formatLabel(player.codec, player.bitrateKbps);
 });
-const volumeLabel = computed(() => (player.muted || player.volume === 0 ? "Muted" : `${player.volume}%`));
+const volumeLabel = computed(() =>
+  player.muted || player.volume === 0
+    ? t("player.muted")
+    : (player.volume / 100).toLocaleString(locale.value, { style: "percent" }),
+);
 const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid));
 </script>
 
@@ -29,15 +36,18 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
   <main class="flex h-full flex-col gap-4 p-5">
     <header class="flex h-11 shrink-0 items-center gap-2">
       <button class="pill-button" @click="emit('navigate', 'browse')">
-        <AppIcon name="menu" :size="16" />Browse
+        <AppIcon name="menu" :size="16" />{{ t("player.browse") }}
       </button>
       <span class="grow" />
-      <button class="icon-button" aria-label="Search stations" @click="emit('navigate', 'browse')">
+      <button class="icon-button" :aria-label="t('player.searchStations')" @click="emit('navigate', 'browse')">
         <AppIcon name="search" />
+      </button>
+      <button class="icon-button" :aria-label="t('player.language')" @click="emit('navigate', 'language')">
+        <AppIcon name="globe" />
       </button>
       <button
         class="icon-button"
-        :aria-label="theme.isDark ? 'Switch to light theme' : 'Switch to dark theme'"
+        :aria-label="theme.isDark ? t('player.lightTheme') : t('player.darkTheme')"
         @click="theme.toggle()"
       >
         <AppIcon :name="theme.isDark ? 'sun' : 'moon'" />
@@ -46,7 +56,7 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
       <button
         class="icon-button"
         :class="player.eq.enabled ? 'border-accent/30 bg-accent/15 dark:border-accent/40 dark:bg-accent/25' : ''"
-        :aria-label="player.eq.enabled ? 'Equalizer (on)' : 'Equalizer (off)'"
+        :aria-label="player.eq.enabled ? t('player.equalizerOn') : t('player.equalizerOff')"
         @click="emit('navigate', 'equalizer')"
       >
         <AppIcon name="eq" />
@@ -59,7 +69,7 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
         <button
           class="flex min-w-0 grow items-center gap-3.5 text-left text-fg"
           :disabled="!player.station"
-          aria-label="Station details"
+          :aria-label="t('player.stationDetails')"
           @click="emit('navigate', 'station')"
         >
           <StationTile
@@ -70,9 +80,9 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
             :radius="18"
           />
           <span class="flex min-w-0 grow flex-col gap-[3px]">
-            <h1 class="m-0 truncate text-[22px] font-bold">{{ player.station?.name ?? "Pick a station" }}</h1>
+            <h1 class="m-0 truncate text-[22px] font-bold">{{ player.station?.name ?? t("player.pickStation") }}</h1>
             <span class="truncate text-[13px] text-muted">
-              {{ player.station ? stationMeta(player.station) : "Browse or search to start listening" }}
+              {{ player.station ? stationMeta(player.station) : t("player.pickStationHint") }}
             </span>
           </span>
         </button>
@@ -80,7 +90,7 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
           v-if="player.station"
           class="flex size-11 shrink-0 items-center justify-center rounded-full"
           :class="isFavorite ? 'text-favorite' : 'text-muted'"
-          :aria-label="isFavorite ? 'Remove from favorites' : 'Add to favorites'"
+          :aria-label="isFavorite ? t('common.removeFromFavorites') : t('common.addToFavorites')"
           :aria-pressed="isFavorite"
           @click="library.toggleFavorite(player.station)"
         >
@@ -98,7 +108,7 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
             boxShadow: '0 0 0 8px var(--ag-play-ring)',
           }"
           :disabled="!player.station"
-          :aria-label="player.isActive ? 'Stop' : 'Play'"
+          :aria-label="player.isActive ? t('common.stop') : t('common.play')"
           @click="player.togglePlay()"
         >
           <AppIcon :name="player.isActive ? 'pause' : 'play'" :size="22" />
@@ -107,10 +117,10 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
 
       <div class="flex flex-col items-center gap-1 text-center" aria-live="polite">
         <span class="line-clamp-2 text-[15px] font-semibold">
-          {{ player.title ?? (player.station ? player.station.name : "Nothing playing") }}
+          {{ player.title ?? (player.station ? player.station.name : t("player.nothingPlaying")) }}
         </span>
         <span class="text-xs tracking-[0.04em] text-muted">
-          <span v-if="player.state === 'playing'" class="font-bold text-live">● LIVE</span>
+          <span v-if="player.state === 'playing'" class="font-bold text-live">● {{ t("player.live") }}</span>
           <template v-if="player.state === 'playing' && statusLine"> · </template>
           <span :class="player.state === 'error' ? 'text-favorite' : ''">{{ statusLine }}</span>
         </span>
@@ -119,14 +129,14 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
       <div class="-mt-1 -mb-2 -ml-2 flex h-11 items-center gap-2.5">
         <button
           class="flex size-11 shrink-0 items-center justify-center rounded-full text-fg"
-          :aria-label="player.muted ? 'Unmute' : 'Mute'"
+          :aria-label="player.muted ? t('player.unmute') : t('player.mute')"
           :aria-pressed="player.muted"
           @click="player.setMuted(!player.muted)"
         >
           <AppIcon :name="player.muted || player.volume === 0 ? 'mute' : 'volume'" :size="20" />
         </button>
         <label class="flex grow items-center">
-          <span class="sr-only">Volume</span>
+          <span class="sr-only">{{ t("player.volume") }}</span>
           <input
             class="range"
             type="range"
@@ -136,12 +146,12 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
             @input="player.setVolume(Number(($event.target as HTMLInputElement).value))"
           />
         </label>
-        <span class="w-11 shrink-0 text-right text-xs text-muted">{{ volumeLabel }}</span>
+        <span class="min-w-11 shrink-0 text-right text-xs whitespace-nowrap text-muted">{{ volumeLabel }}</span>
       </div>
     </section>
 
     <div class="flex shrink-0 items-baseline justify-between px-1">
-      <h2 class="m-0 text-[17px] font-bold">Favorites</h2>
+      <h2 class="m-0 text-[17px] font-bold">{{ t("player.favorites") }}</h2>
     </div>
 
     <div class="-mt-1.5 flex min-h-0 grow flex-col gap-1 overflow-y-auto">
@@ -154,7 +164,7 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
         @open="emit('open', $event)"
       />
       <p v-if="library.favorites.length === 0" class="px-1 text-[13px] text-muted">
-        Tap the heart on a station to keep it here.
+        {{ t("player.favoritesEmpty") }}
       </p>
     </div>
   </main>

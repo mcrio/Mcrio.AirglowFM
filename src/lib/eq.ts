@@ -3,22 +3,31 @@ import type { EqSettings } from "./types";
 export type EqGains = EqSettings["gainsDb"];
 
 export const EQ_MAX_DB = 12;
-export const EQ_BAND_LABELS = ["60 Hz", "230 Hz", "910 Hz", "3.6 kHz", "14 kHz"] as const;
+/** Band center frequencies in Hz, low to high (as in the Rust engine). */
+export const EQ_BANDS_HZ = [60, 230, 910, 3600, 14000] as const;
 
-/** Presets from the design canvas (dB per band, low to high). */
-export const EQ_PRESETS: { name: string; gainsDb: EqGains }[] = [
-  { name: "Flat", gainsDb: [0, 0, 0, 0, 0] },
-  { name: "Bass boost", gainsDb: [7, 4, 0, 0, 0] },
-  { name: "Vocal", gainsDb: [-3, 0, 4, 3, -1] },
-  { name: "Jazz", gainsDb: [4, 2, -2, 2, 5] },
-  { name: "Classical", gainsDb: [5, 3, -1, 3, 4] },
+/** "60 Hz", "3.6 kHz" ("3,6 kHz" in German and the like). */
+export function formatHz(hz: number, locale: string): string {
+  if (hz < 1000) return `${hz} Hz`;
+  return `${(hz / 1000).toLocaleString(locale, { maximumFractionDigits: 1 })} kHz`;
+}
+
+export type EqPresetId = "flat" | "bassBoost" | "vocal" | "jazz" | "classical";
+
+/** Presets from the design canvas (dB per band, low to high). Names are `equalizer.preset.<id>`. */
+export const EQ_PRESETS: { id: EqPresetId; gainsDb: EqGains }[] = [
+  { id: "flat", gainsDb: [0, 0, 0, 0, 0] },
+  { id: "bassBoost", gainsDb: [7, 4, 0, 0, 0] },
+  { id: "vocal", gainsDb: [-3, 0, 4, 3, -1] },
+  { id: "jazz", gainsDb: [4, 2, -2, 2, 5] },
+  { id: "classical", gainsDb: [5, 3, -1, 3, 4] },
 ];
 
 export const DEFAULT_EQ: EqSettings = { enabled: true, gainsDb: [0, 0, 0, 0, 0] };
 
-/** Name of the preset these gains match exactly, or null for a custom curve. */
-export function matchingPreset(gains: readonly number[]): string | null {
-  return EQ_PRESETS.find((p) => p.gainsDb.every((g, i) => g === gains[i]))?.name ?? null;
+/** The preset these gains match exactly, or null for a custom curve. */
+export function matchingPreset(gains: readonly number[]): EqPresetId | null {
+  return EQ_PRESETS.find((p) => p.gainsDb.every((g, i) => g === gains[i]))?.id ?? null;
 }
 
 export function clampGain(db: number): number {

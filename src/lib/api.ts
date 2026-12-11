@@ -25,6 +25,8 @@ export const api = {
   /** Opens an http(s) link in the default browser. */
   openUrl: (url: string) => openUrl(url),
   copyText: (text: string) => writeText(text),
+  /** The OS's preferred UI languages (BCP 47), most preferred first. */
+  systemLocales: () => invoke<string[]>("system_locales"),
 };
 
 export function onPlayerEvent(handler: (e: PlayerEvent) => void): Promise<UnlistenFn> {

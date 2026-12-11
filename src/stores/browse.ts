@@ -17,26 +17,23 @@ export interface Filters {
 
 export const DEFAULT_FILTERS: Filters = { order: "popular", codec: null, bitrateMin: 0, hideBroken: true };
 
-export const SORT_OPTIONS: { value: SortOrder; label: string }[] = [
-  { value: "popular", label: "Popular" },
-  { value: "trending", label: "Trending" },
-  { value: "topVoted", label: "Top voted" },
-  { value: "name", label: "Name" },
-  { value: "random", label: "Random" },
-];
+/** Labels are `filters.order.<value>`. */
+export const SORT_OPTIONS: SortOrder[] = ["popular", "trending", "topVoted", "name", "random"];
 export const CODEC_OPTIONS = ["MP3", "AAC", "OGG", "FLAC"];
 export const BITRATE_OPTIONS = [64, 128, 192, 320];
 
-/** A picked genre, country or language. `value` is what the API filters on. */
+/** A picked genre, country or language. `value` is what the API filters on; `label` is the API's
+ *  (English) name, and `code` the ISO code a country or language is shown in the UI language by. */
 export interface Pick {
   value: string;
   label: string;
+  code?: string;
 }
 
 function normalizeFilters(saved: Partial<Filters> | null | undefined): Filters {
   const f = { ...DEFAULT_FILTERS, ...(saved ?? {}) };
   return {
-    order: SORT_OPTIONS.some((o) => o.value === f.order) ? f.order : DEFAULT_FILTERS.order,
+    order: SORT_OPTIONS.includes(f.order) ? f.order : DEFAULT_FILTERS.order,
     codec: f.codec && CODEC_OPTIONS.includes(f.codec) ? f.codec : null,
     bitrateMin: BITRATE_OPTIONS.includes(f.bitrateMin) ? f.bitrateMin : 0,
     hideBroken: typeof f.hideBroken === "boolean" ? f.hideBroken : true,
@@ -51,7 +48,6 @@ export const useBrowseStore = defineStore("browse", () => {
   const tab = ref<CategoryTab>("tags");
   const picks = ref<Record<CategoryTab, Pick | null>>({ tags: null, countries: null, languages: null });
 
-  const sortLabel = computed(() => SORT_OPTIONS.find((o) => o.value === filters.value.order)?.label ?? "Popular");
   const filtersActive = computed(
     () =>
       filters.value.codec !== null ||
@@ -105,7 +101,6 @@ export const useBrowseStore = defineStore("browse", () => {
     query,
     tab,
     picks,
-    sortLabel,
     filtersActive,
     searchQuery,
     load,
