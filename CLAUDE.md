@@ -94,5 +94,10 @@ cargo clippy --all-targets -- -D warnings
 cargo fmt --check
 ```
 
+Linux taskbar icon: the window's Wayland app id is the binary name `airglow-fm` (Tauri's
+`enableGtkAppId` is off). The `.deb` desktop file matches it via `StartupWMClass=airglow-fm`;
+keep the binary name and that line in step. Dev builds have no desktop file, so they show a
+generic icon unless `scripts/linux-dev-desktop-entry.sh` was run.
+
 Linux builds need `libasound2-dev` plus the Tauri WebKitGTK packages (see README).
 Building on Windows/macOS needs a C++ toolchain for FDK AAC.

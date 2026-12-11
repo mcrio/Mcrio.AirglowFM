@@ -36,6 +36,11 @@ npm run tauri dev       # run the app with hot reload
 npm run tauri build     # release build and installers
 ```
 
+On Linux under Wayland, a dev build shows a generic icon in the taskbar because there is
+no installed `.desktop` file for it (installed `.deb`/`.rpm` builds have one). To see the
+real icon while developing, run `scripts/linux-dev-desktop-entry.sh` once
+(`--remove` to undo).
+
 Checks (also run in CI):
 
 ```sh

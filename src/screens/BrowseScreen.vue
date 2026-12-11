@@ -37,9 +37,9 @@ function onInput() {
   timer = setTimeout(search, 300);
 }
 
+// Stay on Browse so the user can sample several stations in a row.
 function play(s: Station) {
   void player.play(s);
-  emit("navigate", "player");
 }
 
 onMounted(search);
