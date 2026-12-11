@@ -7,7 +7,7 @@ Tauri 2 + Rust backend, Vue 3 + TypeScript + Tailwind CSS 4 + Pinia frontend, bu
 
 - **Design**: the "Glow" design canvas (https://claude.ai/artifact/XUnzw5DBZ5fAWCHEmw9tPa) is
   authoritative for layout, colors and type. Five screens, each in dark and light: player,
-  browse/search, filters, station details, equalizer. Window is a fixed 400 × 720 mini player.
+  browse/search, filters, station details, equalizer. Window is a 400 × 720 mini player.
   Station names in the mockups are example data. EQ sliders are static in the mockup but must
   be draggable in the app.
 - **Stack proposal**: https://claude.ai/artifact/4cifpo6sTESKdLZDinYgnu
@@ -112,8 +112,11 @@ draws its own tall header bar that KDE can't replace. `src-tauri/tauri.linux.con
 decorations off and makes the window 32 px taller; `components/TitleBar.vue` (shown when
 `isDecorated()` is false) draws the Glow title bar with drag, minimize and close. Windows and
 macOS keep their native title bars. Window size changes must be made in both config files.
-The Linux window starts hidden (`visible: false`) and `lib.rs` shows it in setup: mapped with
-GTK's frame first, it keeps the frame's shadow margins as extra size once decorations go off.
+Window size: width fixed at 400; opens 720 tall (752 on Linux) and the user can resize the height
+down to 560 (592), so every screen keeps its header and player card fixed and scrolls its list.
+The window starts hidden; `fit_to_screen` in `lib.rs` shrinks it to the monitor's work area, then
+shows it. Showing it only after setup also matters on Linux: mapped with GTK's frame first, it
+keeps the frame's shadow margins as extra size once decorations go off.
 
 Linux builds need `libasound2-dev` plus the Tauri WebKitGTK packages (see README).
 Building on Windows/macOS needs a C++ toolchain for FDK AAC.

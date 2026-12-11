@@ -15,9 +15,13 @@
         "title": "Airglow FM",
         "width": 400,
         "height": 720,
-        "resizable": false,
+        "minWidth": 400,
+        "maxWidth": 400,
+        "minHeight": 560,
+        "resizable": true,
         "maximizable": false,
-        "center": true
+        "center": true,
+        "visible": false
       }
     ],
     "security": {
