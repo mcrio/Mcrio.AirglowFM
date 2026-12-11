@@ -9,6 +9,7 @@
     "any": "不限",
     "kbps": "{n} kbps",
     "connecting": "正在连接…",
+    "reconnecting": "正在重新连接…",
     "addToFavorites": "加入收藏",
     "removeFromFavorites": "取消收藏",
     "notListed": "未提供"
@@ -165,6 +166,7 @@
     "outputOpen": "无法打开音频输出",
     "outputStuck": "音频输出无响应",
     "ended": "电台结束了音频流",
+    "lost": "与电台的连接已断开",
     "unknownFormat": "无法识别的音频流格式",
     "noAudio": "音频流中没有音频",
     "noAudioFormat": "缺少音频流的音频格式",

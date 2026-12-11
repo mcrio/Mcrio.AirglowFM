@@ -28,6 +28,7 @@ const { t, locale } = useI18n();
 const statusLine = computed(() => {
   if (player.state === "error") return player.error ? errorText(player.error) : t("player.cantPlay");
   if (player.state === "connecting") return t("common.connecting");
+  if (player.state === "reconnecting") return t("common.reconnecting");
   return formatLabel(player.codec, player.bitrateKbps);
 });
 const volumeLabel = computed(() =>

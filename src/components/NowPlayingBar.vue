@@ -30,7 +30,9 @@ const { t } = useI18n();
           {{
             player.state === "connecting"
               ? t("common.connecting")
-              : (player.title ?? (player.isActive ? t("nowPlaying.live") : t("nowPlaying.stopped")))
+              : player.state === "reconnecting"
+                ? t("common.reconnecting")
+                : (player.title ?? (player.isActive ? t("nowPlaying.live") : t("nowPlaying.stopped")))
           }}
         </span>
       </span>

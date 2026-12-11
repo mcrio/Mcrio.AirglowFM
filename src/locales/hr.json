@@ -9,6 +9,7 @@
     "any": "Bilo koji",
     "kbps": "{n} kbit/s",
     "connecting": "Povezivanje…",
+    "reconnecting": "Ponovno povezivanje…",
     "addToFavorites": "Dodaj u favorite",
     "removeFromFavorites": "Ukloni iz favorita",
     "notListed": "Nije navedeno"
@@ -165,6 +166,7 @@
     "outputOpen": "Nije moguće otvoriti izlaz zvuka",
     "outputStuck": "Izlaz zvuka ne odgovara",
     "ended": "Postaja je prekinula stream",
+    "lost": "Veza s postajom je izgubljena",
     "unknownFormat": "Neprepoznat format streama",
     "noAudio": "Stream nema zvuka",
     "noAudioFormat": "Nedostaje format zvuka streama",

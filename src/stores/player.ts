@@ -18,7 +18,9 @@ export const usePlayerStore = defineStore("player", () => {
   const muted = ref(false);
   const eq = ref<EqSettings>({ ...DEFAULT_EQ, gainsDb: [...DEFAULT_EQ.gainsDb] });
 
-  const isActive = computed(() => state.value === "playing" || state.value === "connecting");
+  const isActive = computed(
+    () => state.value === "playing" || state.value === "connecting" || state.value === "reconnecting",
+  );
 
   async function init() {
     volume.value = (await settingsFile.get<number>("volume")) ?? 60;

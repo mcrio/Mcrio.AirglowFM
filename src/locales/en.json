@@ -9,6 +9,7 @@
     "any": "Any",
     "kbps": "{n} kbps",
     "connecting": "Connecting…",
+    "reconnecting": "Reconnecting…",
     "addToFavorites": "Add to favorites",
     "removeFromFavorites": "Remove from favorites",
     "notListed": "Not listed"
@@ -165,6 +166,7 @@
     "outputOpen": "Can't open audio output",
     "outputStuck": "Audio output is not responding",
     "ended": "The station ended the stream",
+    "lost": "Lost the connection to the station",
     "unknownFormat": "Unrecognised stream format",
     "noAudio": "The stream has no audio",
     "noAudioFormat": "The stream's audio format is missing",

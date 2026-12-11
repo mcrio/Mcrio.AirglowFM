@@ -9,6 +9,7 @@
     "any": "Bilo koji",
     "kbps": "{n} kbit/s",
     "connecting": "Povezivanje…",
+    "reconnecting": "Ponovno povezivanje…",
     "addToFavorites": "Dodaj u omiljene",
     "removeFromFavorites": "Ukloni iz omiljenih",
     "notListed": "Nije navedeno"
@@ -165,6 +166,7 @@
     "outputOpen": "Izlaz zvuka ne može da se otvori",
     "outputStuck": "Izlaz zvuka ne odgovara",
     "ended": "Stanica je prekinula strim",
+    "lost": "Veza sa stanicom je izgubljena",
     "unknownFormat": "Nepoznat format strima",
     "noAudio": "Strim nema zvuk",
     "noAudioFormat": "Nedostaje audio-format strima",

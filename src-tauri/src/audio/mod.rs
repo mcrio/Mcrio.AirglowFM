@@ -19,7 +19,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
 use std::thread;
-use std::time::Duration;
+use std::time::{Duration, SystemTime};
 
 use serde::Serialize;
 
@@ -33,6 +33,8 @@ pub const USER_AGENT: &str = concat!("AirglowFM/", env!("CARGO_PKG_VERSION"));
 #[serde(rename_all = "lowercase")]
 pub enum PlayerState {
     Connecting,
+    /// The stream dropped after playing; trying again.
+    Reconnecting,
     Playing,
     Stopped,
     Error,
@@ -155,18 +157,31 @@ fn open_output(controls: &Arc<SharedControls>) -> Result<Output, String> {
     let flag = broken.clone();
     let (stream, format, link) = output::open_default_output(controls.clone(), move |e| {
         log::warn!("audio output error: {e}");
-        // Device unplugged or similar: open a fresh stream on the next play.
+        // Device unplugged, or the system slept: the control thread opens a fresh stream.
         flag.store(true, Ordering::Relaxed);
     })?;
     Ok(Output { _stream: stream, format, link, broken })
 }
 
+/// The station the user last started and hasn't stopped.
+struct Active {
+    station_id: String,
+    url: String,
+    cancel: Arc<AtomicBool>,
+    finished: Arc<AtomicBool>,
+}
+
+/// A control-loop tick (normally 250 ms) that took this long in wall-clock time means the system
+/// was asleep: the connection and often the audio device are stale, so the station restarts.
+const WAKE_GAP: Duration = Duration::from_secs(8);
+
 fn control_loop(rx: Receiver<Command>, controls: Arc<SharedControls>, events: EventSink) {
     let client = match reqwest::blocking::Client::builder()
         .user_agent(USER_AGENT)
         .connect_timeout(Duration::from_secs(10))
-        // Per read, not total: a live stream never "finishes".
-        .timeout(Duration::from_secs(20))
+        // Per read, not total: a live stream never "finishes". Short enough that a dead
+        // connection (Wi-Fi dropped) is noticed soon after the buffer runs out.
+        .timeout(Duration::from_secs(12))
         .build()
     {
         Ok(c) => c,
@@ -176,7 +191,8 @@ fn control_loop(rx: Receiver<Command>, controls: Arc<SharedControls>, events: Ev
         }
     };
     let mut output: Option<Output> = None;
-    let mut active_station: Option<String> = None;
+    let mut active: Option<Active> = None;
+    let mut last_tick = SystemTime::now();
 
     loop {
         // Wake up regularly to free sources the mixer has retired.
@@ -185,61 +201,92 @@ fn control_loop(rx: Receiver<Command>, controls: Arc<SharedControls>, events: Ev
             Err(RecvTimeoutError::Timeout) => None,
             Err(RecvTimeoutError::Disconnected) => return,
         };
+        let now = SystemTime::now();
+        let woke = now.duration_since(last_tick).is_ok_and(|gap| gap >= WAKE_GAP);
+        last_tick = now;
         if let Some(out) = output.as_mut() {
             while out.link.graveyard.pop().is_ok() {}
         }
+        let broken = output.as_ref().is_some_and(|o| o.broken.load(Ordering::Relaxed));
+        if broken {
+            output = None;
+        }
         match cmd {
-            None => {}
             Some(Command::Stop) => {
                 if let Some(out) = output.as_mut() {
                     let _ = out.link.inbox.push(MixerMsg::Stop);
                 }
-                if let Some(id) = active_station.take() {
-                    events.emit(PlayerEvent::state(&id, PlayerState::Stopped));
+                if let Some(a) = active.take() {
+                    a.cancel.store(true, Ordering::Relaxed);
+                    events.emit(PlayerEvent::state(&a.station_id, PlayerState::Stopped));
                 }
             }
             Some(Command::Play { station_id, url }) => {
                 events.emit(PlayerEvent::state(&station_id, PlayerState::Connecting));
-                if output.as_ref().is_some_and(|o| o.broken.load(Ordering::Relaxed)) {
-                    output = None;
+                // On failure the previous station (if any) keeps its slot; the mixer still owns it.
+                if let Some(a) = start(&mut output, &controls, &client, &events, station_id, url, false) {
+                    active = Some(a);
                 }
-                if output.is_none() {
-                    match open_output(&controls) {
-                        Ok(o) => output = Some(o),
-                        Err(e) => {
-                            events.emit(PlayerEvent::error(&station_id, e));
-                            continue;
-                        }
-                    }
+            }
+            None => {
+                // Resume a station that is still meant to be playing after sleep or a device error.
+                let restart = (woke || broken) && active.as_ref().is_some_and(|a| !a.finished.load(Ordering::Relaxed));
+                if restart && let Some(a) = active.take() {
+                    log::info!("restarting {} ({})", a.station_id, if woke { "system woke" } else { "device error" });
+                    a.cancel.store(true, Ordering::Relaxed);
+                    events.emit(PlayerEvent::state(&a.station_id, PlayerState::Reconnecting));
+                    active = start(&mut output, &controls, &client, &events, a.station_id, a.url, true);
                 }
-                let Some(out) = output.as_mut() else { continue };
-
-                let capacity = (out.format.sample_rate as f32 * BUFFER_SECS) as usize * 2;
-                let (producer, consumer) = rtrb::RingBuffer::new(capacity);
-                let cancel = Arc::new(AtomicBool::new(false));
-                let session = decode::Session {
-                    station_id: station_id.clone(),
-                    url,
-                    device_rate: out.format.sample_rate,
-                    producer,
-                    cancel: cancel.clone(),
-                    client: client.clone(),
-                    events: events.clone(),
-                };
-                if let Err(e) = thread::Builder::new().name("audio-decoder".into()).spawn(move || decode::run(session))
-                {
-                    events.emit(PlayerEvent::error(&station_id, format!("Can't start decoding: {e}")));
-                    continue;
-                }
-                // The mixer keeps the previous station playing until this one is buffered,
-                // then crossfades.
-                if out.link.inbox.push(MixerMsg::Play(Source::new(consumer, cancel.clone()))).is_err() {
-                    cancel.store(true, Ordering::Relaxed);
-                    events.emit(PlayerEvent::error(&station_id, "Audio output is not responding".into()));
-                    continue;
-                }
-                active_station = Some(station_id);
             }
         }
     }
+}
+
+/// Opens the output if needed and starts a decoder for the station. Reports failures to the UI.
+fn start(
+    output: &mut Option<Output>,
+    controls: &Arc<SharedControls>,
+    client: &reqwest::blocking::Client,
+    events: &EventSink,
+    station_id: String,
+    url: String,
+    resume: bool,
+) -> Option<Active> {
+    if output.is_none() {
+        match open_output(controls) {
+            Ok(o) => *output = Some(o),
+            Err(e) => {
+                events.emit(PlayerEvent::error(&station_id, e));
+                return None;
+            }
+        }
+    }
+    let out = output.as_mut()?;
+
+    let capacity = (out.format.sample_rate as f32 * BUFFER_SECS) as usize * 2;
+    let (producer, consumer) = rtrb::RingBuffer::new(capacity);
+    let cancel = Arc::new(AtomicBool::new(false));
+    let finished = Arc::new(AtomicBool::new(false));
+    let session = decode::Session {
+        station_id: station_id.clone(),
+        url: url.clone(),
+        device_rate: out.format.sample_rate,
+        producer,
+        cancel: cancel.clone(),
+        finished: finished.clone(),
+        resume,
+        client: client.clone(),
+        events: events.clone(),
+    };
+    if let Err(e) = thread::Builder::new().name("audio-decoder".into()).spawn(move || decode::run(session)) {
+        events.emit(PlayerEvent::error(&station_id, format!("Can't start decoding: {e}")));
+        return None;
+    }
+    // The mixer keeps the previous station playing until this one is buffered, then crossfades.
+    if out.link.inbox.push(MixerMsg::Play(Source::new(consumer, cancel.clone()))).is_err() {
+        cancel.store(true, Ordering::Relaxed);
+        events.emit(PlayerEvent::error(&station_id, "Audio output is not responding".into()));
+        return None;
+    }
+    Some(Active { station_id, url, cancel, finished })
 }

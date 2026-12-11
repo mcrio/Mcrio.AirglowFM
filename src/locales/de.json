@@ -9,6 +9,7 @@
     "any": "Alle",
     "kbps": "{n} kbit/s",
     "connecting": "Verbinde…",
+    "reconnecting": "Verbinde erneut…",
     "addToFavorites": "Zu Favoriten hinzufügen",
     "removeFromFavorites": "Aus Favoriten entfernen",
     "notListed": "Nicht angegeben"
@@ -165,6 +166,7 @@
     "outputOpen": "Die Audioausgabe kann nicht geöffnet werden",
     "outputStuck": "Die Audioausgabe reagiert nicht",
     "ended": "Der Sender hat den Stream beendet",
+    "lost": "Die Verbindung zum Sender ist abgebrochen",
     "unknownFormat": "Unbekanntes Stream-Format",
     "noAudio": "Der Stream enthält keinen Ton",
     "noAudioFormat": "Das Audioformat des Streams fehlt",

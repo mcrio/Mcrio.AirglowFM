@@ -79,8 +79,15 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
   `try_lock` + a version counter), no logging.
 - Symphonia's own AAC decoder is deliberately **not** registered (it conflicts with FDK).
 - Resampler follows the decoded buffer's rate, not the headers (HE-AAC doubles it).
-- Reconnects up to 4 times with backoff; a connection that lasted 15 s resets the counter.
-- Events to the UI: `player://event`, `{kind: "state" | "title", stationId, ...}`. The UI
+- Reconnects with backoff (1, 2, 4, 8, then 10 s): up to 4 retries before a station has ever
+  played, then for up to 2 minutes after each drop (state `reconnecting`, error "Lost the
+  connection to the station"); a connection that lasted 15 s counts as recovered. HTTP reads
+  time out after 12 s, so a dead connection is noticed soon after the buffer runs dry.
+- The control thread restarts the active station when the system wakes from sleep (a 250 ms
+  tick that took 8 s or more of wall-clock time) or when the output device errors. Stop
+  cancels everything; nothing reconnects after it.
+- Events to the UI: `player://event`, `{kind: "state" | "title", stationId, ...}`; states are connecting, reconnecting, playing,
+  stopped, error. The UI
   ignores events for a station it has switched away from.
 - EQ bands: 60, 230, 910, 3600, 14000 Hz, ±12 dB, Q 0.9, applies to every station.
 

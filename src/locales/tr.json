@@ -9,6 +9,7 @@
     "any": "Tümü",
     "kbps": "{n} kbps",
     "connecting": "Bağlanıyor…",
+    "reconnecting": "Yeniden bağlanıyor…",
     "addToFavorites": "Favorilere ekle",
     "removeFromFavorites": "Favorilerden çıkar",
     "notListed": "Belirtilmemiş"
@@ -165,6 +166,7 @@
     "outputOpen": "Ses çıkışı açılamıyor",
     "outputStuck": "Ses çıkışı yanıt vermiyor",
     "ended": "İstasyon yayını sonlandırdı",
+    "lost": "İstasyonla bağlantı kesildi",
     "unknownFormat": "Tanınmayan yayın biçimi",
     "noAudio": "Yayında ses yok",
     "noAudioFormat": "Yayının ses biçimi eksik",

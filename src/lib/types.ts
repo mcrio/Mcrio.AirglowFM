@@ -50,7 +50,7 @@ export interface EqSettings {
   gainsDb: [number, number, number, number, number];
 }
 
-export type PlayerState = "connecting" | "playing" | "stopped" | "error";
+export type PlayerState = "connecting" | "reconnecting" | "playing" | "stopped" | "error";
 
 export type PlayerEvent =
   | {

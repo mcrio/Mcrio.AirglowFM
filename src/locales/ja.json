@@ -9,6 +9,7 @@
     "any": "指定なし",
     "kbps": "{n} kbps",
     "connecting": "接続中…",
+    "reconnecting": "再接続中…",
     "addToFavorites": "お気に入りに追加",
     "removeFromFavorites": "お気に入りから削除",
     "notListed": "記載なし"
@@ -165,6 +166,7 @@
     "outputOpen": "音声出力を開けません",
     "outputStuck": "音声出力が応答しません",
     "ended": "局がストリームを終了しました",
+    "lost": "局との接続が切れました",
     "unknownFormat": "ストリームの形式を認識できません",
     "noAudio": "ストリームに音声がありません",
     "noAudioFormat": "ストリームの音声形式がありません",

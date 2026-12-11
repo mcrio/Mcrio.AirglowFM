@@ -9,6 +9,7 @@
     "any": "Qualquer",
     "kbps": "{n} kbps",
     "connecting": "Conectando…",
+    "reconnecting": "Reconectando…",
     "addToFavorites": "Adicionar aos favoritos",
     "removeFromFavorites": "Remover dos favoritos",
     "notListed": "Não informado"
@@ -165,6 +166,7 @@
     "outputOpen": "Não foi possível abrir a saída de áudio",
     "outputStuck": "A saída de áudio não está respondendo",
     "ended": "A rádio encerrou a transmissão",
+    "lost": "A conexão com a rádio foi perdida",
     "unknownFormat": "Formato de transmissão não reconhecido",
     "noAudio": "A transmissão não tem áudio",
     "noAudioFormat": "O formato de áudio da transmissão está faltando",

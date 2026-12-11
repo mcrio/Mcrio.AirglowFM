@@ -9,6 +9,7 @@
     "any": "Tous",
     "kbps": "{n} kbit/s",
     "connecting": "Connexion…",
+    "reconnecting": "Reconnexion…",
     "addToFavorites": "Ajouter aux favoris",
     "removeFromFavorites": "Retirer des favoris",
     "notListed": "Non renseigné"
@@ -165,6 +166,7 @@
     "outputOpen": "Impossible d’ouvrir la sortie audio",
     "outputStuck": "La sortie audio ne répond pas",
     "ended": "La station a mis fin au flux",
+    "lost": "La connexion à la station a été perdue",
     "unknownFormat": "Format de flux non reconnu",
     "noAudio": "Le flux ne contient pas d’audio",
     "noAudioFormat": "Le format audio du flux est manquant",

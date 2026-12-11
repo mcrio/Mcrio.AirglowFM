@@ -9,6 +9,7 @@
     "any": "Dowolny",
     "kbps": "{n} kb/s",
     "connecting": "Łączenie…",
+    "reconnecting": "Ponowne łączenie…",
     "addToFavorites": "Dodaj do ulubionych",
     "removeFromFavorites": "Usuń z ulubionych",
     "notListed": "Nie podano"
@@ -165,6 +166,7 @@
     "outputOpen": "Nie można otworzyć wyjścia audio",
     "outputStuck": "Wyjście audio nie odpowiada",
     "ended": "Stacja zakończyła strumień",
+    "lost": "Utracono połączenie ze stacją",
     "unknownFormat": "Nierozpoznany format strumienia",
     "noAudio": "Strumień nie zawiera dźwięku",
     "noAudioFormat": "Brak formatu audio strumienia",

@@ -19,10 +19,20 @@ use super::resample::StereoResampler;
 use super::source::{self, StreamInfo};
 use super::{EventSink, PlayerEvent, PlayerState};
 
-/// Retries after the stream drops or fails, before giving up.
-const MAX_RETRIES: u32 = 4;
-/// A connection that played at least this long resets the retry counter.
+/// Retries before giving up on a station that hasn't played yet (a broken station should fail fast).
+const MAX_FIRST_RETRIES: u32 = 4;
+/// Once a station has played, how long to keep trying after the stream drops. Long enough for a
+/// Wi-Fi reconnect, a router restart or the network coming back after sleep.
+const RECONNECT_WINDOW: Duration = Duration::from_secs(120);
+/// A connection that played at least this long counts as recovered: the next drop starts afresh.
 const STABLE_AFTER: Duration = Duration::from_secs(15);
+/// Longest wait between attempts.
+const MAX_BACKOFF: Duration = Duration::from_secs(10);
+
+/// Wait before retry number `attempt` (1-based): 1, 2, 4, 8, then 10 s.
+fn backoff(attempt: u32) -> Duration {
+    Duration::from_secs(1 << (attempt.max(1) - 1).min(4)).min(MAX_BACKOFF)
+}
 
 /// Codecs we decode. Symphonia's own AAC decoder is left out on purpose: it can't do HE-AAC,
 /// so FDK AAC handles all AAC. Symphonia's ADTS/MP4 demuxers are still used.
@@ -47,6 +57,11 @@ pub struct Session {
     pub device_rate: u32,
     pub producer: Producer<f32>,
     pub cancel: Arc<AtomicBool>,
+    /// Set when `run` returns, whether cancelled or given up.
+    pub finished: Arc<AtomicBool>,
+    /// Start in the "reconnecting" state (the control thread is restarting a station that was
+    /// already playing, e.g. after sleep), so the retry window applies from the start.
+    pub resume: bool,
     pub client: Client,
     pub events: EventSink,
 }
@@ -57,18 +72,29 @@ enum Outcome {
     Ended,
 }
 
-/// Runs until cancelled or until the station fails too many times in a row.
+/// Runs until cancelled, or until the station keeps failing: 4 retries before it has ever
+/// played, then up to `RECONNECT_WINDOW` after each drop.
 pub fn run(mut s: Session) {
+    run_inner(&mut s);
+    s.finished.store(true, Ordering::Relaxed);
+}
+
+fn run_inner(s: &mut Session) {
+    let mut played = s.resume;
     let mut failures = 0;
+    // When the current run of failures began.
+    let mut dropped_at: Option<Instant> = None;
     loop {
         if s.cancel.load(Ordering::Relaxed) {
             return;
         }
-        s.events.emit(PlayerEvent::state(&s.station_id, PlayerState::Connecting));
+        let state = if played { PlayerState::Reconnecting } else { PlayerState::Connecting };
+        s.events.emit(PlayerEvent::state(&s.station_id, state));
         let started = Instant::now();
-        let result = play_once(&mut s);
+        let result = play_once(s, &mut played);
         if started.elapsed() >= STABLE_AFTER {
             failures = 0;
+            dropped_at = None;
         }
         let reason = match result {
             Ok(Outcome::Cancelled) => return,
@@ -79,16 +105,24 @@ pub fn run(mut s: Session) {
             return;
         }
         failures += 1;
-        log::warn!("stream {} failed ({failures}/{MAX_RETRIES}): {reason}", s.station_id);
-        if failures > MAX_RETRIES {
-            s.events.emit(PlayerEvent::error(&s.station_id, reason));
+        let dropped_at = *dropped_at.get_or_insert_with(Instant::now);
+        let give_up = if played {
+            dropped_at.elapsed() + backoff(failures) > RECONNECT_WINDOW
+        } else {
+            failures > MAX_FIRST_RETRIES
+        };
+        log::warn!("stream {} failed (attempt {failures}): {reason}", s.station_id);
+        if give_up {
+            let message = if played { "Lost the connection to the station".to_string() } else { reason };
+            s.events.emit(PlayerEvent::error(&s.station_id, message));
             return;
         }
-        // 1 s, 2 s, 4 s, 8 s; cancellable.
-        let wait = Duration::from_secs(1 << (failures - 1).min(3));
-        let until = Instant::now() + wait;
+        if played {
+            s.events.emit(PlayerEvent::state(&s.station_id, PlayerState::Reconnecting));
+        }
+        let until = Instant::now() + backoff(failures);
         while Instant::now() < until {
-            if s.cancel.load(Ordering::Relaxed) {
+            if s.cancel.load(Ordering::Relaxed) || s.producer.is_abandoned() {
                 return;
             }
             thread::sleep(Duration::from_millis(50));
@@ -96,7 +130,7 @@ pub fn run(mut s: Session) {
     }
 }
 
-fn play_once(s: &mut Session) -> Result<Outcome, String> {
+fn play_once(s: &mut Session, played: &mut bool) -> Result<Outcome, String> {
     let events = s.events.clone();
     let station_id = s.station_id.clone();
     let (reader, info) = source::open_stream(&s.client, &s.url, move |title| {
@@ -180,6 +214,7 @@ fn play_once(s: &mut Session) -> Result<Outcome, String> {
         }
         if !announced {
             announced = true;
+            *played = true;
             s.events.emit(PlayerEvent::playing(&s.station_id, codec_name.clone(), info.bitrate_kbps));
         }
     }
@@ -292,6 +327,8 @@ mod tests {
             device_rate: device_rate as u32,
             producer,
             cancel: cancel.clone(),
+            finished: Arc::new(AtomicBool::new(false)),
+            resume: false,
             client: Client::builder().no_proxy().build().unwrap(),
             events: EventSink::new(move |e| sink_events.lock().unwrap().push(e)),
         };
@@ -336,6 +373,63 @@ mod tests {
     #[test]
     fn plays_ogg_vorbis_stream() {
         assert_plays("tone-22k.ogg", "application/ogg", "VORBIS");
+    }
+
+    #[test]
+    fn backoff_doubles_up_to_ten_seconds() {
+        let secs: Vec<u64> = (1..=6).map(|n| backoff(n).as_secs()).collect();
+        assert_eq!(secs, vec![1, 2, 4, 8, 10, 10]);
+    }
+
+    /// The test server closes the connection at the end of the file, like a station dropping
+    /// the stream: the decoder reports "reconnecting" and plays again.
+    #[test]
+    fn reconnects_after_the_stream_drops() {
+        let body = std::fs::read(format!("{}/tests/fixtures/tone-44k.mp3", env!("CARGO_MANIFEST_DIR"))).unwrap();
+        let url = serve_icy(body, "audio/mpeg", "Artist - Song");
+        let (producer, mut consumer) = rtrb::RingBuffer::new(48_000 * 2 * 10);
+        let events = Arc::new(std::sync::Mutex::new(Vec::new()));
+        let sink_events = events.clone();
+        let cancel = Arc::new(AtomicBool::new(false));
+        let finished = Arc::new(AtomicBool::new(false));
+        let session = Session {
+            station_id: "test".into(),
+            url,
+            device_rate: 48_000,
+            producer,
+            cancel: cancel.clone(),
+            finished: finished.clone(),
+            resume: false,
+            client: Client::builder().no_proxy().build().unwrap(),
+            events: EventSink::new(move |e| sink_events.lock().unwrap().push(e)),
+        };
+        thread::spawn(move || run(session));
+
+        let states = || -> Vec<PlayerState> {
+            events
+                .lock()
+                .unwrap()
+                .iter()
+                .filter_map(|e| match e {
+                    PlayerEvent::State { state, .. } => Some(*state),
+                    _ => None,
+                })
+                .collect()
+        };
+        let deadline = Instant::now() + Duration::from_secs(20);
+        while states().iter().filter(|s| **s == PlayerState::Playing).count() < 2 && Instant::now() < deadline {
+            while consumer.pop().is_ok() {}
+            thread::sleep(Duration::from_millis(5));
+        }
+        cancel.store(true, Ordering::Relaxed);
+        let states = states();
+        let reconnect = states.iter().position(|s| *s == PlayerState::Reconnecting);
+        let second_play = states.iter().rposition(|s| *s == PlayerState::Playing);
+        assert_eq!(states.first(), Some(&PlayerState::Connecting), "{states:?}");
+        assert!(reconnect.is_some() && second_play > reconnect, "{states:?}");
+        assert!(!states.contains(&PlayerState::Error), "{states:?}");
+        thread::sleep(Duration::from_millis(200));
+        assert!(finished.load(Ordering::Relaxed));
     }
 
     #[test]
