@@ -41,7 +41,7 @@ flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest rs.trime
 ## Releasing
 
 1. Bump `version` in `package.json`, add a `<release>` to the metainfo, merge, then tag
-   (`git tag v0.1.0 && git push --tags`).
+   (`git tag v1.0.0 && git push --tags`). Keep `CHANGELOG.md` in step with the release notes.
 2. The Flathub copy of the manifest is this file with the `type: dir` source replaced by the
    tagged release:
 
@@ -49,7 +49,7 @@ flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest rs.trime
    sources:
      - type: git
        url: https://github.com/mcrio/Mcrio.AirglowFM.git
-       tag: v0.1.0
+       tag: v1.0.0
        commit: <full commit hash of the tag>
      - node-sources.json
      - cargo-sources.json

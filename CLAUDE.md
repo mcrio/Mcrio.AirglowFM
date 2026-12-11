@@ -101,7 +101,9 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
   offline (`flatpak/`). After any lock file change run `scripts/flatpak-sources.sh` and commit
   `flatpak/cargo-sources.json` and `flatpak/node-sources.json` (the Flatpak CI job checks them).
 - The version lives only in `package.json`: `tauri.conf.json` points at it and the UI gets it
-  through Vite's `define` (`__APP_VERSION__`). Bump it there and add a `<release>` to the metainfo.
+  through Vite's `define` (`__APP_VERSION__`); `build.rs` passes it to Rust as `AIRGLOW_VERSION`
+  (the user agent), so Cargo.toml's version is unused. Bump it there, add a `<release>` to the
+  metainfo and an entry to `CHANGELOG.md`.
 - After adding, removing or updating a dependency, run `node scripts/gen-licenses.mjs` and commit
   `src/generated/licenses.json` (CI checks it on Linux).
 

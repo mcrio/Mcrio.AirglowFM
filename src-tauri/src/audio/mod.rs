@@ -27,7 +27,7 @@ use eq::EqSettings;
 use mixer::{MixerMsg, Source};
 use output::{BUFFER_SECS, SharedControls};
 
-pub const USER_AGENT: &str = concat!("AirglowFM/", env!("CARGO_PKG_VERSION"));
+pub const USER_AGENT: &str = concat!("AirglowFM/", env!("AIRGLOW_VERSION"));
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "lowercase")]
