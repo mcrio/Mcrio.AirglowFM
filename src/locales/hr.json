@@ -18,7 +18,7 @@
     "close": "Zatvori"
   },
   "player": {
-    "browse": "Pregledaj",
+    "browse": "Istraži",
     "searchStations": "Traži postaje",
     "lightTheme": "Prijeđi na svijetlu temu",
     "darkTheme": "Prijeđi na tamnu temu",
@@ -26,7 +26,7 @@
     "equalizerOff": "Ekvilajzer (isključen)",
     "stationDetails": "Pojedinosti o postaji",
     "pickStation": "Odaberi postaju",
-    "pickStationHint": "Pregledaj ili pretraži postaje i počni slušati",
+    "pickStationHint": "Istraži ili pretraži postaje i počni slušati",
     "nothingPlaying": "Ništa se ne reproducira",
     "cantPlay": "Ova se postaja ne može reproducirati",
     "live": "UŽIVO",
@@ -50,12 +50,12 @@
     "removeFavorite": "Ukloni iz favorita: {name}"
   },
   "browse": {
-    "title": "Pregledaj",
+    "title": "Istraži",
     "filters": "Filtri: poredak, kodek, brzina prijenosa, neispravne postaje",
     "filtersActive": "Filtri (neki su uključeni)",
     "searchLabel": "Traži postaje",
     "searchPlaceholder": "Traži postaje po nazivu",
-    "browseBy": "Pregledaj po",
+    "browseBy": "Istraži po",
     "genres": "Žanrovi",
     "countries": "Države",
     "languages": "Jezici",
@@ -84,7 +84,7 @@
   },
   "filters": {
     "title": "Filtri",
-    "backToBrowse": "Natrag na pregled",
+    "backToBrowse": "Natrag na istraživanje",
     "clear": "Očisti",
     "sortBy": "Poredaj po",
     "codec": "Kodek",
@@ -120,7 +120,7 @@
   "station": {
     "title": "Postaja",
     "tags": "Oznake",
-    "browseTag": "Pregledaj postaje: {tag}",
+    "browseTag": "Istraži postaje: {tag}",
     "details": "Pojedinosti",
     "homepage": "Web-stranica",
     "language": "Jezik",
