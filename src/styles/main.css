@@ -107,8 +107,23 @@
   .pill-button {
     @apply flex h-10 items-center gap-2 rounded-full border border-line bg-control px-4 text-[13px] text-fg;
   }
+  /* Choice chip (EQ presets, filter options, genres). Add .chip-on when picked. */
+  .chip {
+    @apply flex h-[34px] shrink-0 items-center rounded-full border border-line bg-control px-3.5 text-[13px] font-medium whitespace-nowrap text-fg transition-colors;
+  }
+  .chip-on {
+    @apply border-fg bg-fg text-bg;
+  }
   .range {
     @apply w-full;
     accent-color: var(--ag-accent);
+  }
+}
+
+/* Sideways chip rows scroll by wheel or drag; the bar would eat into the 34 px row. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }

@@ -1,7 +1,23 @@
 <script setup lang="ts">
 /** Stroke icons from the design canvas. Decorative: give the parent button an aria-label. */
 defineProps<{
-  name: "menu" | "search" | "sun" | "moon" | "eq" | "heart" | "play" | "pause" | "volume" | "mute" | "back";
+  name:
+    | "menu"
+    | "search"
+    | "sun"
+    | "moon"
+    | "eq"
+    | "heart"
+    | "play"
+    | "pause"
+    | "volume"
+    | "mute"
+    | "back"
+    | "filter"
+    | "chevronDown"
+    | "vote"
+    | "copy"
+    | "close";
   size?: number;
   filled?: boolean;
 }>();
@@ -53,5 +69,16 @@ defineProps<{
       <path d="m16 9 6 6M22 9l-6 6" />
     </template>
     <path v-else-if="name === 'back'" d="m15 6-6 6 6 6" />
+    <path v-else-if="name === 'filter'" d="M4 6h16M7 12h10M10 18h4" />
+    <path v-else-if="name === 'chevronDown'" d="m6 9 6 6 6-6" />
+    <path
+      v-else-if="name === 'vote'"
+      d="M7 11v9H3v-9zM7 11l4-8a2.5 2.5 0 0 1 2.5 3L13 9h5.5a2 2 0 0 1 2 2.4l-1.3 7a2 2 0 0 1-2 1.6H7"
+    />
+    <template v-else-if="name === 'copy'">
+      <rect x="9" y="9" width="11" height="11" rx="2" />
+      <path d="M5 15V6a2 2 0 0 1 2-2h9" />
+    </template>
+    <path v-else-if="name === 'close'" d="M6 6l12 12M18 6 6 18" />
   </svg>
 </template>

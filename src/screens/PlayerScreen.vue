@@ -5,11 +5,12 @@ import StationRow from "../components/StationRow.vue";
 import StationTile from "../components/StationTile.vue";
 import WaveBars from "../components/WaveBars.vue";
 import { formatLabel, stationMeta } from "../lib/station";
+import type { Station } from "../lib/types";
 import { useLibraryStore } from "../stores/library";
 import { usePlayerStore } from "../stores/player";
 import { useThemeStore } from "../stores/theme";
 
-const emit = defineEmits<{ navigate: ["browse" | "equalizer" | "station"] }>();
+const emit = defineEmits<{ navigate: ["browse" | "equalizer" | "station"]; open: [Station] }>();
 
 const player = usePlayerStore();
 const library = useLibraryStore();
@@ -141,6 +142,7 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
         :station="s"
         :playing="player.station?.stationuuid === s.stationuuid && player.isActive"
         @play="player.play"
+        @open="emit('open', $event)"
       />
       <p v-if="library.favorites.length === 0" class="px-1 text-[13px] text-muted">
         Tap the heart on a station to keep it here.
