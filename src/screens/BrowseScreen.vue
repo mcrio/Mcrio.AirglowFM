@@ -369,7 +369,7 @@ onActivated(() => {
       <div v-if="loading" class="loading-bar absolute inset-x-1 top-0 z-10" role="progressbar" :aria-label="t('browse.searching')" />
       <div
         ref="listEl"
-        class="flex min-h-0 grow flex-col overflow-y-auto transition-opacity"
+        class="flex min-h-0 grow flex-col scroll-list transition-opacity"
         :class="loading && !appending ? 'opacity-50' : ''"
         :aria-busy="loading"
       >

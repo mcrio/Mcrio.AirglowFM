@@ -138,7 +138,7 @@ onMounted(() => void nextTick(() => input.value?.focus()));
       />
     </label>
 
-    <div class="-mx-2 flex min-h-0 grow flex-col overflow-y-auto px-2">
+    <div class="scroll-list -ml-2 flex min-h-0 grow flex-col pl-2">
       <p v-if="error" class="m-0 flex items-center gap-2 px-1 text-[13px] text-favorite">
         {{ t("browse.cantLoadList") }}
         <button class="underline" @click="emit('retry')">{{ t("common.retry") }}</button>

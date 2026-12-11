@@ -157,7 +157,7 @@ function showGenre(tag: string) {
       </button>
     </header>
 
-    <div class="flex min-h-0 grow flex-col gap-4 overflow-y-auto">
+    <div class="flex min-h-0 grow flex-col gap-4 scroll-list">
       <div class="flex flex-col items-center gap-1 text-center">
         <div class="mb-2">
           <StationTile

@@ -22,7 +22,7 @@ const { t } = useI18n();
       </button>
     </header>
 
-    <div class="flex min-h-0 grow flex-col gap-5 overflow-y-auto">
+    <div class="flex min-h-0 grow flex-col gap-5 scroll-list">
       <section class="flex flex-col gap-2.5" aria-labelledby="filter-sort">
         <h2 id="filter-sort" class="m-0 text-[13px] font-semibold tracking-[0.04em] text-muted uppercase">{{ t("filters.sortBy") }}</h2>
         <div class="flex flex-wrap gap-2">

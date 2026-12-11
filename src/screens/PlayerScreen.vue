@@ -162,7 +162,7 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
       <h2 class="m-0 text-[17px] font-bold">{{ t("player.favorites") }}</h2>
     </div>
 
-    <div class="-mt-1.5 flex min-h-0 grow flex-col gap-1 overflow-y-auto">
+    <div class="-mt-1.5 flex min-h-0 grow flex-col gap-1 scroll-list">
       <StationRow
         v-for="s in library.favorites"
         :key="s.stationuuid"
