@@ -4,7 +4,7 @@ import AppIcon from "../components/AppIcon.vue";
 import LanguagePicker from "../components/LanguagePicker.vue";
 import NowPlayingBar from "../components/NowPlayingBar.vue";
 
-/** UI language, reached from About. The list itself is `LanguagePicker`. */
+/** UI language, reached from About; closes once a language is picked. The list is `LanguagePicker`. */
 const emit = defineEmits<{ back: []; navigate: ["player"] }>();
 const { t } = useI18n();
 </script>
@@ -20,7 +20,7 @@ const { t } = useI18n();
     </header>
 
     <div class="flex min-h-0 grow flex-col overflow-y-auto">
-      <LanguagePicker class="shrink-0" />
+      <LanguagePicker class="shrink-0" @picked="emit('back')" />
     </div>
 
     <NowPlayingBar @open="emit('navigate', 'player')" />

@@ -1,14 +1,20 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { endonym, LANGUAGES } from "../i18n";
-import { useLanguageStore } from "../stores/language";
+import { type LanguageChoice, useLanguageStore } from "../stores/language";
 import AppIcon from "./AppIcon.vue";
 
 /** The UI language as a radio list: "System language" first, then every translation named in its
- *  own language and sorted alphabetically. A pick applies at once and is saved. Self-contained, so
- *  it can sit on any screen. */
+ *  own language and sorted alphabetically. A pick applies at once, is saved and emits `picked`.
+ *  Self-contained, so it can sit on any screen. */
+const emit = defineEmits<{ picked: [LanguageChoice] }>();
 const language = useLanguageStore();
 const { t } = useI18n();
+
+function pick(choice: LanguageChoice) {
+  language.set(choice);
+  emit("picked", choice);
+}
 </script>
 
 <template>
@@ -22,7 +28,7 @@ const { t } = useI18n();
       class="flex min-h-[52px] shrink-0 items-center gap-3 border-b border-divider text-left text-fg"
       role="radio"
       :aria-checked="language.choice === 'system'"
-      @click="language.set('system')"
+      @click="pick('system')"
     >
       <span class="flex min-w-0 grow flex-col">
         <span class="truncate text-sm font-semibold">{{ t("language.system") }}</span>
@@ -40,7 +46,7 @@ const { t } = useI18n();
       role="radio"
       :lang="l.code"
       :aria-checked="language.choice === l.code"
-      @click="language.set(l.code)"
+      @click="pick(l.code)"
     >
       <span class="grow truncate" :class="language.choice === l.code ? 'font-semibold' : ''">{{ l.name }}</span>
       <AppIcon v-if="language.choice === l.code" name="check" :size="18" class="shrink-0 text-accent" />
