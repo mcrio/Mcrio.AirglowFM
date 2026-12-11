@@ -69,7 +69,18 @@
     "sort": "Ordem: {order}",
     "searching": "Buscando",
     "noStations": "Nenhuma rádio encontrada.",
-    "showMore": "Mostrar mais"
+    "showMore": "Mostrar mais",
+    "allGenres": "Todos os gêneros",
+    "allCountries": "Todos os países",
+    "allLanguages": "Todos os idiomas",
+    "filterGenres": "Digite um gênero…",
+    "filterCountries": "Digite um país…",
+    "filterLanguages": "Digite um idioma…",
+    "suggested": "Sugestões",
+    "yourCountry": "Seu país",
+    "yourLanguage": "Seu idioma",
+    "noMatch": "Nada corresponde a “{query}”.",
+    "stationCount": "{n} estações"
   },
   "filters": {
     "title": "Filtros",

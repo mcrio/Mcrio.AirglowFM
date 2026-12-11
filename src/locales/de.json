@@ -69,7 +69,18 @@
     "sort": "Sortierung: {order}",
     "searching": "Suche läuft",
     "noStations": "Keine Sender gefunden.",
-    "showMore": "Mehr anzeigen"
+    "showMore": "Mehr anzeigen",
+    "allGenres": "Alle Genres",
+    "allCountries": "Alle Länder",
+    "allLanguages": "Alle Sprachen",
+    "filterGenres": "Genre eingeben…",
+    "filterCountries": "Land eingeben…",
+    "filterLanguages": "Sprache eingeben…",
+    "suggested": "Vorschläge",
+    "yourCountry": "Dein Land",
+    "yourLanguage": "Deine Sprache",
+    "noMatch": "Keine Treffer für „{query}“.",
+    "stationCount": "{n} Sender"
   },
   "filters": {
     "title": "Filter",

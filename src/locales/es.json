@@ -69,7 +69,18 @@
     "sort": "Orden: {order}",
     "searching": "Buscando",
     "noStations": "No se encontraron emisoras.",
-    "showMore": "Mostrar más"
+    "showMore": "Mostrar más",
+    "allGenres": "Todos los géneros",
+    "allCountries": "Todos los países",
+    "allLanguages": "Todos los idiomas",
+    "filterGenres": "Escribe un género…",
+    "filterCountries": "Escribe un país…",
+    "filterLanguages": "Escribe un idioma…",
+    "suggested": "Sugerencias",
+    "yourCountry": "Tu país",
+    "yourLanguage": "Tu idioma",
+    "noMatch": "Nada coincide con «{query}».",
+    "stationCount": "{n} emisoras"
   },
   "filters": {
     "title": "Filtros",

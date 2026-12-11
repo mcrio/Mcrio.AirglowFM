@@ -1,14 +1,16 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, nextTick, onActivated, onMounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import AppIcon from "../components/AppIcon.vue";
+import CategoryPicker from "../components/CategoryPicker.vue";
 import NowPlayingBar from "../components/NowPlayingBar.vue";
 import StationRow from "../components/StationRow.vue";
 import { api } from "../lib/api";
 import { errorText } from "../lib/errors";
 import { countryName, languageName } from "../lib/names";
+import { type SystemPlace, systemPlace } from "../lib/systemLocale";
 import type { Category, Station } from "../lib/types";
-import { type CategoryTab, type Pick, useBrowseStore } from "../stores/browse";
+import { type CategoryEntry, type CategoryTab, type Pick, useBrowseStore } from "../stores/browse";
 import { usePlayerStore } from "../stores/player";
 
 /** Search by name plus browse by genre (tag), country and language. Picks in the three tabs combine,
@@ -25,8 +27,12 @@ const TABS = computed<{ value: CategoryTab; label: string }[]>(() => [
   { value: "countries", label: t("browse.countries") },
   { value: "languages", label: t("browse.languages") },
 ]);
-// Tags run into the thousands, most of them one-offs; countries are all worth listing.
-const CATEGORY_LIMIT: Record<CategoryTab, number> = { tags: 60, countries: 250, languages: 80 };
+// The full lists behind "All …". Tags run into the thousands, most of them one-offs, so only the
+// 500 biggest (the API's cap here); every country and every real language fits.
+const CATEGORY_LIMIT: Record<CategoryTab, number> = { tags: 500, countries: 300, languages: 500 };
+/** Popular chips in the row, after the user's own country or language and recent picks. */
+const ROW_POPULAR = 8;
+const ALL_LABEL = { tags: "browse.allGenres", countries: "browse.allCountries", languages: "browse.allLanguages" } as const;
 
 const results = ref<Station[]>([]);
 const loading = ref(false);
@@ -35,7 +41,12 @@ const hasMore = ref(false);
 const appending = ref(false);
 let requestId = 0;
 
-const categories = ref<Record<CategoryTab, Pick[] | null>>({ tags: null, countries: null, languages: null });
+/** Each tab's list, most stations first. */
+const categories = ref<Record<CategoryTab, (Pick & { count: number })[] | null>>({
+  tags: null,
+  countries: null,
+  languages: null,
+});
 const categoryError = ref<string | null>(null);
 const listEl = ref<HTMLElement | null>(null);
 
@@ -43,10 +54,13 @@ function capitalize(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-function toPick(kind: CategoryTab, c: Category): Pick | null {
-  if (kind === "countries") return c.code ? { value: c.code, label: c.name, code: c.code } : null;
-  if (kind === "languages") return { value: c.name, label: c.name, code: c.iso_639 ?? undefined };
-  return { value: c.name, label: c.name };
+function toPick(kind: CategoryTab, c: Category): (Pick & { count: number }) | null {
+  const count = c.stationcount;
+  if (kind === "countries") return c.code ? { value: c.code, label: c.name, code: c.code, count } : null;
+  // "english,spanish" and the like are stations' language lists that leaked into the index.
+  if (kind === "languages")
+    return /[,;/]/.test(c.name) ? null : { value: c.name, label: c.name, code: c.iso_639 ?? undefined, count };
+  return { value: c.name, label: c.name, count };
 }
 
 /** Countries and languages in the UI language (from their ISO codes); genres as tagged. */
@@ -61,20 +75,103 @@ async function loadCategories(kind: CategoryTab) {
   categoryError.value = null;
   try {
     const list = await api.listCategories(kind, CATEGORY_LIMIT[kind]);
-    categories.value[kind] = list.map((c) => toPick(kind, c)).filter((p): p is Pick => p !== null);
+    categories.value[kind] = list
+      .map((c) => toPick(kind, c))
+      .filter((p): p is Pick & { count: number } => p !== null);
   } catch (e) {
     categoryError.value = errorText(e);
   }
 }
 
-/** Chips for the open tab. A pick that isn't in the top list (say, a tag from Station details) goes first. */
-const chips = computed<(Pick & { text: string })[]>(() => {
-  const kind = browse.tab;
-  const list = categories.value[kind] ?? [];
-  const picked = browse.picks[kind];
-  const all = picked && !list.some((p) => p.value === picked.value) ? [picked, ...list] : list;
-  return all.map((p) => ({ ...p, text: pickLabel(kind, p) }));
+/** Every entry of a tab, named in the UI language. */
+const entries = computed<Record<CategoryTab, CategoryEntry[]>>(() => {
+  const out = { tags: [], countries: [], languages: [] } as Record<CategoryTab, CategoryEntry[]>;
+  for (const kind of Object.keys(out) as CategoryTab[])
+    out[kind] = (categories.value[kind] ?? []).map((p) => ({ ...p, text: pickLabel(kind, p) }));
+  return out;
 });
+
+function entryFor(kind: CategoryTab, p: Pick): CategoryEntry {
+  return entries.value[kind].find((e) => e.value === p.value) ?? { ...p, text: pickLabel(kind, p), count: 0 };
+}
+
+/** The user's own country and language (from the system locale), pinned first. */
+const place = ref<SystemPlace>({ region: null, language: null });
+const pinned = computed<Record<CategoryTab, CategoryEntry | null>>(() => {
+  const { region, language } = place.value;
+  let english = "";
+  try {
+    english = (language && new Intl.DisplayNames(["en"], { type: "language" }).of(language)?.toLowerCase()) || "";
+  } catch {
+    // not a language code Intl knows
+  }
+  return {
+    tags: null,
+    countries: (region && entries.value.countries.find((e) => e.code?.toUpperCase() === region)) || null,
+    languages:
+      (language &&
+        entries.value.languages.find((e) => e.code?.toLowerCase() === language || e.label.toLowerCase() === english)) ||
+      null,
+  };
+});
+
+/** Recent picks in the order the row shows them. Taken when the tab opens rather than on every click,
+ *  so a chip doesn't jump to the front under the pointer. */
+const rowRecents = ref<Record<CategoryTab, Pick[]>>({ tags: [], countries: [], languages: [] });
+function refreshRowRecents() {
+  rowRecents.value = { ...browse.recentPicks };
+}
+
+function dedupe(list: CategoryEntry[]): CategoryEntry[] {
+  const seen = new Set<string>();
+  return list.filter((e) => !seen.has(e.value) && !!seen.add(e.value));
+}
+
+/** Chips for the open tab: own country or language, recent picks, then the most popular. A pick from
+ *  elsewhere (the full list, Station details) that isn't among them goes first. */
+const chips = computed<CategoryEntry[]>(() => {
+  const kind = browse.tab;
+  const row = dedupe([
+    ...(pinned.value[kind] ? [pinned.value[kind]] : []),
+    ...rowRecents.value[kind].map((p) => entryFor(kind, p)),
+    ...entries.value[kind].slice(0, ROW_POPULAR),
+  ]);
+  const picked = browse.picks[kind];
+  return picked && !row.some((e) => e.value === picked.value) ? [entryFor(kind, picked), ...row] : row;
+});
+
+/** Suggestions at the top of the full list. */
+const suggested = computed(() => {
+  const kind = browse.tab;
+  const own = pinned.value[kind];
+  const note = kind === "countries" ? t("browse.yourCountry") : t("browse.yourLanguage");
+  return dedupe([...(own ? [own] : []), ...browse.recentPicks[kind].map((p) => entryFor(kind, p))]).map((entry) => ({
+    entry,
+    note: entry === own ? note : "",
+  }));
+});
+
+const showAll = ref(false);
+const allChip = ref<HTMLButtonElement | null>(null);
+
+function openAll() {
+  showAll.value = true;
+}
+
+function closeAll() {
+  showAll.value = false;
+  refreshRowRecents();
+  void nextTick(() => {
+    allChip.value?.focus({ preventScroll: true });
+    // Show the picked chip, which may have just been put first.
+    allChip.value?.parentElement?.scrollTo({ left: 0 });
+  });
+}
+
+function pickFromList(e: CategoryEntry) {
+  browse.togglePick(browse.tab, e);
+  closeAll();
+}
 
 const pickLabels = computed(() =>
   TABS.value.flatMap((tab) => {
@@ -125,7 +222,11 @@ watch(
 );
 watch(
   () => browse.tab,
-  (t) => void loadCategories(t),
+  (t) => {
+    showAll.value = false;
+    refreshRowRecents();
+    void loadCategories(t);
+  },
 );
 
 function searchNow() {
@@ -149,11 +250,15 @@ function play(s: Station) {
 onMounted(() => {
   void search();
   void loadCategories(browse.tab);
+  void systemPlace().then((p) => (place.value = p));
 });
+onActivated(refreshRowRecents);
 </script>
 
 <template>
-  <main class="flex h-full flex-col gap-3.5 p-5">
+  <main class="relative flex h-full flex-col gap-3.5 p-5">
+    <!-- Hidden, not removed, under the full list: the results keep their scroll position. -->
+    <div class="contents" :class="{ invisible: showAll }" :inert="showAll">
     <header class="flex h-11 shrink-0 items-center gap-2">
       <button class="icon-button" :aria-label="t('common.backToPlayer')" @click="emit('navigate', 'player')">
         <AppIcon name="back" />
@@ -210,6 +315,11 @@ onMounted(() => {
       :aria-label="TABS.find((tab) => tab.value === browse.tab)?.label"
       @wheel="onChipWheel"
     >
+      <button ref="allChip" class="chip gap-1.5 px-3!" aria-haspopup="dialog" @click="openAll">
+        <AppIcon name="list" :size="15" />
+        {{ t(ALL_LABEL[browse.tab]) }}
+      </button>
+      <span class="my-1.5 w-px shrink-0 bg-line" aria-hidden="true" />
       <p v-if="categoryError" class="m-0 flex items-center gap-2 text-[13px] text-favorite">
         {{ t("browse.cantLoadList") }}
         <button class="underline" @click="loadCategories(browse.tab)">{{ t("common.retry") }}</button>
@@ -284,5 +394,18 @@ onMounted(() => {
     </div>
 
     <NowPlayingBar @open="emit('navigate', 'player')" />
+    </div>
+
+    <CategoryPicker
+      v-if="showAll"
+      :kind="browse.tab"
+      :entries="entries[browse.tab]"
+      :suggested="suggested"
+      :picked="browse.picks[browse.tab]?.value ?? null"
+      :error="categoryError"
+      @pick="pickFromList"
+      @close="closeAll"
+      @retry="loadCategories(browse.tab)"
+    />
   </main>
 </template>

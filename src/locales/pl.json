@@ -69,7 +69,18 @@
     "sort": "Sortuj: {order}",
     "searching": "Wyszukiwanie",
     "noStations": "Nie znaleziono stacji.",
-    "showMore": "Pokaż więcej"
+    "showMore": "Pokaż więcej",
+    "allGenres": "Wszystkie gatunki",
+    "allCountries": "Wszystkie kraje",
+    "allLanguages": "Wszystkie języki",
+    "filterGenres": "Wpisz gatunek…",
+    "filterCountries": "Wpisz kraj…",
+    "filterLanguages": "Wpisz język…",
+    "suggested": "Sugerowane",
+    "yourCountry": "Twój kraj",
+    "yourLanguage": "Twój język",
+    "noMatch": "Brak wyników dla „{query}”.",
+    "stationCount": "Stacje: {n}"
   },
   "filters": {
     "title": "Filtry",

@@ -69,7 +69,18 @@
     "sort": "Sıralama: {order}",
     "searching": "Aranıyor",
     "noStations": "İstasyon bulunamadı.",
-    "showMore": "Daha fazla göster"
+    "showMore": "Daha fazla göster",
+    "allGenres": "Tüm türler",
+    "allCountries": "Tüm ülkeler",
+    "allLanguages": "Tüm diller",
+    "filterGenres": "Bir tür yazın…",
+    "filterCountries": "Bir ülke yazın…",
+    "filterLanguages": "Bir dil yazın…",
+    "suggested": "Öneriler",
+    "yourCountry": "Ülkeniz",
+    "yourLanguage": "Diliniz",
+    "noMatch": "“{query}” ile eşleşen sonuç yok.",
+    "stationCount": "{n} istasyon"
   },
   "filters": {
     "title": "Filtreler",

@@ -69,7 +69,18 @@
     "sort": "Poredak: {order}",
     "searching": "Pretraživanje",
     "noStations": "Nema pronađenih postaja.",
-    "showMore": "Prikaži više"
+    "showMore": "Prikaži više",
+    "allGenres": "Svi žanrovi",
+    "allCountries": "Sve države",
+    "allLanguages": "Svi jezici",
+    "filterGenres": "Upiši žanr…",
+    "filterCountries": "Upiši državu…",
+    "filterLanguages": "Upiši jezik…",
+    "suggested": "Prijedlozi",
+    "yourCountry": "Tvoja država",
+    "yourLanguage": "Tvoj jezik",
+    "noMatch": "Ništa ne odgovara „{query}”.",
+    "stationCount": "Postaja: {n}"
   },
   "filters": {
     "title": "Filtri",

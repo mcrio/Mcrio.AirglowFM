@@ -32,6 +32,7 @@ src/                      Vue UI
   App.vue                 screen switch (no router; 5 design screens + About, Licenses; Browse kept alive)
   screens/                one component per design screen, plus AboutScreen and LicensesScreen
   components/             StationTile (logo + initials fallback), StationRow, NowPlayingBar, ToggleSwitch,
+                          CategoryPicker (Browse "All countries/…" list),
                           WaveBars, EqSlider, AppIcon
   stores/                 Pinia: player (playback + volume + EQ), library (favorites, recents), theme,
                           browse (search, genre/country/language picks, Filters options)

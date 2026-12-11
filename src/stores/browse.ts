@@ -30,6 +30,30 @@ export interface Pick {
   code?: string;
 }
 
+/** A pick as listed in Browse: `text` is its name in the UI language, `count` its station count
+ *  (0 when unknown, e.g. a recent pick the current list doesn't have). */
+export interface CategoryEntry extends Pick {
+  text: string;
+  count: number;
+}
+
+/** How many recently used picks each tab remembers. */
+const MAX_RECENT_PICKS = 6;
+
+function normalizeRecentPicks(saved: unknown): Record<CategoryTab, Pick[]> {
+  const out: Record<CategoryTab, Pick[]> = { tags: [], countries: [], languages: [] };
+  if (!saved || typeof saved !== "object") return out;
+  for (const kind of Object.keys(out) as CategoryTab[]) {
+    const list = (saved as Record<string, unknown>)[kind];
+    if (!Array.isArray(list)) continue;
+    out[kind] = list
+      .filter((p): p is Pick => !!p && typeof p.value === "string" && typeof p.label === "string")
+      .map((p) => ({ value: p.value, label: p.label, ...(typeof p.code === "string" ? { code: p.code } : {}) }))
+      .slice(0, MAX_RECENT_PICKS);
+  }
+  return out;
+}
+
 function normalizeFilters(saved: Partial<Filters> | null | undefined): Filters {
   const f = { ...DEFAULT_FILTERS, ...(saved ?? {}) };
   return {
@@ -47,6 +71,8 @@ export const useBrowseStore = defineStore("browse", () => {
   const query = ref("");
   const tab = ref<CategoryTab>("tags");
   const picks = ref<Record<CategoryTab, Pick | null>>({ tags: null, countries: null, languages: null });
+  /** Most recent first; saved in settings.json so they survive restarts. */
+  const recentPicks = ref<Record<CategoryTab, Pick[]>>({ tags: [], countries: [], languages: [] });
 
   const filtersActive = computed(
     () =>
@@ -67,7 +93,20 @@ export const useBrowseStore = defineStore("browse", () => {
   }));
 
   async function load() {
-    filters.value = normalizeFilters(await settingsFile.get<Partial<Filters>>("filters"));
+    const [saved, recent] = await Promise.all([
+      settingsFile.get<Partial<Filters>>("filters"),
+      settingsFile.get<unknown>("recentPicks"),
+    ]);
+    filters.value = normalizeFilters(saved);
+    recentPicks.value = normalizeRecentPicks(recent);
+  }
+
+  function rememberPick(kind: CategoryTab, pick: Pick) {
+    const { value, label, code } = pick;
+    const entry: Pick = code ? { value, label, code } : { value, label };
+    const list = [entry, ...recentPicks.value[kind].filter((p) => p.value !== value)].slice(0, MAX_RECENT_PICKS);
+    recentPicks.value = { ...recentPicks.value, [kind]: list };
+    void settingsFile.set("recentPicks", recentPicks.value);
   }
 
   function setFilters(patch: Partial<Filters>) {
@@ -81,7 +120,9 @@ export const useBrowseStore = defineStore("browse", () => {
 
   /** Picks a chip, or unpicks it when it's already picked. */
   function togglePick(kind: CategoryTab, pick: Pick) {
-    picks.value = { ...picks.value, [kind]: picks.value[kind]?.value === pick.value ? null : pick };
+    const on = picks.value[kind]?.value !== pick.value;
+    picks.value = { ...picks.value, [kind]: on ? pick : null };
+    if (on) rememberPick(kind, pick);
   }
 
   function clearPicks() {
@@ -93,6 +134,7 @@ export const useBrowseStore = defineStore("browse", () => {
     query.value = "";
     clearPicks();
     picks.value.tags = { value: tag, label: tag };
+    rememberPick("tags", picks.value.tags);
     tab.value = "tags";
   }
 
@@ -101,6 +143,7 @@ export const useBrowseStore = defineStore("browse", () => {
     query,
     tab,
     picks,
+    recentPicks,
     filtersActive,
     searchQuery,
     load,

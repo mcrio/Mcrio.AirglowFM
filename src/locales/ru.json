@@ -69,7 +69,18 @@
     "sort": "{order}",
     "searching": "Поиск",
     "noStations": "Станции не найдены.",
-    "showMore": "Показать ещё"
+    "showMore": "Показать ещё",
+    "allGenres": "Все жанры",
+    "allCountries": "Все страны",
+    "allLanguages": "Все языки",
+    "filterGenres": "Введите жанр…",
+    "filterCountries": "Введите страну…",
+    "filterLanguages": "Введите язык…",
+    "suggested": "Рекомендуем",
+    "yourCountry": "Ваша страна",
+    "yourLanguage": "Ваш язык",
+    "noMatch": "Ничего не найдено по запросу «{query}».",
+    "stationCount": "Станций: {n}"
   },
   "filters": {
     "title": "Фильтры",
