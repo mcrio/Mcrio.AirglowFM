@@ -1,6 +1,6 @@
 /**
  * Publisher details for the About screen. Keep in step with the Flatpak metainfo
- * (`flatpak/*.metainfo.xml`: developer, urls, update_contact).
+ * (`flatpak/*.metainfo.xml`: developer, urls, update_contact; and `LICENSE`).
  */
 export const about = {
   appName: "Airglow FM",
@@ -12,6 +12,9 @@ export const about = {
   developer: "Nikola Josipović",
   /** Version from package.json (vite.config.ts `define`), the one source for every build. */
   version: __APP_VERSION__,
+  /** Copyright holders, as in LICENSE (MIT). */
+  copyrightHolders: "Nikola Josipović and TRI Media",
+  sourceCode: "https://github.com/mcrio/Mcrio.AirglowFM",
   radioBrowser: "https://www.radio-browser.info",
 } as const;
 

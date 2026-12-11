@@ -85,17 +85,26 @@ async function open(url: string) {
         </button>
       </section>
 
-      <button
-        class="flex h-11 shrink-0 items-center gap-2 rounded-full border border-line bg-control pr-3 pl-4 text-[13px] font-semibold text-fg"
-        @click="emit('navigate', 'licenses')"
-      >
-        <span class="grow text-left">Open-source licenses</span>
-        <AppIcon name="chevronRight" :size="16" />
-      </button>
+      <div class="flex shrink-0 gap-2">
+        <button
+          class="flex h-11 flex-1 items-center justify-center gap-2 rounded-full border border-line bg-control text-[13px] font-semibold text-fg"
+          @click="open(about.sourceCode)"
+        >
+          Source code
+          <AppIcon name="external" :size="14" />
+        </button>
+        <button
+          class="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-full border border-line bg-control text-[13px] font-semibold text-fg"
+          @click="emit('navigate', 'licenses')"
+        >
+          Licenses
+          <AppIcon name="chevronRight" :size="16" />
+        </button>
+      </div>
 
       <p class="m-0 mt-auto px-1 text-center text-xs leading-relaxed text-muted">
         Built with the support of an LLM, which typed tirelessly and asked for neither coffee nor credit.<br />
-        © {{ about.copyrightYear }} {{ about.publisher }}. AAC decoding by Fraunhofer FDK AAC.
+        © {{ about.copyrightYear }} {{ about.copyrightHolders }} · MIT License
       </p>
       <p v-if="error" class="m-0 px-1 text-center text-xs text-favorite" aria-live="polite">{{ error }}</p>
     </div>

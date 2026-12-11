@@ -1,0 +1,42 @@
+name: Flatpak
+
+# Builds the Flatpak exactly as Flathub would (offline, from flatpak/*-sources.json) and lints it.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    paths:
+      - flatpak/**
+      - src-tauri/Cargo.lock
+      - package-lock.json
+      - .github/workflows/flatpak.yml
+  workflow_dispatch:
+
+concurrency:
+  group: flatpak-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flatpak:
+    runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          bundle: airglow-fm.flatpak
+          manifest-path: flatpak/rs.trimedia.apps.airglow_fm.yml
+          cache-key: flatpak-builder-${{ github.sha }}
+
+      - name: Lint metainfo
+        run: |
+          if command -v flatpak-builder-lint >/dev/null; then
+            flatpak-builder-lint manifest flatpak/rs.trimedia.apps.airglow_fm.yml
+            flatpak-builder-lint appstream flatpak/rs.trimedia.apps.airglow_fm.metainfo.xml
+          else
+            appstreamcli validate --no-net flatpak/rs.trimedia.apps.airglow_fm.metainfo.xml
+          fi

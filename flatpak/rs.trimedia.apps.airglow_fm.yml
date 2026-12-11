@@ -1,15 +1,18 @@
-# Flatpak manifest for Airglow FM (Flathub).
-#
-# Airglow FM is closed source for now, so Flathub cannot build it from source: this manifest
-# repackages the prebuilt tarball made by scripts/flatpak-bundle.sh (binary, desktop file,
-# metainfo, icons, license notices). See flatpak/README.md.
+# Flatpak manifest for Airglow FM, built from source (Flathub has no network during the build,
+# so every npm package and crate comes from node-sources.json and cargo-sources.json).
 #
 # App id: airglow-fm.apps.trimedia.rs reversed (a dash is written as an underscore). Flathub
 # verifies it on trimedia.rs: https://trimedia.rs/.well-known/org.flathub.VerifiedApps.txt
+#
+# This copy builds the local checkout (`type: dir`). The Flathub copy replaces that source
+# with the tagged release; see flatpak/README.md.
 id: rs.trimedia.apps.airglow_fm
 runtime: org.gnome.Platform
 runtime-version: '51'
 sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+  - org.freedesktop.Sdk.Extension.node22
 command: airglow-fm
 
 finish-args:
@@ -25,15 +28,37 @@ finish-args:
 modules:
   - name: airglow-fm
     buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/node22/bin:/usr/lib/sdk/rust-stable/bin
+      env:
+        CARGO_HOME: /run/build/airglow-fm/cargo
+        CARGO_NET_OFFLINE: 'true'
+        XDG_CACHE_HOME: /run/build/airglow-fm/flatpak-node/cache
+        npm_config_cache: /run/build/airglow-fm/flatpak-node/npm-cache
+        npm_config_offline: 'true'
     build-commands:
-      - install -Dm755 bin/airglow-fm -t /app/bin
-      - cp -r share/. /app/share/
+      - npm ci --offline
+      - npm run build
+      # What `tauri build` does, without the Tauri CLI: embed dist/ instead of the dev server.
+      - cargo build --offline --release --locked --features tauri/custom-protocol --manifest-path src-tauri/Cargo.toml
+      - install -Dm755 src-tauri/target/release/airglow-fm -t ${FLATPAK_DEST}/bin
+      - install -Dm644 flatpak/${FLATPAK_ID}.desktop -t ${FLATPAK_DEST}/share/applications
+      - install -Dm644 flatpak/${FLATPAK_ID}.metainfo.xml -t ${FLATPAK_DEST}/share/metainfo
+      - install -Dm644 assets/icon/airglow-fm.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
+      - install -Dm644 src-tauri/icons/128x128.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/${FLATPAK_ID}.png
+      - install -Dm644 src-tauri/icons/128x128@2x.png ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/${FLATPAK_ID}.png
+      - install -Dm644 src-tauri/icons/icon.png ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png
+      - install -Dm644 LICENSE THIRD_PARTY_NOTICES.md licenses/FDK-AAC-NOTICE.txt -t ${FLATPAK_DEST}/share/licenses/${FLATPAK_ID}
     sources:
-      # Local test build (flatpak/README.md). For Flathub, replace `path` with the public
-      # download URL and its sha256, for example:
-      #   url: https://<public host>/airglow-fm-0.1.0-linux-x86_64.tar.gz
-      #   sha256: <from dist-flatpak/*.sha256>
-      - type: archive
-        path: ../dist-flatpak/airglow-fm-0.1.0-linux-x86_64.tar.gz
-        only-arches:
-          - x86_64
+      - type: dir
+        path: ..
+        skip:
+          - .git
+          - node_modules
+          - dist
+          - src-tauri/target
+          - flatpak/.flatpak-builder
+          - flatpak/build-dir
+          - flatpak/repo
+      - node-sources.json
+      - cargo-sources.json

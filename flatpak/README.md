@@ -7,51 +7,67 @@ Wayland app id is still the binary name `airglow-fm`; the desktop file matches i
 
 | File | What |
 | --- | --- |
-| `rs.trimedia.apps.airglow_fm.yml` | Manifest. GNOME 51 runtime; installs the prebuilt tarball. |
+| `rs.trimedia.apps.airglow_fm.yml` | Manifest: GNOME 51 runtime, Rust and Node 22 SDK extensions, builds from source. |
+| `cargo-sources.json`, `node-sources.json` | Every crate and npm package, so the build runs offline. Generated. |
 | `rs.trimedia.apps.airglow_fm.metainfo.xml` | AppStream: store text, screenshots, releases. |
 | `rs.trimedia.apps.airglow_fm.desktop` | Launcher entry. |
-| `screenshots/` | Store screenshots (800 × 1440, the 400 × 720 window at 2×). |
+| `screenshots/` | Store screenshots (the 400 × 720 window at 2×), served from GitHub. |
 
-## Why a prebuilt tarball
+## How the build works
 
-Flathub builds every app on its own servers from the manifest, with no network during the
-build, and every source must be downloadable from a public URL. An open-source app is built
-from its source; a closed-source app may instead ship a prebuilt archive from a public URL.
-The repository is private, so the manifest repackages the tarball made by
-`scripts/flatpak-bundle.sh`. The FDK AAC decoder is compiled into the binary, and its notice
-is installed in `/app/share/licenses/rs.trimedia.apps.airglow_fm/`.
+Flathub builds on its own servers with no network, so all sources must be listed up front.
+The manifest runs `npm ci --offline` and `npm run build` (the UI into `dist/`), then
+`cargo build --release --features tauri/custom-protocol` (what `tauri build` does, without the
+Tauri CLI) and installs the binary, desktop file, metainfo, icons and license notices. FDK AAC
+is compiled from source by `fdk-aac-sys` like everywhere else; its notice is installed in
+`/app/share/licenses/rs.trimedia.apps.airglow_fm/`.
 
-If the source is published later, switch to a from-source manifest (git source plus
-`cargo-sources.json` and `node-sources.json` from flatpak-builder-tools), and change
-`project_license` in the metainfo to the chosen license (never GPL, see FDK AAC).
+When `src-tauri/Cargo.lock` or `package-lock.json` changes, run `scripts/flatpak-sources.sh`
+and commit the two JSON files. The **Flatpak** CI workflow builds the manifest exactly like
+Flathub and fails if they are stale.
 
 ## Build and test locally
 
 ```sh
-scripts/flatpak-bundle.sh                     # release build + dist-flatpak/*.tar.gz + .sha256
-flatpak install flathub org.gnome.Platform//51 org.gnome.Sdk//51 org.flatpak.Builder
+flatpak install flathub org.gnome.Sdk//51 org.freedesktop.Sdk.Extension.rust-stable//25.08 \
+  org.freedesktop.Sdk.Extension.node22//25.08 org.flatpak.Builder
 cd flatpak
 flatpak run org.flatpak.Builder --user --install --force-clean build-dir rs.trimedia.apps.airglow_fm.yml
 flatpak run rs.trimedia.apps.airglow_fm
 flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest rs.trimedia.apps.airglow_fm.yml
-flatpak run --command=flatpak-builder-lint org.flatpak.Builder appstream rs.trimedia.apps.airglow_fm.metainfo.xml
 ```
 
-The tarball's file name carries the version from `tauri.conf.json`; update the `path` in the
-manifest when the version changes.
+## Releasing
 
-## Release to Flathub
+1. Bump `version` in `package.json`, add a `<release>` to the metainfo, merge, then tag
+   (`git tag v0.1.0 && git push --tags`).
+2. The Flathub copy of the manifest is this file with the `type: dir` source replaced by the
+   tagged release:
 
-1. Tag the release (`v0.1.0`). The **Linux release** workflow builds the tarball and attaches
-   it, with its sha256, to the run as an artifact.
-2. Upload the tarball and `screenshots/` to a public HTTPS location, for example
-   `https://www.trimedia.rs/airglow-fm/`. The metainfo already points screenshots there.
-3. In the manifest, replace `path:` with `url:` (the public tarball) and `sha256:`.
-4. Add a `<release>` entry to the metainfo for each new version.
-5. First submission: open a pull request against the `new-pr` branch of
-   `github.com/flathub/flathub` with the manifest. After review, Flathub creates
-   `github.com/flathub/rs.trimedia.apps.airglow_fm`; later releases are pull requests there.
-6. Verification badge: in the Flathub developer portal, open the app, choose Verification and
-   put the token in `https://trimedia.rs/.well-known/org.flathub.VerifiedApps.txt` (a redirect
-   to www is fine) or in a DNS TXT record `_flathub.trimedia.rs`. Flathub checks `trimedia.rs`,
-   the first two parts of the app id.
+   ```yaml
+   sources:
+     - type: git
+       url: https://github.com/mcrio/Mcrio.AirglowFM.git
+       tag: v0.1.0
+       commit: <full commit hash of the tag>
+     - node-sources.json
+     - cargo-sources.json
+   ```
+
+   Copy `node-sources.json` and `cargo-sources.json` next to it.
+
+### First submission
+
+1. The repository must be public.
+2. Fork `github.com/flathub/flathub`, branch from `new-pr`, add the manifest and the two
+   sources files, and open a pull request against `new-pr` titled
+   "Add rs.trimedia.apps.airglow_fm".
+3. After review, Flathub creates `github.com/flathub/rs.trimedia.apps.airglow_fm` and gives
+   you write access. Later releases are pull requests there (update tag, commit and sources).
+
+### Verified badge
+
+Log in to flathub.org, open the Developer Portal → the app → Verification, and put the token
+it shows in `https://trimedia.rs/.well-known/org.flathub.VerifiedApps.txt` (a redirect to
+`www.trimedia.rs` is fine, HTTPS is required) or in a DNS TXT record `_flathub.trimedia.rs`.
+Flathub checks `trimedia.rs`: the first two parts of the app id.

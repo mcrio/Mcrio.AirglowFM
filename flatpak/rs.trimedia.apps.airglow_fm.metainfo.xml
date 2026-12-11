@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Publisher details: keep in step with src/lib/about.ts. Screenshot URLs must be public
-     (Flathub downloads them): upload flatpak/screenshots/ there before submitting. -->
+<!-- Publisher details: keep in step with src/lib/about.ts. Screenshots are served from the
+     public repository (Flathub downloads them when it builds). -->
 <component type="desktop-application">
   <id>rs.trimedia.apps.airglow_fm</id>
   <name>Airglow FM</name>
@@ -10,8 +10,8 @@
   </developer>
 
   <metadata_license>CC0-1.0</metadata_license>
-  <!-- Closed source for now. Change to an SPDX id (never GPL: FDK AAC) if the source is published. -->
-  <project_license>LicenseRef-proprietary</project_license>
+  <!-- The app's own code. FDK AAC keeps its own license (THIRD_PARTY_NOTICES.md). -->
+  <project_license>MIT</project_license>
 
   <description>
     <p>
@@ -37,6 +37,8 @@
   <launchable type="desktop-id">rs.trimedia.apps.airglow_fm.desktop</launchable>
 
   <url type="homepage">https://www.trimedia.rs/</url>
+  <url type="bugtracker">https://github.com/mcrio/Mcrio.AirglowFM/issues</url>
+  <url type="vcs-browser">https://github.com/mcrio/Mcrio.AirglowFM</url>
   <url type="contact">https://www.trimedia.rs/</url>
   <update_contact>info@trimedia.rs</update_contact>
 
@@ -48,15 +50,19 @@
   <screenshots>
     <screenshot type="default">
       <caption>The player with your favorite stations</caption>
-      <image>https://www.trimedia.rs/airglow-fm/screenshots/1-player-dark.png</image>
+      <image>https://raw.githubusercontent.com/mcrio/Mcrio.AirglowFM/main/flatpak/screenshots/1-player-dark.png</image>
     </screenshot>
     <screenshot>
       <caption>Browse stations by genre, country or language</caption>
-      <image>https://www.trimedia.rs/airglow-fm/screenshots/2-browse-light.png</image>
+      <image>https://raw.githubusercontent.com/mcrio/Mcrio.AirglowFM/main/flatpak/screenshots/2-browse-light.png</image>
     </screenshot>
     <screenshot>
       <caption>Five-band equalizer</caption>
-      <image>https://www.trimedia.rs/airglow-fm/screenshots/3-equalizer-dark.png</image>
+      <image>https://raw.githubusercontent.com/mcrio/Mcrio.AirglowFM/main/flatpak/screenshots/3-equalizer-dark.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>About, with every open-source license</caption>
+      <image>https://raw.githubusercontent.com/mcrio/Mcrio.AirglowFM/main/flatpak/screenshots/4-about-dark.png</image>
     </screenshot>
   </screenshots>
 

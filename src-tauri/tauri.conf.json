@@ -38,7 +38,7 @@
     "shortDescription": "Lightweight internet radio player",
     "publisher": "TRI Media",
     "homepage": "https://www.trimedia.rs/",
-    "copyright": "© 2026 TRI Media. Includes the Fraunhofer FDK AAC decoder; see THIRD_PARTY_NOTICES.md",
+    "copyright": "© 2026 Nikola Josipović and TRI Media. MIT License. Includes the Fraunhofer FDK AAC decoder; see THIRD_PARTY_NOTICES.md",
     "resources": {
       "../licenses/FDK-AAC-NOTICE.txt": "licenses/FDK-AAC-NOTICE.txt",
       "../THIRD_PARTY_NOTICES.md": "licenses/THIRD_PARTY_NOTICES.md"

@@ -1,20 +1,38 @@
 # Airglow FM
 
-A lightweight, cross-platform desktop internet radio player for Windows, macOS and Linux.
-Stations come from the community [Radio Browser](https://www.radio-browser.info/) directory.
+A small, fast internet radio player for Linux, Windows and macOS. Search tens of thousands of
+stations from the community [Radio Browser](https://www.radio-browser.info/) directory, browse by
+genre, country and language, and keep your favorites one click away.
 
-Built with [Tauri 2](https://tauri.app/) (Rust) and Vue 3 + TypeScript + Tailwind CSS.
-Audio is decoded and played in Rust, not in the webview, so playback behaves the same on
-every system.
+<p align="center">
+  <img src="flatpak/screenshots/1-player-dark.png" width="200" alt="Player, dark theme" />
+  <img src="flatpak/screenshots/2-browse-light.png" width="200" alt="Browse, light theme" />
+  <img src="flatpak/screenshots/3-equalizer-dark.png" width="200" alt="Equalizer, dark theme" />
+  <img src="flatpak/screenshots/4-about-dark.png" width="200" alt="About, dark theme" />
+</p>
 
-## Status
+## Features
 
-Early development. Working now: search by name, browse by genre, country and language,
-filters (sort, codec, minimum bitrate, hide broken stations), station details with voting
-and copy stream link, play a station with live song titles, volume and mute, a 5-band
-equalizer, favorites and recently played (saved locally), light/dark theme.
+- Search by name, or browse by genre, country and language
+- Filters: sort order, codec, minimum bitrate, hide stations that are offline
+- Live song titles from the stream (ICY metadata)
+- Smooth 1-second crossfade when you switch stations
+- Five-band equalizer with presets
+- Favorites and recently played, saved locally
+- Light and dark themes that follow your system
+- Plays MP3, AAC and HE-AAC, Ogg Vorbis and FLAC streams
 
-## Development
+Airglow FM is built with [Tauri 2](https://tauri.app/): a Rust core and a Vue 3 + TypeScript +
+Tailwind CSS interface in a fixed 400 × 720 mini-player window. Audio is fetched, decoded,
+resampled, equalized and played in Rust (Symphonia, Fraunhofer FDK AAC, rubato, cpal), not in the
+webview, so playback behaves the same on every system and uses little memory.
+
+## Install
+
+- **Linux:** on Flathub as `rs.trimedia.apps.airglow_fm` (coming soon).
+- **Windows and macOS:** build from source for now (below).
+
+## Build from source
 
 Prerequisites:
 
@@ -31,31 +49,54 @@ Prerequisites:
   Windows, Xcode Command Line Tools on macOS, `build-essential` on Linux.
 
 ```sh
+git clone https://github.com/mcrio/Mcrio.AirglowFM.git
+cd Mcrio.AirglowFM
 npm install
 npm run tauri dev       # run the app with hot reload
-npm run tauri build     # release build and installers
+npm run tauri build     # release build and installers (src-tauri/target/release/bundle)
 ```
 
 On Linux under Wayland, a dev build shows a generic icon in the taskbar because there is
-no installed `.desktop` file for it (installed `.deb`/`.rpm` builds have one). To see the
-real icon while developing, run `scripts/linux-dev-desktop-entry.sh` once
-(`--remove` to undo).
+no installed `.desktop` file for it (installed builds have one). To see the real icon while
+developing, run `scripts/linux-dev-desktop-entry.sh` once (`--remove` to undo).
 
-Checks (also run in CI):
+### Flatpak
+
+```sh
+flatpak install flathub org.gnome.Sdk//51 org.freedesktop.Sdk.Extension.rust-stable//25.08 \
+  org.freedesktop.Sdk.Extension.node22//25.08 org.flatpak.Builder
+cd flatpak
+flatpak run org.flatpak.Builder --user --install --force-clean build-dir rs.trimedia.apps.airglow_fm.yml
+flatpak run rs.trimedia.apps.airglow_fm
+```
+
+Details, including how releases reach Flathub, are in [flatpak/README.md](flatpak/README.md).
+
+## Checks
+
+Also run in CI:
 
 ```sh
 npx vue-tsc --noEmit
+node scripts/gen-licenses.mjs --check
 cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 ```
 
-## Linux: Flatpak
+After changing dependencies, regenerate the license list (`node scripts/gen-licenses.mjs`) and
+the Flatpak offline sources (`scripts/flatpak-sources.sh`).
 
-Airglow FM is published on Flathub as `rs.trimedia.apps.airglow_fm`. Packaging, local test
-builds and the release steps are in [flatpak/README.md](flatpak/README.md).
+## License
 
-## Licenses
+Airglow FM is free software under the [MIT License](LICENSE),
+© 2026 Nikola Josipović and TRI Media.
 
-Third-party notices, including the Fraunhofer FDK AAC license, are in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The app lists every bundled open-source
-component with its license under About → Open-source licenses. That list is generated: run
-`node scripts/gen-licenses.mjs` after changing dependencies.
+It includes the Fraunhofer FDK AAC decoder, which has its own license and grants no patent
+rights; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Because of it, Airglow FM must not
+be relicensed under the GPL. The app lists every bundled open-source component under
+About → Licenses.
+
+Station data comes from [Radio Browser](https://www.radio-browser.info/), which is not
+affiliated with Airglow FM.
+
+Developed by Nikola Josipović, published by [TRI Media](https://www.trimedia.rs/).
+Questions and support: info@trimedia.rs or [open an issue](https://github.com/mcrio/Mcrio.AirglowFM/issues).
