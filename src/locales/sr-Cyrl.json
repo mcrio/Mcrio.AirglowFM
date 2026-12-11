@@ -18,7 +18,7 @@
     "close": "Затвори"
   },
   "player": {
-    "browse": "Прегледај",
+    "browse": "Истражи",
     "searchStations": "Претражи станице",
     "lightTheme": "Пређи на светлу тему",
     "darkTheme": "Пређи на тамну тему",
@@ -26,7 +26,7 @@
     "equalizerOff": "Еквилајзер (искључен)",
     "stationDetails": "Детаљи станице",
     "pickStation": "Изабери станицу",
-    "pickStationHint": "Прегледај или претражи станице и почни да слушаш",
+    "pickStationHint": "Истражи или претражи станице и почни да слушаш",
     "nothingPlaying": "Ништа не свира",
     "cantPlay": "Ова станица не може да се пусти",
     "live": "УЖИВО",
@@ -50,12 +50,12 @@
     "removeFavorite": "Уклони из омиљених: {name}"
   },
   "browse": {
-    "title": "Прегледај",
+    "title": "Истражи",
     "filters": "Филтери: редослед, кодек, проток, неисправне станице",
     "filtersActive": "Филтери (неки су укључени)",
     "searchLabel": "Претражи станице",
     "searchPlaceholder": "Претражи станице по називу",
-    "browseBy": "Прегледај по",
+    "browseBy": "Истражи по",
     "genres": "Жанрови",
     "countries": "Земље",
     "languages": "Језици",
@@ -73,7 +73,7 @@
   },
   "filters": {
     "title": "Филтери",
-    "backToBrowse": "Назад на преглед",
+    "backToBrowse": "Назад на истраживање",
     "clear": "Обриши",
     "sortBy": "Поређај по",
     "codec": "Кодек",
@@ -109,7 +109,7 @@
   "station": {
     "title": "Станица",
     "tags": "Ознаке",
-    "browseTag": "Прегледај станице: {tag}",
+    "browseTag": "Истражи станице: {tag}",
     "details": "Детаљи",
     "homepage": "Веб-сајт",
     "language": "Језик",
