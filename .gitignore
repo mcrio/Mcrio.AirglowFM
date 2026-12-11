@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Flatpak tarballs and local flatpak-builder output
+dist-flatpak
+flatpak/.flatpak-builder
+flatpak/build-dir
+flatpak/repo

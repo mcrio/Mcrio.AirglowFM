@@ -48,7 +48,14 @@ npx vue-tsc --noEmit
 cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 ```
 
+## Linux: Flatpak
+
+Airglow FM is published on Flathub as `rs.trimedia.apps.airglow_fm`. Packaging, local test
+builds and the release steps are in [flatpak/README.md](flatpak/README.md).
+
 ## Licenses
 
 Third-party notices, including the Fraunhofer FDK AAC license, are in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The app lists every bundled open-source
+component with its license under About → Open-source licenses. That list is generated: run
+`node scripts/gen-licenses.mjs` after changing dependencies.

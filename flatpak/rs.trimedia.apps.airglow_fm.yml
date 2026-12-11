@@ -1,0 +1,39 @@
+# Flatpak manifest for Airglow FM (Flathub).
+#
+# Airglow FM is closed source for now, so Flathub cannot build it from source: this manifest
+# repackages the prebuilt tarball made by scripts/flatpak-bundle.sh (binary, desktop file,
+# metainfo, icons, license notices). See flatpak/README.md.
+#
+# App id: airglow-fm.apps.trimedia.rs reversed (a dash is written as an underscore). Flathub
+# verifies it on trimedia.rs: https://trimedia.rs/.well-known/org.flathub.VerifiedApps.txt
+id: rs.trimedia.apps.airglow_fm
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: airglow-fm
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # Radio Browser API and the streams themselves.
+  - --share=network
+  # cpal plays through ALSA, which the runtime routes to PulseAudio/PipeWire.
+  - --socket=pulseaudio
+
+modules:
+  - name: airglow-fm
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/airglow-fm -t /app/bin
+      - cp -r share/. /app/share/
+    sources:
+      # Local test build (flatpak/README.md). For Flathub, replace `path` with the public
+      # download URL and its sha256, for example:
+      #   url: https://<public host>/airglow-fm-0.1.0-linux-x86_64.tar.gz
+      #   sha256: <from dist-flatpak/*.sha256>
+      - type: archive
+        path: ../dist-flatpak/airglow-fm-0.1.0-linux-x86_64.tar.gz
+        only-arches:
+          - x86_64

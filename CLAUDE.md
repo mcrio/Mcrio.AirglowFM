@@ -29,8 +29,8 @@ Tauri 2 + Rust backend, Vue 3 + TypeScript + Tailwind CSS 4 + Pinia frontend, bu
 
 ```
 src/                      Vue UI
-  App.vue                 screen switch (no router; 5 screens; Browse kept alive)
-  screens/                one component per design screen
+  App.vue                 screen switch (no router; 5 design screens + About, Licenses; Browse kept alive)
+  screens/                one component per design screen, plus AboutScreen and LicensesScreen
   components/             StationTile (logo + initials fallback), StationRow, NowPlayingBar, ToggleSwitch,
                           WaveBars, EqSlider, AppIcon
   stores/                 Pinia: player (playback + volume + EQ), library (favorites, recents), theme,
@@ -38,6 +38,8 @@ src/                      Vue UI
   lib/api.ts              typed wrappers for every Rust command + the player event
   lib/types.ts            TS mirrors of the Rust types (keep in sync)
   lib/persist.ts          tauri-plugin-store files: settings.json, library.json
+  lib/about.ts            publisher, website, support email (keep in step with the Flatpak metainfo)
+  generated/licenses.json every shipped crate/npm package + license texts; from scripts/gen-licenses.mjs
   styles/main.css         Tailwind + Glow tokens (CSS variables, light in :root, dark in .dark)
 src-tauri/src/
   lib.rs                  app setup, plugins, managed state
@@ -45,6 +47,8 @@ src-tauri/src/
   audio/                  playback engine (see below)
   radio_browser/          API client, mirror failover (servers.rs), models
 src-tauri/tests/fixtures/ short MP3 / AAC / Vorbis tones for the pipeline tests
+flatpak/                  Flathub manifest, metainfo, desktop file, screenshots (see flatpak/README.md)
+scripts/                  gen-licenses.mjs, flatpak-bundle.sh, linux-dev-desktop-entry.sh
 ```
 
 ## Audio pipeline
@@ -72,6 +76,16 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
 - Events to the UI: `player://event`, `{kind: "state" | "title", stationId, ...}`. The UI
   ignores events for a station it has switched away from.
 - EQ bands: 60, 230, 910, 3600, 14000 Hz, ±12 dB, Q 0.9, applies to every station.
+
+## Publishing
+
+- Publisher is TRI Media (https://www.trimedia.rs/, info@trimedia.rs). Linux ships on Flathub
+  only for now; app id `rs.trimedia.apps.airglow_fm`. The repo is private, so the Flatpak
+  repackages a prebuilt tarball (`scripts/flatpak-bundle.sh`) instead of building from source.
+- The version lives only in `package.json`: `tauri.conf.json` points at it and the UI gets it
+  through Vite's `define` (`__APP_VERSION__`). Bump it there and add a `<release>` to the metainfo.
+- After adding, removing or updating a dependency, run `node scripts/gen-licenses.mjs` and commit
+  `src/generated/licenses.json` (CI checks it on Linux).
 
 ## Conventions
 

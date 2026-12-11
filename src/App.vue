@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
+import AboutScreen from "./screens/AboutScreen.vue";
 import BrowseScreen from "./screens/BrowseScreen.vue";
 import EqualizerScreen from "./screens/EqualizerScreen.vue";
 import FiltersScreen from "./screens/FiltersScreen.vue";
+import LicensesScreen from "./screens/LicensesScreen.vue";
 import PlayerScreen from "./screens/PlayerScreen.vue";
 import StationScreen from "./screens/StationScreen.vue";
 import type { Station } from "./lib/types";
@@ -11,9 +13,10 @@ import { useLibraryStore } from "./stores/library";
 import { usePlayerStore } from "./stores/player";
 import { useThemeStore } from "./stores/theme";
 
-/** Five screens in a fixed 400×720 window: a plain switch, no router. Browse is kept alive so its
- *  results and scroll position survive a trip to Filters or Station details. */
-type Screen = "player" | "browse" | "filters" | "equalizer" | "station";
+/** The design's five screens plus About and Licenses, in a fixed 400×720 window: a plain switch,
+ *  no router. Browse is kept alive so its results and scroll position survive a trip to Filters or
+ *  Station details. */
+type Screen = "player" | "browse" | "filters" | "equalizer" | "station" | "about" | "licenses";
 const screen = ref<Screen>("player");
 /** Station shown in Station details, and the screen its back button returns to. */
 const detail = ref<Station | null>(null);
@@ -58,6 +61,8 @@ function openStation(s: Station) {
       @back="screen = detailFrom"
       @navigate="navigate"
     />
+    <AboutScreen v-else-if="screen === 'about'" @back="screen = 'player'" @navigate="navigate" />
+    <LicensesScreen v-else-if="screen === 'licenses'" @back="screen = 'about'" />
     <PlayerScreen v-else @navigate="navigate" @open="openStation" />
   </KeepAlive>
 </template>
