@@ -76,7 +76,9 @@ impl TrayState {
     pub fn new() -> Self {
         Self {
             info: Mutex::new(TrayInfo::default()),
-            close_to_tray: AtomicBool::new(default_close_to_tray()),
+            // Off by default on every platform: closing the window quits. Users can turn it on in
+            // Settings; the UI sends their saved choice at startup.
+            close_to_tray: AtomicBool::new(false),
             menu_says_shown: AtomicBool::new(true),
         }
     }
@@ -86,12 +88,6 @@ impl TrayState {
     pub fn set_close_to_tray(&self, on: bool) {
         self.close_to_tray.store(on, Ordering::Relaxed);
     }
-}
-
-/// On by default on Windows and macOS. Off on Linux, where stock GNOME hides tray icons and a
-/// closed window would leave the radio playing with nothing on screen.
-pub fn default_close_to_tray() -> bool {
-    !cfg!(target_os = "linux")
 }
 
 pub fn create<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
