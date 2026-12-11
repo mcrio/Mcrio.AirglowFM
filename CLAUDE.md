@@ -7,7 +7,7 @@ Tauri 2 + Rust backend, Vue 3 + TypeScript + Tailwind CSS 4 + Pinia frontend, bu
 
 - **Design**: the "Glow" design canvas (https://claude.ai/artifact/XUnzw5DBZ5fAWCHEmw9tPa) is
   authoritative for layout, colors and type. Five screens, each in dark and light: player,
-  browse/search, filters, station details, equalizer. Window is a fixed 400 × 720 mini player.
+  browse/search, filters, station details, equalizer. Window is a 400 × 720 mini player.
   Station names in the mockups are example data. EQ sliders are static in the mockup but must
   be draggable in the app.
 - **Stack proposal**: https://claude.ai/artifact/4cifpo6sTESKdLZDinYgnu
@@ -106,6 +106,18 @@ Linux taskbar icon: the window's Wayland app id is the binary name `airglow-fm` 
 `enableGtkAppId` is off). The `.deb` desktop file matches it via `StartupWMClass=airglow-fm`;
 keep the binary name and that line in step. Dev builds have no desktop file, so they show a
 generic icon unless `scripts/linux-dev-desktop-entry.sh` was run.
+
+Linux window chrome: GTK3 (WebKitGTK) can't use server-side decorations on Wayland, so it
+draws its own tall header bar that KDE can't replace. `src-tauri/tauri.linux.conf.json` turns
+decorations off and makes the window 32 px taller; `components/TitleBar.vue` (shown when
+`isDecorated()` is false) draws the Glow title bar with drag, minimize and close. Windows and
+macOS keep their native title bars. Window size changes must be made in both config files.
+Window size: width fixed at 400; opens 720 tall (752 on Linux) and the user can resize the height
+down to 560 (592), so every screen keeps its header and player card fixed and scrolls its list.
+On Linux Tauri resizes from a 5 px edge with no cursor; `App.vue` adds `ns-resize` strips there.
+The window starts hidden; `fit_to_screen` in `lib.rs` shrinks it to the monitor's work area, then
+shows it. Showing it only after setup also matters on Linux: mapped with GTK's frame first, it
+keeps the frame's shadow margins as extra size once decorations go off.
 
 Linux builds need `libasound2-dev` plus the Tauri WebKitGTK packages (see README).
 Building on Windows/macOS needs a C++ toolchain for FDK AAC.

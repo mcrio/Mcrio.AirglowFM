@@ -24,7 +24,7 @@ function reset() {
 
 <template>
   <main class="flex h-full flex-col gap-4 p-5">
-    <header class="flex h-11 items-center gap-2">
+    <header class="flex h-11 shrink-0 items-center gap-2">
       <button class="icon-button" aria-label="Back to player" @click="emit('navigate', 'player')">
         <AppIcon name="back" />
       </button>
@@ -36,46 +36,48 @@ function reset() {
       />
     </header>
 
-    <div class="flex flex-wrap gap-2" role="group" aria-label="Presets">
-      <button
-        v-for="p in EQ_PRESETS"
-        :key="p.name"
-        class="chip"
-        :class="{ 'chip-on': player.eq.enabled && activePreset === p.name }"
-        :aria-pressed="player.eq.enabled && activePreset === p.name"
-        @click="pickPreset(p.gainsDb)"
-      >
-        {{ p.name }}
-      </button>
-    </div>
-
-    <section
-      class="glass-card flex gap-2 !px-4 transition-opacity"
-      :class="player.eq.enabled ? 'opacity-100' : 'opacity-40'"
-      aria-label="Bands"
-    >
-      <div
-        class="mt-6 flex h-[200px] w-7 shrink-0 flex-col justify-between text-right text-[11px] text-muted"
-        aria-hidden="true"
-      >
-        <span class="-mt-1.5">+{{ EQ_MAX_DB }}</span><span>0</span><span class="-mb-1.5">−{{ EQ_MAX_DB }}</span>
+    <div class="-mx-5 flex min-h-0 grow flex-col gap-4 overflow-y-auto px-5">
+      <div class="flex shrink-0 flex-wrap gap-2" role="group" aria-label="Presets">
+        <button
+          v-for="p in EQ_PRESETS"
+          :key="p.name"
+          class="chip"
+          :class="{ 'chip-on': player.eq.enabled && activePreset === p.name }"
+          :aria-pressed="player.eq.enabled && activePreset === p.name"
+          @click="pickPreset(p.gainsDb)"
+        >
+          {{ p.name }}
+        </button>
       </div>
-      <div class="flex grow justify-around">
-        <EqSlider
-          v-for="(label, i) in EQ_BAND_LABELS"
-          :key="label"
-          :label="label"
-          :value="player.eq.gainsDb[i]"
-          @change="player.setEqBand(i, $event)"
-        />
-      </div>
-    </section>
 
-    <div class="flex h-10 items-center justify-between px-1">
-      <span class="text-[13px] text-muted">
-        {{ player.eq.enabled ? "Applies to every station" : "Off: stations play unchanged" }}
-      </span>
-      <button class="pill-button" @click="reset">Reset</button>
+      <section
+        class="glass-card flex shrink-0 gap-2 !px-4 transition-opacity"
+        :class="player.eq.enabled ? 'opacity-100' : 'opacity-40'"
+        aria-label="Bands"
+      >
+        <div
+          class="mt-6 flex h-[200px] w-7 shrink-0 flex-col justify-between text-right text-[11px] text-muted"
+          aria-hidden="true"
+        >
+          <span class="-mt-1.5">+{{ EQ_MAX_DB }}</span><span>0</span><span class="-mb-1.5">−{{ EQ_MAX_DB }}</span>
+        </div>
+        <div class="flex grow justify-around">
+          <EqSlider
+            v-for="(label, i) in EQ_BAND_LABELS"
+            :key="label"
+            :label="label"
+            :value="player.eq.gainsDb[i]"
+            @change="player.setEqBand(i, $event)"
+          />
+        </div>
+      </section>
+
+      <div class="flex h-10 shrink-0 items-center justify-between px-1">
+        <span class="text-[13px] text-muted">
+          {{ player.eq.enabled ? "Applies to every station" : "Off: stations play unchanged" }}
+        </span>
+        <button class="pill-button" @click="reset">Reset</button>
+      </div>
     </div>
 
     <NowPlayingBar @open="emit('navigate', 'player')" />
