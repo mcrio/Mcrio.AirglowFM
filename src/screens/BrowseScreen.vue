@@ -6,6 +6,7 @@ import CategoryPicker from "../components/CategoryPicker.vue";
 import NowPlayingBar from "../components/NowPlayingBar.vue";
 import StationRow from "../components/StationRow.vue";
 import { api } from "../lib/api";
+import { useDragScroll } from "../lib/dragScroll";
 import { errorText } from "../lib/errors";
 import { countryName, languageName } from "../lib/names";
 import { type SystemPlace, systemPlace } from "../lib/systemLocale";
@@ -234,13 +235,7 @@ function searchNow() {
   void search();
 }
 
-/** A mouse wheel scrolls the chip row sideways. */
-function onChipWheel(e: WheelEvent) {
-  const el = e.currentTarget as HTMLElement;
-  if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-  e.preventDefault();
-  el.scrollLeft += e.deltaY;
-}
+const chipScroll = useDragScroll();
 
 // Stay on Browse so the user can sample several stations in a row.
 function play(s: Station) {
@@ -322,7 +317,10 @@ onActivated(() => {
       class="no-scrollbar -mx-5 flex h-[34px] shrink-0 gap-1.5 overflow-x-auto px-5"
       role="group"
       :aria-label="TABS.find((tab) => tab.value === browse.tab)?.label"
-      @wheel="onChipWheel"
+      :class="{ 'cursor-grabbing select-none': chipScroll.dragging.value }"
+      @wheel="chipScroll.onWheel"
+      @pointerdown="chipScroll.onPointerDown"
+      @click.capture="chipScroll.onClickCapture"
     >
       <button ref="allChip" class="chip gap-1.5 px-3!" aria-haspopup="dialog" @click="openAll">
         <AppIcon name="list" :size="15" />
