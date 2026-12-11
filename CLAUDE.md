@@ -29,12 +29,16 @@ Tauri 2 + Rust backend, Vue 3 + TypeScript + Tailwind CSS 4 + Pinia frontend, bu
 
 ```
 src/                      Vue UI
-  App.vue                 screen switch (no router; 5 design screens + About, Licenses; Browse kept alive)
-  screens/                one component per design screen, plus AboutScreen and LicensesScreen
+  App.vue                 screen switch (no router; 5 design screens + About, Licenses, Language; Browse kept alive)
+  screens/                one component per design screen, plus About, Licenses and Language (reached from About)
   components/             StationTile (logo + initials fallback), StationRow, NowPlayingBar, ToggleSwitch,
-                          WaveBars, EqSlider, AppIcon
+                          WaveBars, EqSlider, AppIcon, LanguagePicker (self-contained; can move to a Settings screen)
   stores/                 Pinia: player (playback + volume + EQ), library (favorites, recents), theme,
-                          browse (search, genre/country/language picks, Filters options)
+                          browse (search, genre/country/language picks, Filters options), language
+  i18n/index.ts           vue-i18n setup, LANGUAGES (endonyms, sorted), matchLocale (OS tags → our locale)
+  locales/*.json          UI strings; en.json is the source (see Translations below)
+  lib/names.ts            country/language names in the UI language via Intl.DisplayNames
+  lib/errors.ts           maps the Rust side's English error sentences to translated ones (keep in step)
   lib/api.ts              typed wrappers for every Rust command + the player event
   lib/types.ts            TS mirrors of the Rust types (keep in sync)
   lib/persist.ts          tauri-plugin-store files: settings.json, library.json
@@ -102,7 +106,25 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
   Both themes must work for every change.
 - Accessibility as in the design: real `<button>`s, `aria-label` on icon-only buttons,
   44 px touch targets.
-- Persist user data only through `lib/persist.ts`.
+- Persist user data only through `lib/persist.ts`. Saved settings: theme, language, volume, muted,
+  equalizer, filters, lastStation (settings.json); favorites, recents (library.json). The store plugin
+  saves 300 ms after a change and again on exit.
+
+## Translations
+
+- vue-i18n (Composition API, `const { t } = useI18n()`); no hard-coded UI text in components.
+  Locales: en (source), de, es, fr, hr, it, ja, pl, pt-BR, ru, sr-Cyrl, sr-Latn, tr, zh-CN.
+- Add a key to `src/locales/en.json` first, then to every other file. `npm run check:i18n` fails on a
+  missing, extra or unknown key, mismatched `{placeholders}`, or a stale sr-Cyrl.json.
+- Edit Serbian only in `sr-Latn.json`; `node scripts/sr-latn-to-cyrl.mjs` writes `sr-Cyrl.json`.
+- Don't use `|` or `@` in messages (vue-i18n plural/linked syntax). Messages are precompiled at build
+  time (`@intlify/unplugin-vue-i18n`), so the CSP needs no `unsafe-eval`.
+- The language follows the OS (`system_locales` command, sys-locale; `@latin` on Linux → sr-Latn)
+  until the user picks one on the Language screen. Language names are endonyms, sorted (Serbian Cyrillic right after Serbian Latin), no flags.
+- Format numbers and dates with the active locale (`useI18n().locale`), not the webview default.
+- New Rust error messages shown to the user need a pattern in `lib/errors.ts` and keys in `errors.*`.
+- The Flatpak `.desktop` and `.metainfo.xml` carry translated Comment/Keywords and summary/description
+  (`sr` = Cyrillic, `sr@latin`); update them when the store text changes.
 - Keep npm `@tauri-apps/*` packages on the same minor version as their Rust crates
   (the Tauri CLI warns on mismatch).
 

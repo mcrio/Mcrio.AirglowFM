@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { stationMeta } from "../lib/station";
 import type { Station } from "../lib/types";
 import { useLibraryStore } from "../stores/library";
@@ -10,13 +11,14 @@ import StationTile from "./StationTile.vue";
 defineProps<{ station: Station; playing?: boolean; withFavorite?: boolean }>();
 defineEmits<{ play: [Station]; open: [Station] }>();
 const library = useLibraryStore();
+const { t } = useI18n();
 </script>
 
 <template>
   <div class="flex h-[52px] shrink-0 items-center gap-3 border-b border-divider px-1">
     <button
       class="flex h-full min-w-0 grow items-center gap-3 text-left text-fg"
-      :aria-label="`${station.name}: station details`"
+      :aria-label="t('stationRow.details', { name: station.name })"
       @click="$emit('open', station)"
     >
       <StationTile
@@ -37,8 +39,8 @@ const library = useLibraryStore();
       :class="library.isFavorite(station.stationuuid) ? 'text-favorite' : 'text-muted'"
       :aria-label="
         library.isFavorite(station.stationuuid)
-          ? `Remove ${station.name} from favorites`
-          : `Add ${station.name} to favorites`
+          ? t('stationRow.removeFavorite', { name: station.name })
+          : t('stationRow.addFavorite', { name: station.name })
       "
       :aria-pressed="library.isFavorite(station.stationuuid)"
       @click="library.toggleFavorite(station)"
@@ -48,7 +50,7 @@ const library = useLibraryStore();
     <button
       class="flex size-9 shrink-0 items-center justify-center rounded-full border border-line text-fg"
       :class="playing ? 'bg-accent text-white! border-accent' : ''"
-      :aria-label="`Play ${station.name}`"
+      :aria-label="t('stationRow.play', { name: station.name })"
       @click="$emit('play', station)"
     >
       <AppIcon name="play" :size="12" />

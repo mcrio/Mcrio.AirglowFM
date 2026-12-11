@@ -4,6 +4,7 @@
 mod audio;
 mod commands;
 mod error;
+mod locale;
 mod radio_browser;
 
 use tauri::{Emitter, LogicalSize, Manager, WebviewWindow};
@@ -53,6 +54,7 @@ pub fn run() {
             commands::list_categories,
             commands::stations_by_uuid,
             commands::vote_station,
+            commands::system_locales,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Airglow FM");

@@ -5,6 +5,19 @@
   <id>rs.trimedia.apps.airglow_fm</id>
   <name>Airglow FM</name>
   <summary>Listen to internet radio stations from around the world</summary>
+  <summary xml:lang="de">Internetradio aus aller Welt hören</summary>
+  <summary xml:lang="es">Escucha emisoras de radio por internet de todo el mundo</summary>
+  <summary xml:lang="fr">Écoutez des radios Internet du monde entier</summary>
+  <summary xml:lang="hr">Slušaj internetske radiopostaje iz cijelog svijeta</summary>
+  <summary xml:lang="it">Ascolta stazioni radio online da tutto il mondo</summary>
+  <summary xml:lang="ja">世界中のインターネットラジオを聴く</summary>
+  <summary xml:lang="pl">Słuchaj radia internetowego z całego świata</summary>
+  <summary xml:lang="pt_BR">Ouça rádios online do mundo inteiro</summary>
+  <summary xml:lang="ru">Интернет-радиостанции со всего мира</summary>
+  <summary xml:lang="sr">Слушај интернет радио-станице из целог света</summary>
+  <summary xml:lang="sr@latin">Slušaj internet radio-stanice iz celog sveta</summary>
+  <summary xml:lang="tr">Dünyanın dört bir yanından internet radyosu dinleyin</summary>
+  <summary xml:lang="zh_CN">收听来自世界各地的网络电台</summary>
   <developer id="rs.trimedia">
     <name>TRI Media</name>
   </developer>
@@ -19,19 +32,150 @@
       from the community Radio Browser directory, browse by genre, country and language, and keep
       your favorites one click away.
     </p>
+    <p xml:lang="de">Airglow FM ist ein kleiner, schneller Player für Internetradio. Durchsuche Zehntausende Sender aus dem Community-Verzeichnis Radio Browser, entdecke sie nach Genre, Land und Sprache und habe deine Favoriten immer einen Klick entfernt.</p>
+    <p xml:lang="es">Airglow FM es un reproductor de radio por internet pequeño y rápido. Busca entre decenas de miles de emisoras del directorio comunitario Radio Browser, explóralas por género, país e idioma, y ten tus favoritas a un clic.</p>
+    <p xml:lang="fr">Airglow FM est un lecteur de radio Internet léger et rapide. Recherchez parmi des dizaines de milliers de stations de l’annuaire communautaire Radio Browser, explorez-les par genre, pays et langue, et gardez vos favoris à portée de clic.</p>
+    <p xml:lang="hr">Airglow FM je malen i brz player za internetski radio. Pretražuj desetke tisuća postaja iz imenika zajednice Radio Browser, pregledavaj ih po žanru, državi i jeziku, a favorite drži na dohvat jednog klika.</p>
+    <p xml:lang="it">Airglow FM è un player per la radio online piccolo e veloce. Cerca tra decine di migliaia di stazioni dell’elenco comunitario Radio Browser, esplorale per genere, paese e lingua e tieni le preferite a portata di clic.</p>
+    <p xml:lang="ja">Airglow FM は小さく軽快なインターネットラジオプレーヤーです。コミュニティディレクトリ Radio Browser の数万局から検索し、ジャンル・国・言語でブラウズでき、お気に入りにはワンクリックでアクセスできます。</p>
+    <p xml:lang="pl">Airglow FM to mały i szybki odtwarzacz radia internetowego. Przeszukuj dziesiątki tysięcy stacji ze społecznościowego katalogu Radio Browser, przeglądaj je według gatunku, kraju i języka, a ulubione miej zawsze pod ręką.</p>
+    <p xml:lang="pt_BR">O Airglow FM é um player de rádio online pequeno e rápido. Busque entre dezenas de milhares de rádios do diretório comunitário Radio Browser, explore por gênero, país e idioma, e deixe suas favoritas a um clique.</p>
+    <p xml:lang="ru">Airglow FM — небольшой и быстрый плеер интернет-радио. Ищите среди десятков тысяч станций из каталога сообщества Radio Browser, просматривайте их по жанрам, странам и языкам, а избранное держите под рукой.</p>
+    <p xml:lang="sr">Airglow FM је мали и брз плејер за интернет радио. Претражуј десетине хиљада станица из именика заједнице Radio Browser, прегледај их по жанру, земљи и језику, а омиљене држи на један клик.</p>
+    <p xml:lang="sr@latin">Airglow FM je mali i brz plejer za internet radio. Pretražuj desetine hiljada stanica iz imenika zajednice Radio Browser, pregledaj ih po žanru, zemlji i jeziku, a omiljene drži na jedan klik.</p>
+    <p xml:lang="tr">Airglow FM, küçük ve hızlı bir internet radyosu oynatıcısıdır. Topluluk dizini Radio Browser'daki on binlerce istasyon arasında arama yapın, türe, ülkeye ve dile göre göz atın, favorilerinizi bir tık uzakta tutun.</p>
+    <p xml:lang="zh_CN">Airglow FM 是一款小巧快速的网络电台播放器。从社区目录 Radio Browser 的数万个电台中搜索，按类型、国家/地区和语言浏览，常听的电台一键即达。</p>
     <ul>
       <li>Search by name, or browse by genre, country and language</li>
+      <li xml:lang="de">Suche nach Name oder stöbere nach Genre, Land und Sprache</li>
+      <li xml:lang="es">Busca por nombre o explora por género, país e idioma</li>
+      <li xml:lang="fr">Recherche par nom, ou exploration par genre, pays et langue</li>
+      <li xml:lang="hr">Traži po nazivu ili pregledavaj po žanru, državi i jeziku</li>
+      <li xml:lang="it">Cerca per nome o esplora per genere, paese e lingua</li>
+      <li xml:lang="ja">局名で検索、またはジャンル・国・言語でブラウズ</li>
+      <li xml:lang="pl">Wyszukiwanie po nazwie i przeglądanie według gatunku, kraju i języka</li>
+      <li xml:lang="pt_BR">Busque pelo nome ou explore por gênero, país e idioma</li>
+      <li xml:lang="ru">Поиск по названию и обзор по жанрам, странам и языкам</li>
+      <li xml:lang="sr">Претрага по називу или преглед по жанру, земљи и језику</li>
+      <li xml:lang="sr@latin">Pretraga po nazivu ili pregled po žanru, zemlji i jeziku</li>
+      <li xml:lang="tr">Ada göre arayın veya türe, ülkeye ve dile göre göz atın</li>
+      <li xml:lang="zh_CN">按名称搜索，或按类型、国家/地区和语言浏览</li>
       <li>Filter by codec and bitrate, and hide stations that are offline</li>
+      <li xml:lang="de">Filter nach Codec und Bitrate, und blende Sender aus, die offline sind</li>
+      <li xml:lang="es">Filtra por códec y tasa de bits, y oculta las emisoras caídas</li>
+      <li xml:lang="fr">Filtres par codec et débit, et masquage des stations hors ligne</li>
+      <li xml:lang="hr">Filtriraj po kodeku i brzini prijenosa te sakrij postaje koje ne rade</li>
+      <li xml:lang="it">Filtra per codec e bitrate e nascondi le stazioni offline</li>
+      <li xml:lang="ja">コーデックとビットレートで絞り込み、停止中の局を非表示</li>
+      <li xml:lang="pl">Filtry kodeka i przepływności oraz ukrywanie niedziałających stacji</li>
+      <li xml:lang="pt_BR">Filtre por codec e taxa de bits, e oculte rádios fora do ar</li>
+      <li xml:lang="ru">Фильтры по кодеку и битрейту, скрытие неработающих станций</li>
+      <li xml:lang="sr">Филтери по кодеку и протоку, и скривање станица које не раде</li>
+      <li xml:lang="sr@latin">Filteri po kodeku i protoku, i skrivanje stanica koje ne rade</li>
+      <li xml:lang="tr">Codec ve bit hızına göre filtreleyin, çevrimdışı istasyonları gizleyin</li>
+      <li xml:lang="zh_CN">按编码和码率筛选，并隐藏离线电台</li>
       <li>Live song titles from the stream</li>
+      <li xml:lang="de">Aktuelle Songtitel aus dem Stream</li>
+      <li xml:lang="es">Títulos de canciones en directo desde la emisión</li>
+      <li xml:lang="fr">Titres des morceaux en direct depuis le flux</li>
+      <li xml:lang="hr">Naslovi pjesama uživo iz streama</li>
+      <li xml:lang="it">Titoli dei brani in diretta dal flusso</li>
+      <li xml:lang="ja">ストリームから曲名をリアルタイム表示</li>
+      <li xml:lang="pl">Tytuły utworów na żywo ze strumienia</li>
+      <li xml:lang="pt_BR">Títulos das músicas ao vivo, direto da transmissão</li>
+      <li xml:lang="ru">Названия песен из потока в реальном времени</li>
+      <li xml:lang="sr">Наслови песама уживо из стрима</li>
+      <li xml:lang="sr@latin">Naslovi pesama uživo iz strima</li>
+      <li xml:lang="tr">Yayından canlı şarkı adları</li>
+      <li xml:lang="zh_CN">实时显示音频流中的歌曲名</li>
       <li>Smooth crossfade when you switch stations</li>
+      <li xml:lang="de">Sanfte Überblendung beim Senderwechsel</li>
+      <li xml:lang="es">Fundido suave al cambiar de emisora</li>
+      <li xml:lang="fr">Fondu enchaîné en douceur quand vous changez de station</li>
+      <li xml:lang="hr">Glatki prijelaz pri promjeni postaje</li>
+      <li xml:lang="it">Dissolvenza morbida quando cambi stazione</li>
+      <li xml:lang="ja">局を切り替えるときのなめらかなクロスフェード</li>
+      <li xml:lang="pl">Płynne przejście przy zmianie stacji</li>
+      <li xml:lang="pt_BR">Transição suave ao trocar de rádio</li>
+      <li xml:lang="ru">Плавный переход при смене станции</li>
+      <li xml:lang="sr">Глатки прелаз при промени станице</li>
+      <li xml:lang="sr@latin">Glatki prelaz pri promeni stanice</li>
+      <li xml:lang="tr">İstasyon değiştirirken yumuşak geçiş</li>
+      <li xml:lang="zh_CN">切换电台时平滑淡入淡出</li>
       <li>Five-band equalizer with presets</li>
+      <li xml:lang="de">Fünfband-Equalizer mit Voreinstellungen</li>
+      <li xml:lang="es">Ecualizador de cinco bandas con ajustes predefinidos</li>
+      <li xml:lang="fr">Égaliseur cinq bandes avec préréglages</li>
+      <li xml:lang="hr">Ekvilajzer s pet pojaseva i predlošcima</li>
+      <li xml:lang="it">Equalizzatore a cinque bande con preimpostazioni</li>
+      <li xml:lang="ja">プリセット付き 5 バンドイコライザー</li>
+      <li xml:lang="pl">Pięciopasmowy korektor z ustawieniami wstępnymi</li>
+      <li xml:lang="pt_BR">Equalizador de cinco bandas com predefinições</li>
+      <li xml:lang="ru">Пятиполосный эквалайзер с пресетами</li>
+      <li xml:lang="sr">Еквилајзер са пет опсега и шаблонима</li>
+      <li xml:lang="sr@latin">Ekvilajzer sa pet opsega i šablonima</li>
+      <li xml:lang="tr">Hazır ayarlı beş bantlı ekolayzer</li>
+      <li xml:lang="zh_CN">带预设的五段均衡器</li>
       <li>Favorites and recently played stations</li>
+      <li xml:lang="de">Favoriten und zuletzt gehörte Sender</li>
+      <li xml:lang="es">Favoritas y emisoras escuchadas recientemente</li>
+      <li xml:lang="fr">Favoris et stations écoutées récemment</li>
+      <li xml:lang="hr">Favoriti i nedavno slušane postaje</li>
+      <li xml:lang="it">Preferiti e stazioni ascoltate di recente</li>
+      <li xml:lang="ja">お気に入りと最近聴いた局</li>
+      <li xml:lang="pl">Ulubione i ostatnio słuchane stacje</li>
+      <li xml:lang="pt_BR">Favoritas e rádios ouvidas recentemente</li>
+      <li xml:lang="ru">Избранное и недавно прослушанные станции</li>
+      <li xml:lang="sr">Омиљене и недавно слушане станице</li>
+      <li xml:lang="sr@latin">Omiljene i nedavno slušane stanice</li>
+      <li xml:lang="tr">Favoriler ve son dinlenen istasyonlar</li>
+      <li xml:lang="zh_CN">收藏和最近收听的电台</li>
       <li>Light and dark themes that follow your system</li>
+      <li xml:lang="de">Helles und dunkles Design, das deinem System folgt</li>
+      <li xml:lang="es">Temas claro y oscuro que siguen a tu sistema</li>
+      <li xml:lang="fr">Thèmes clair et sombre qui suivent votre système</li>
+      <li xml:lang="hr">Svijetla i tamna tema koje prate sustav</li>
+      <li xml:lang="it">Temi chiaro e scuro che seguono il sistema</li>
+      <li xml:lang="ja">システムに合わせて切り替わるライト／ダークテーマ</li>
+      <li xml:lang="pl">Jasny i ciemny motyw zgodny z systemem</li>
+      <li xml:lang="pt_BR">Temas claro e escuro que seguem o seu sistema</li>
+      <li xml:lang="ru">Светлая и тёмная темы, которые следуют за системой</li>
+      <li xml:lang="sr">Светла и тамна тема које прате систем</li>
+      <li xml:lang="sr@latin">Svetla i tamna tema koje prate sistem</li>
+      <li xml:lang="tr">Sisteminizi izleyen açık ve koyu temalar</li>
+      <li xml:lang="zh_CN">跟随系统的浅色和深色主题</li>
+      <li>Available in 14 languages</li>
+      <li xml:lang="de">In 14 Sprachen verfügbar</li>
+      <li xml:lang="es">Disponible en 14 idiomas</li>
+      <li xml:lang="fr">Disponible en 14 langues</li>
+      <li xml:lang="hr">Dostupno na 14 jezika</li>
+      <li xml:lang="it">Disponibile in 14 lingue</li>
+      <li xml:lang="ja">14 言語に対応</li>
+      <li xml:lang="pl">Dostępny w 14 językach</li>
+      <li xml:lang="pt_BR">Disponível em 14 idiomas</li>
+      <li xml:lang="ru">Доступно на 14 языках</li>
+      <li xml:lang="sr">Доступно на 14 језика</li>
+      <li xml:lang="sr@latin">Dostupno na 14 jezika</li>
+      <li xml:lang="tr">14 dilde kullanılabilir</li>
+      <li xml:lang="zh_CN">支持 14 种语言</li>
     </ul>
     <p>
       Plays MP3, AAC and HE-AAC, Ogg Vorbis and FLAC streams. Station data comes from Radio Browser
       (radio-browser.info), which is not affiliated with Airglow FM.
     </p>
+    <p xml:lang="de">Spielt MP3-, AAC- und HE-AAC-, Ogg-Vorbis- und FLAC-Streams. Die Senderdaten stammen von Radio Browser (radio-browser.info), das nicht mit Airglow FM verbunden ist.</p>
+    <p xml:lang="es">Reproduce emisiones MP3, AAC y HE-AAC, Ogg Vorbis y FLAC. Los datos de las emisoras provienen de Radio Browser (radio-browser.info), sin relación con Airglow FM.</p>
+    <p xml:lang="fr">Lit les flux MP3, AAC et HE-AAC, Ogg Vorbis et FLAC. Les données des stations proviennent de Radio Browser (radio-browser.info), sans lien avec Airglow FM.</p>
+    <p xml:lang="hr">Reproducira MP3, AAC i HE-AAC, Ogg Vorbis i FLAC streamove. Podaci o postajama dolaze iz Radio Browsera (radio-browser.info), koji nije povezan s Airglow FM-om.</p>
+    <p xml:lang="it">Riproduce flussi MP3, AAC e HE-AAC, Ogg Vorbis e FLAC. I dati delle stazioni provengono da Radio Browser (radio-browser.info), non affiliato ad Airglow FM.</p>
+    <p xml:lang="ja">MP3、AAC と HE-AAC、Ogg Vorbis、FLAC のストリームを再生します。局のデータは Radio Browser（radio-browser.info）から取得しています。Airglow FM とは提携していません。</p>
+    <p xml:lang="pl">Odtwarza strumienie MP3, AAC i HE-AAC, Ogg Vorbis oraz FLAC. Dane stacji pochodzą z Radio Browser (radio-browser.info), niezwiązanego z Airglow FM.</p>
+    <p xml:lang="pt_BR">Toca transmissões MP3, AAC e HE-AAC, Ogg Vorbis e FLAC. Os dados das rádios vêm do Radio Browser (radio-browser.info), sem vínculo com o Airglow FM.</p>
+    <p xml:lang="ru">Воспроизводит потоки MP3, AAC и HE-AAC, Ogg Vorbis и FLAC. Данные о станциях берутся из Radio Browser (radio-browser.info), не связанного с Airglow FM.</p>
+    <p xml:lang="sr">Пушта MP3, AAC и HE-AAC, Ogg Vorbis и FLAC стримове. Подаци о станицама долазе из Radio Browser-а (radio-browser.info), који није повезан са Airglow FM-ом.</p>
+    <p xml:lang="sr@latin">Pušta MP3, AAC i HE-AAC, Ogg Vorbis i FLAC strimove. Podaci o stanicama dolaze iz Radio Browser-a (radio-browser.info), koji nije povezan sa Airglow FM-om.</p>
+    <p xml:lang="tr">MP3, AAC ve HE-AAC, Ogg Vorbis ve FLAC yayınlarını çalar. İstasyon verileri, Airglow FM ile bağlantısı olmayan Radio Browser'dan (radio-browser.info) gelir.</p>
+    <p xml:lang="zh_CN">支持 MP3、AAC 与 HE-AAC、Ogg Vorbis 和 FLAC 音频流。电台数据来自 Radio Browser（radio-browser.info），它与 Airglow FM 无关联。</p>
   </description>
 
   <launchable type="desktop-id">rs.trimedia.apps.airglow_fm.desktop</launchable>
@@ -88,6 +232,24 @@
   </supports>
 
   <content_rating type="oars-1.1" />
+
+  <!-- UI translations (src/locales). -->
+  <languages>
+    <lang>en</lang>
+    <lang>de</lang>
+    <lang>es</lang>
+    <lang>fr</lang>
+    <lang>hr</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>ru</lang>
+    <lang>sr</lang>
+    <lang>sr@latin</lang>
+    <lang>tr</lang>
+    <lang>zh_CN</lang>
+  </languages>
 
   <releases>
     <release version="0.1.0" date="2026-12-11">

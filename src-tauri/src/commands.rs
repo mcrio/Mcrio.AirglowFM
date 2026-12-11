@@ -87,3 +87,10 @@ pub async fn stations_by_uuid(rb: State<'_, RadioBrowser>, uuids: Vec<String>) -
 pub async fn vote_station(rb: State<'_, RadioBrowser>, stationuuid: String) -> AppResult<VoteResult> {
     rb.vote(&stationuuid).await.map_err(AppError::RadioBrowser)
 }
+
+/// The user's preferred UI languages as BCP 47 tags, most preferred first. Read from the OS rather
+/// than the webview, which reports English on macOS for apps without bundle localizations.
+#[tauri::command]
+pub fn system_locales() -> Vec<String> {
+    crate::locale::system_locales()
+}

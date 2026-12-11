@@ -1,6 +1,6 @@
 /**
  * Local persistence through tauri-plugin-store (JSON files in the app data folder).
- * - settings.json: theme, volume, mute, equalizer
+ * - settings.json: theme, language, volume, mute, equalizer, Browse filters, last station
  * - library.json:  favorites, recently played
  */
 import { LazyStore } from "@tauri-apps/plugin-store";

@@ -4,10 +4,12 @@
  * Drag anywhere on the column, use the arrow keys, or double-click to reset the band to 0 dB.
  */
 import { computed, ref } from "vue";
+import { useI18n } from "vue-i18n";
 import { EQ_MAX_DB, formatGain } from "../lib/eq";
 
 const props = defineProps<{ value: number; label: string }>();
 const emit = defineEmits<{ change: [db: number] }>();
+const { t } = useI18n();
 
 const TRACK_PX = 200;
 const track = ref<HTMLElement | null>(null);
@@ -63,7 +65,7 @@ function onKeyDown(e: KeyboardEvent) {
       role="slider"
       tabindex="0"
       aria-orientation="vertical"
-      :aria-label="`${label} band`"
+      :aria-label="t('equalizer.band', { label })"
       :aria-valuemin="-EQ_MAX_DB"
       :aria-valuemax="EQ_MAX_DB"
       :aria-valuenow="value"

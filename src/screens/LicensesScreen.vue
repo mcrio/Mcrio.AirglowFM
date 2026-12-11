@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, shallowRef } from "vue";
+import { useI18n } from "vue-i18n";
 import AppIcon from "../components/AppIcon.vue";
 import { api } from "../lib/api";
 import { type LicenseData, type LicensedPackage, loadLicenses } from "../lib/licenses";
 
 /** Every open-source component in the app, with its license files as published. */
 const emit = defineEmits<{ back: [] }>();
+const { t } = useI18n();
 
 const data = shallowRef<LicenseData | null>(null);
 const failed = ref(false);
@@ -49,10 +51,10 @@ async function openRepo(url: string) {
 <template>
   <main class="flex h-full flex-col gap-4 p-5">
     <header class="flex h-11 shrink-0 items-center gap-2">
-      <button class="icon-button" aria-label="Back" @click="emit('back')">
+      <button class="icon-button" :aria-label="t('common.back')" @click="emit('back')">
         <AppIcon name="back" />
       </button>
-      <span class="grow text-center text-[17px] font-bold">Licenses</span>
+      <span class="grow text-center text-[17px] font-bold">{{ t("licenses.title") }}</span>
       <span class="size-11 shrink-0" />
     </header>
 
@@ -61,21 +63,21 @@ async function openRepo(url: string) {
       :style="{ background: 'var(--ag-surface)', borderColor: 'var(--ag-surface-border)' }"
     >
       <AppIcon name="search" :size="16" />
-      <span class="sr-only">Filter components</span>
+      <span class="sr-only">{{ t("licenses.filterLabel") }}</span>
       <input
         v-model="query"
         type="search"
         class="min-w-0 grow bg-transparent text-sm text-fg outline-none placeholder:text-muted"
-        placeholder="Filter by name or license"
+        :placeholder="t('licenses.filterPlaceholder')"
       />
     </label>
 
     <p class="-mt-1 m-0 px-1 text-xs leading-snug text-muted">
-      Airglow FM is built with these open-source components. Tap one to read its license.
+      {{ t("licenses.intro") }}
     </p>
 
     <div v-if="!data" class="px-1 text-[13px] text-muted">
-      {{ failed ? "Couldn't load the license list." : "Loading…" }}
+      {{ failed ? t("licenses.loadFailed") : t("common.loading") }}
     </div>
 
     <ul v-else class="m-0 -mt-1 flex min-h-0 grow list-none flex-col gap-1 overflow-y-auto p-0">
@@ -109,17 +111,19 @@ async function openRepo(url: string) {
             <AppIcon name="external" :size="12" class="shrink-0" />
           </button>
           <pre
-            v-for="t in p.texts"
-            :key="t"
+            v-for="text in p.texts"
+            :key="text"
             class="m-0 max-h-64 overflow-auto rounded-xl border border-line bg-control p-3 font-mono text-[11px] leading-snug whitespace-pre-wrap text-fg select-text"
-            >{{ data.texts[t] }}</pre
+            >{{ data.texts[text] }}</pre
           >
           <p v-if="p.texts.length === 0" class="m-0 text-xs text-muted">
-            This package ships no license file. It is licensed under {{ p.license }}; see its repository for the full text.
+            {{ t("licenses.noFile", { license: p.license }) }}
           </p>
         </div>
       </li>
-      <li v-if="packages.length === 0" class="px-1 text-[13px] text-muted">No component matches “{{ query }}”.</li>
+      <li v-if="packages.length === 0" class="px-1 text-[13px] text-muted">
+        {{ t("licenses.noMatch", { query }) }}
+      </li>
     </ul>
   </main>
 </template>

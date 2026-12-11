@@ -5,6 +5,9 @@
  * so `tauri.linux.conf.json` turns decorations off). Windows and macOS keep native bars.
  */
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import { useI18n } from "vue-i18n";
+
+const { t } = useI18n();
 
 const win = getCurrentWindow();
 
@@ -27,8 +30,8 @@ function startDrag(e: MouseEvent) {
     </span>
     <button
       class="relative flex h-6 w-7 items-center justify-center rounded-full text-muted hover:bg-control hover:text-fg"
-      aria-label="Minimize"
-      title="Minimize"
+      :aria-label="t('titleBar.minimize')"
+      :title="t('titleBar.minimize')"
       @click="win.minimize()"
     >
       <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
@@ -37,8 +40,8 @@ function startDrag(e: MouseEvent) {
     </button>
     <button
       class="relative flex h-6 w-7 items-center justify-center rounded-full text-muted hover:bg-favorite hover:text-white"
-      aria-label="Close"
-      title="Close"
+      :aria-label="t('titleBar.close')"
+      :title="t('titleBar.close')"
       @click="win.close()"
     >
       <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">

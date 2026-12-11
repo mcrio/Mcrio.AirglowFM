@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "check:i18n": "node scripts/check-locales.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
@@ -17,9 +18,11 @@
     "@tauri-apps/plugin-opener": "~2.5.5",
     "@tauri-apps/plugin-store": "~2.4.5",
     "pinia": "^3.0.4",
-    "vue": "^3.5.47"
+    "vue": "^3.5.47",
+    "vue-i18n": "^11.4.29"
   },
   "devDependencies": {
+    "@intlify/unplugin-vue-i18n": "^11.2.9",
     "@tailwindcss/vite": "^4.3.5",
     "@tauri-apps/cli": "~2.11.5",
     "@vitejs/plugin-vue": "^6.0.7",

@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from "vue";
+import { useI18n } from "vue-i18n";
 import AppIcon from "../components/AppIcon.vue";
 import NowPlayingBar from "../components/NowPlayingBar.vue";
 import StationRow from "../components/StationRow.vue";
 import { api } from "../lib/api";
+import { errorText } from "../lib/errors";
+import { countryName, languageName } from "../lib/names";
 import type { Category, Station } from "../lib/types";
 import { type CategoryTab, type Pick, useBrowseStore } from "../stores/browse";
 import { usePlayerStore } from "../stores/player";
@@ -14,13 +17,14 @@ defineOptions({ name: "BrowseScreen" });
 const emit = defineEmits<{ navigate: ["player" | "filters"]; open: [Station] }>();
 const player = usePlayerStore();
 const browse = useBrowseStore();
+const { t } = useI18n();
 
 const PAGE = 50;
-const TABS: { value: CategoryTab; label: string }[] = [
-  { value: "tags", label: "Genres" },
-  { value: "countries", label: "Countries" },
-  { value: "languages", label: "Languages" },
-];
+const TABS = computed<{ value: CategoryTab; label: string }[]>(() => [
+  { value: "tags", label: t("browse.genres") },
+  { value: "countries", label: t("browse.countries") },
+  { value: "languages", label: t("browse.languages") },
+]);
 // Tags run into the thousands, most of them one-offs; countries are all worth listing.
 const CATEGORY_LIMIT: Record<CategoryTab, number> = { tags: 60, countries: 250, languages: 80 };
 
@@ -40,8 +44,16 @@ function capitalize(s: string): string {
 }
 
 function toPick(kind: CategoryTab, c: Category): Pick | null {
-  if (kind === "countries") return c.code ? { value: c.code, label: c.name } : null;
-  return { value: c.name, label: capitalize(c.name) };
+  if (kind === "countries") return c.code ? { value: c.code, label: c.name, code: c.code } : null;
+  if (kind === "languages") return { value: c.name, label: c.name, code: c.iso_639 ?? undefined };
+  return { value: c.name, label: c.name };
+}
+
+/** Countries and languages in the UI language (from their ISO codes); genres as tagged. */
+function pickLabel(kind: CategoryTab, p: Pick): string {
+  if (kind === "countries") return countryName(p.code, p.label);
+  if (kind === "languages") return languageName(p.code, p.label);
+  return capitalize(p.label);
 }
 
 async function loadCategories(kind: CategoryTab) {
@@ -51,29 +63,30 @@ async function loadCategories(kind: CategoryTab) {
     const list = await api.listCategories(kind, CATEGORY_LIMIT[kind]);
     categories.value[kind] = list.map((c) => toPick(kind, c)).filter((p): p is Pick => p !== null);
   } catch (e) {
-    categoryError.value = String(e);
+    categoryError.value = errorText(e);
   }
 }
 
 /** Chips for the open tab. A pick that isn't in the top list (say, a tag from Station details) goes first. */
-const chips = computed<Pick[]>(() => {
-  const list = categories.value[browse.tab] ?? [];
-  const picked = browse.picks[browse.tab];
-  if (picked && !list.some((p) => p.value === picked.value))
-    return [{ ...picked, label: capitalize(picked.label) }, ...list];
-  return list;
+const chips = computed<(Pick & { text: string })[]>(() => {
+  const kind = browse.tab;
+  const list = categories.value[kind] ?? [];
+  const picked = browse.picks[kind];
+  const all = picked && !list.some((p) => p.value === picked.value) ? [picked, ...list] : list;
+  return all.map((p) => ({ ...p, text: pickLabel(kind, p) }));
 });
 
 const pickLabels = computed(() =>
-  TABS.map((t) => browse.picks[t.value])
-    .filter((p): p is Pick => p !== null)
-    .map((p) => capitalize(p.label)),
+  TABS.value.flatMap((tab) => {
+    const p = browse.picks[tab.value];
+    return p ? [pickLabel(tab.value, p)] : [];
+  }),
 );
 
 const heading = computed(() => {
   const within = pickLabels.value.join(" · ");
-  if (browse.query.trim()) return within ? `Results in ${within}` : "Results";
-  return within ? `${within} stations` : "All stations";
+  if (browse.query.trim()) return within ? t("browse.resultsIn", { within }) : t("browse.results");
+  return within ? t("browse.stationsIn", { within }) : t("browse.allStations");
 });
 
 async function search(append = false) {
@@ -95,7 +108,7 @@ async function search(append = false) {
     // HLS stations are dropped after the API's limit, so a full page can come back a little short.
     hasMore.value = page.length >= PAGE / 2;
   } catch (e) {
-    if (id === requestId) error.value = String(e);
+    if (id === requestId) error.value = errorText(e);
   } finally {
     if (id === requestId) loading.value = false;
   }
@@ -142,13 +155,13 @@ onMounted(() => {
 <template>
   <main class="flex h-full flex-col gap-3.5 p-5">
     <header class="flex h-11 shrink-0 items-center gap-2">
-      <button class="icon-button" aria-label="Back to player" @click="emit('navigate', 'player')">
+      <button class="icon-button" :aria-label="t('common.backToPlayer')" @click="emit('navigate', 'player')">
         <AppIcon name="back" />
       </button>
-      <h1 class="m-0 grow text-center text-[17px] font-bold">Browse</h1>
+      <h1 class="m-0 grow text-center text-[17px] font-bold">{{ t("browse.title") }}</h1>
       <button
         class="icon-button relative"
-        :aria-label="browse.filtersActive ? 'Filters (some are on)' : 'Filters: sort, codec, bitrate, broken stations'"
+        :aria-label="browse.filtersActive ? t('browse.filtersActive') : t('browse.filters')"
         @click="emit('navigate', 'filters')"
       >
         <AppIcon name="filter" />
@@ -161,48 +174,48 @@ onMounted(() => {
       :style="{ background: 'var(--ag-surface)', borderColor: 'var(--ag-surface-border)' }"
     >
       <AppIcon name="search" :size="16" />
-      <span class="sr-only">Search stations</span>
+      <span class="sr-only">{{ t("browse.searchLabel") }}</span>
       <input
         v-model="browse.query"
         type="search"
         class="min-w-0 grow bg-transparent text-sm text-fg outline-none placeholder:text-muted"
-        placeholder="Search stations by name"
+        :placeholder="t('browse.searchPlaceholder')"
         @keydown.enter="searchNow"
       />
     </label>
 
-    <div class="flex h-9 shrink-0 gap-1 rounded-full bg-surface p-1" role="tablist" aria-label="Browse by">
+    <div class="flex h-9 shrink-0 gap-1 rounded-full bg-surface p-1" role="tablist" :aria-label="t('browse.browseBy')">
       <button
-        v-for="t in TABS"
-        :key="t.value"
+        v-for="tab in TABS"
+        :key="tab.value"
         role="tab"
-        class="relative flex-1 rounded-full text-[13px] transition-colors"
-        :class="browse.tab === t.value ? 'bg-fg font-semibold text-bg' : 'text-muted'"
-        :aria-selected="browse.tab === t.value"
-        @click="browse.tab = t.value"
+        class="relative min-w-0 flex-1 truncate rounded-full px-1 text-[13px] transition-colors"
+        :class="browse.tab === tab.value ? 'bg-fg font-semibold text-bg' : 'text-muted'"
+        :aria-selected="browse.tab === tab.value"
+        @click="browse.tab = tab.value"
       >
-        {{ t.label }}
+        {{ tab.label }}
         <span
-          v-if="browse.picks[t.value] && browse.tab !== t.value"
+          v-if="browse.picks[tab.value] && browse.tab !== tab.value"
           class="absolute top-1.5 ml-1 inline-block size-1.5 rounded-full bg-accent"
           aria-hidden="true"
         />
-        <span v-if="browse.picks[t.value]" class="sr-only">(1 picked)</span>
+        <span v-if="browse.picks[tab.value]" class="sr-only">{{ t("browse.onePicked") }}</span>
       </button>
     </div>
 
     <div
       class="no-scrollbar -mx-5 flex h-[34px] shrink-0 gap-1.5 overflow-x-auto px-5"
       role="group"
-      :aria-label="TABS.find((t) => t.value === browse.tab)?.label"
+      :aria-label="TABS.find((tab) => tab.value === browse.tab)?.label"
       @wheel="onChipWheel"
     >
       <p v-if="categoryError" class="m-0 flex items-center gap-2 text-[13px] text-favorite">
-        Can't load the list.
-        <button class="underline" @click="loadCategories(browse.tab)">Retry</button>
+        {{ t("browse.cantLoadList") }}
+        <button class="underline" @click="loadCategories(browse.tab)">{{ t("common.retry") }}</button>
       </p>
       <p v-else-if="!categories[browse.tab] && chips.length === 0" class="m-0 flex items-center text-[13px] text-muted">
-        Loading…
+        {{ t("common.loading") }}
       </p>
       <button
         v-for="c in chips"
@@ -212,7 +225,7 @@ onMounted(() => {
         :aria-pressed="browse.picks[browse.tab]?.value === c.value"
         @click="browse.togglePick(browse.tab, c)"
       >
-        {{ c.label }}
+        {{ c.text }}
       </button>
     </div>
 
@@ -222,21 +235,21 @@ onMounted(() => {
         <button
           v-if="pickLabels.length"
           class="-my-2.5 flex size-11 shrink-0 items-center justify-center text-muted"
-          aria-label="Clear genre, country and language"
+          :aria-label="t('browse.clearPicks')"
           @click="browse.clearPicks()"
         >
           <AppIcon name="close" :size="14" />
         </button>
       </h2>
       <button class="flex h-6 shrink-0 items-center gap-1 text-[13px] text-muted" @click="emit('navigate', 'filters')">
-        Sort: {{ browse.sortLabel }}
+        {{ t("browse.sort", { order: t(`filters.order.${browse.filters.order}`) }) }}
         <AppIcon name="chevronDown" :size="14" />
       </button>
     </div>
 
     <div class="relative -mt-2 flex min-h-0 grow flex-col">
       <!-- Shown on every search, including when older results stay on screen meanwhile. -->
-      <div v-if="loading" class="loading-bar absolute inset-x-1 top-0 z-10" role="progressbar" aria-label="Searching" />
+      <div v-if="loading" class="loading-bar absolute inset-x-1 top-0 z-10" role="progressbar" :aria-label="t('browse.searching')" />
       <div
         ref="listEl"
         class="flex min-h-0 grow flex-col overflow-y-auto transition-opacity"
@@ -244,8 +257,12 @@ onMounted(() => {
         :aria-busy="loading"
       >
         <p v-if="error" class="px-1 text-[13px] text-favorite">{{ error }}</p>
-        <p v-else-if="loading && results.length === 0" class="px-1 text-[13px] text-muted">Loading…</p>
-        <p v-else-if="!loading && results.length === 0" class="px-1 text-[13px] text-muted">No stations found.</p>
+        <p v-else-if="loading && results.length === 0" class="px-1 text-[13px] text-muted">
+          {{ t("common.loading") }}
+        </p>
+        <p v-else-if="!loading && results.length === 0" class="px-1 text-[13px] text-muted">
+          {{ t("browse.noStations") }}
+        </p>
         <StationRow
           v-for="s in results"
           :key="s.stationuuid"
@@ -261,7 +278,7 @@ onMounted(() => {
           :disabled="loading"
           @click="search(true)"
         >
-          {{ loading ? "Loading…" : "Show more" }}
+          {{ loading ? t("common.loading") : t("browse.showMore") }}
         </button>
       </div>
     </div>

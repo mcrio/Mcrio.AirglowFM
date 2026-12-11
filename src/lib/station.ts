@@ -1,3 +1,4 @@
+import { i18n } from "../i18n";
 import type { Station } from "./types";
 
 /** Up to three initials for the logo fallback tile, e.g. "Radio Paradise" → "RP". */
@@ -45,5 +46,5 @@ export function stationMeta(s: Station): string {
 }
 
 export function formatLabel(codec: string | null | undefined, kbps: number | null | undefined): string {
-  return [codec, kbps ? `${kbps} kbps` : null].filter(Boolean).join(" ");
+  return [codec, kbps ? i18n.global.t("common.kbps", { n: kbps }) : null].filter(Boolean).join(" ");
 }
