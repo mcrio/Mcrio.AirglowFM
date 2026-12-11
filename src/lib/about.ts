@@ -14,7 +14,6 @@ export const about = {
   version: __APP_VERSION__,
   /** Copyright holders, as in LICENSE (MIT). */
   copyrightHolders: "Nikola Josipović and TRI Media",
-  sourceCode: "https://github.com/mcrio/Mcrio.AirglowFM",
   radioBrowser: "https://www.radio-browser.info",
 } as const;
 

@@ -102,22 +102,13 @@ async function open(url: string) {
         </button>
       </section>
 
-      <div class="flex shrink-0 gap-2">
-        <button
-          class="flex h-11 flex-1 items-center justify-center gap-2 rounded-full border border-line bg-control text-[13px] font-semibold text-fg"
-          @click="open(about.sourceCode)"
-        >
-          {{ t("about.sourceCode") }}
-          <AppIcon name="external" :size="14" />
-        </button>
-        <button
-          class="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-full border border-line bg-control text-[13px] font-semibold text-fg"
-          @click="emit('navigate', 'licenses')"
-        >
-          {{ t("about.licenses") }}
-          <AppIcon name="chevronRight" :size="16" />
-        </button>
-      </div>
+      <button
+        class="-my-2 flex h-11 shrink-0 items-center gap-1 self-center px-2 text-[13px] font-semibold text-accent"
+        @click="emit('navigate', 'licenses')"
+      >
+        {{ t("about.licenses") }}
+        <AppIcon name="chevronRight" :size="14" />
+      </button>
 
       <p class="m-0 mt-auto px-1 text-center text-xs leading-relaxed text-muted">
         {{ t("about.llmCredit") }}<br />
