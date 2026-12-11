@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Publisher details: keep in step with src/lib/about.ts. Screenshots are served from the
+     public repository (Flathub downloads them when it builds). -->
+<component type="desktop-application">
+  <id>rs.trimedia.apps.airglow_fm</id>
+  <name>Airglow FM</name>
+  <summary>Listen to internet radio stations from around the world</summary>
+  <developer id="rs.trimedia">
+    <name>TRI Media</name>
+  </developer>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <!-- The app's own code. FDK AAC keeps its own license (THIRD_PARTY_NOTICES.md). -->
+  <project_license>MIT</project_license>
+
+  <description>
+    <p>
+      Airglow FM is a small, fast player for internet radio. Search tens of thousands of stations
+      from the community Radio Browser directory, browse by genre, country and language, and keep
+      your favorites one click away.
+    </p>
+    <ul>
+      <li>Search by name, or browse by genre, country and language</li>
+      <li>Filter by codec and bitrate, and hide stations that are offline</li>
+      <li>Live song titles from the stream</li>
+      <li>Smooth crossfade when you switch stations</li>
+      <li>Five-band equalizer with presets</li>
+      <li>Favorites and recently played stations</li>
+      <li>Light and dark themes that follow your system</li>
+    </ul>
+    <p>
+      Plays MP3, AAC and HE-AAC, Ogg Vorbis and FLAC streams. Station data comes from Radio Browser
+      (radio-browser.info), which is not affiliated with Airglow FM.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">rs.trimedia.apps.airglow_fm.desktop</launchable>
+
+  <url type="homepage">https://www.trimedia.rs/</url>
+  <url type="bugtracker">https://github.com/mcrio/Mcrio.AirglowFM/issues</url>
+  <url type="vcs-browser">https://github.com/mcrio/Mcrio.AirglowFM</url>
+  <url type="contact">https://www.trimedia.rs/</url>
+  <update_contact>info@trimedia.rs</update_contact>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#c4b5fd</color>
+    <color type="primary" scheme_preference="dark">#2e1065</color>
+  </branding>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>The player with your favorite stations</caption>
+      <image>https://raw.githubusercontent.com/mcrio/Mcrio.AirglowFM/main/docs/screenshots/player-dark.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Browse stations by genre, country or language</caption>
+      <image>https://raw.githubusercontent.com/mcrio/Mcrio.AirglowFM/main/docs/screenshots/browse-light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Five-band equalizer</caption>
+      <image>https://raw.githubusercontent.com/mcrio/Mcrio.AirglowFM/main/docs/screenshots/equalizer-dark.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>About, with every open-source license</caption>
+      <image>https://raw.githubusercontent.com/mcrio/Mcrio.AirglowFM/main/docs/screenshots/about-light.png</image>
+    </screenshot>
+  </screenshots>
+
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>Player</category>
+  </categories>
+  <keywords>
+    <keyword>radio</keyword>
+    <keyword>internet radio</keyword>
+    <keyword>stream</keyword>
+    <keyword>station</keyword>
+  </keywords>
+
+  <requires>
+    <display_length compare="ge">360</display_length>
+    <internet>always</internet>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="0.1.0" date="2026-12-11">
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

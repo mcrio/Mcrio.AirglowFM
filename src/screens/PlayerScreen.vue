@@ -10,7 +10,7 @@ import { useLibraryStore } from "../stores/library";
 import { usePlayerStore } from "../stores/player";
 import { useThemeStore } from "../stores/theme";
 
-const emit = defineEmits<{ navigate: ["browse" | "equalizer" | "station"]; open: [Station] }>();
+const emit = defineEmits<{ navigate: ["browse" | "equalizer" | "station" | "about"]; open: [Station] }>();
 
 const player = usePlayerStore();
 const library = useLibraryStore();
@@ -50,6 +50,9 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
         @click="emit('navigate', 'equalizer')"
       >
         <AppIcon name="eq" />
+      </button>
+      <button class="icon-button" aria-label="About Airglow FM" @click="emit('navigate', 'about')">
+        <AppIcon name="info" />
       </button>
     </header>
 

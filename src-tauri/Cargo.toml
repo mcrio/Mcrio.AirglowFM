@@ -2,7 +2,9 @@
 name = "airglow-fm"
 version = "0.1.0"
 description = "Airglow FM, a lightweight desktop internet radio player"
-authors = ["Mcrio"]
+authors = ["Nikola Josipović", "TRI Media"]
+license = "MIT"
+repository = "https://github.com/mcrio/Mcrio.AirglowFM"
 edition = "2024"
 rust-version = "1.85"
 
