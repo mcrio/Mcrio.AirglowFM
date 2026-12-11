@@ -13,7 +13,7 @@ import { useLibraryStore } from "./stores/library";
 import { usePlayerStore } from "./stores/player";
 import { useThemeStore } from "./stores/theme";
 
-/** Five screens in a fixed 400×720 window: a plain switch, no router. Browse is kept alive so its
+/** Five screens in a 400-wide window: a plain switch, no router. Browse is kept alive so its
  *  results and scroll position survive a trip to Filters or Station details. */
 type Screen = "player" | "browse" | "filters" | "equalizer" | "station";
 const screen = ref<Screen>("player");
@@ -53,7 +53,13 @@ function openStation(s: Station) {
 
 <template>
   <!-- Without native decorations there is no window border or shadow, so draw a hairline. -->
-  <div class="flex h-full flex-col" :class="customTitleBar ? 'ring-1 ring-line ring-inset' : ''">
+  <div class="relative flex h-full flex-col" :class="customTitleBar ? 'ring-1 ring-line ring-inset' : ''">
+    <!-- Tauri resizes an undecorated window from a 5 px border but shows no cursor there; these
+         strips only add the cursor. The width is fixed, so just the top and bottom edges. -->
+    <template v-if="customTitleBar">
+      <div class="absolute inset-x-0 top-0 z-50 h-[5px] cursor-ns-resize" aria-hidden="true" />
+      <div class="absolute inset-x-0 bottom-0 z-50 h-[5px] cursor-ns-resize" aria-hidden="true" />
+    </template>
     <TitleBar v-if="customTitleBar" />
     <div class="min-h-0 grow">
       <KeepAlive include="BrowseScreen">

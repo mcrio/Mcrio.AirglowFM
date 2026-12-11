@@ -114,6 +114,7 @@ decorations off and makes the window 32 px taller; `components/TitleBar.vue` (sh
 macOS keep their native title bars. Window size changes must be made in both config files.
 Window size: width fixed at 400; opens 720 tall (752 on Linux) and the user can resize the height
 down to 560 (592), so every screen keeps its header and player card fixed and scrolls its list.
+On Linux Tauri resizes from a 5 px edge with no cursor; `App.vue` adds `ns-resize` strips there.
 The window starts hidden; `fit_to_screen` in `lib.rs` shrinks it to the monitor's work area, then
 shows it. Showing it only after setup also matters on Linux: mapped with GTK's frame first, it
 keeps the frame's shadow margins as extra size once decorations go off.
