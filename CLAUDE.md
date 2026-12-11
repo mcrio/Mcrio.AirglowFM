@@ -108,7 +108,7 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
 - Accessibility as in the design: real `<button>`s, `aria-label` on icon-only buttons,
   44 px touch targets.
 - Persist user data only through `lib/persist.ts`. Saved settings: theme, language, volume, muted,
-  equalizer, filters, lastStation (settings.json); favorites, recents (library.json). The store plugin
+  equalizer, filters, lastStation, recentPicks (settings.json); favorites, recents (library.json). The store plugin
   saves 300 ms after a change and again on exit.
 
 ## Translations
