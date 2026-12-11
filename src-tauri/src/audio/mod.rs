@@ -2,27 +2,29 @@
 //!
 //! Threads:
 //! - **control thread** (`audio-control`): owns the cpal output stream (not `Send` on all
-//!   platforms) and handles play/stop commands from the UI.
+//!   platforms), handles play/stop commands from the UI and frees retired sources.
 //! - **decoder thread** (`audio-decoder`), one per station start: network, decoding and
-//!   resampling. Stopped through a cancel flag, never joined, so a slow network read can't
-//!   block the UI.
-//! - **cpal callback**: EQ, volume, device output.
+//!   resampling. Stopped through a cancel flag (set when the mixer retires its source),
+//!   never joined, so a slow network read can't block the UI.
+//! - **cpal callback**: mixer (crossfade between stations), EQ, volume, device output.
 
 pub mod decode;
 pub mod eq;
+pub mod mixer;
 pub mod output;
 pub mod resample;
 pub mod source;
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::mpsc::{self, Receiver, Sender};
+use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
 use std::thread;
 use std::time::Duration;
 
 use serde::Serialize;
 
 use eq::EqSettings;
+use mixer::{MixerMsg, Source};
 use output::{BUFFER_SECS, SharedControls};
 
 pub const USER_AGENT: &str = concat!("AirglowFM/", env!("CARGO_PKG_VERSION"));
@@ -140,11 +142,23 @@ impl Player {
     }
 }
 
-struct Active {
-    station_id: String,
-    cancel: Arc<AtomicBool>,
-    // Dropping the stream stops output.
+/// The open output stream. Kept for the app's lifetime; reopened if the device fails.
+struct Output {
     _stream: cpal::Stream,
+    format: output::DeviceFormat,
+    link: output::MixerLink,
+    broken: Arc<AtomicBool>,
+}
+
+fn open_output(controls: &Arc<SharedControls>) -> Result<Output, String> {
+    let broken = Arc::new(AtomicBool::new(false));
+    let flag = broken.clone();
+    let (stream, format, link) = output::open_default_output(controls.clone(), move |e| {
+        log::warn!("audio output error: {e}");
+        // Device unplugged or similar: open a fresh stream on the next play.
+        flag.store(true, Ordering::Relaxed);
+    })?;
+    Ok(Output { _stream: stream, format, link, broken })
 }
 
 fn control_loop(rx: Receiver<Command>, controls: Arc<SharedControls>, events: EventSink) {
@@ -161,57 +175,71 @@ fn control_loop(rx: Receiver<Command>, controls: Arc<SharedControls>, events: Ev
             return;
         }
     };
-    let mut active: Option<Active> = None;
+    let mut output: Option<Output> = None;
+    let mut active_station: Option<String> = None;
 
-    while let Ok(cmd) = rx.recv() {
-        if let Some(prev) = active.take() {
-            prev.cancel.store(true, Ordering::Relaxed);
-            if matches!(cmd, Command::Stop) {
-                events.emit(PlayerEvent::state(&prev.station_id, PlayerState::Stopped));
+    loop {
+        // Wake up regularly to free sources the mixer has retired.
+        let cmd = match rx.recv_timeout(Duration::from_millis(250)) {
+            Ok(cmd) => Some(cmd),
+            Err(RecvTimeoutError::Timeout) => None,
+            Err(RecvTimeoutError::Disconnected) => return,
+        };
+        if let Some(out) = output.as_mut() {
+            while out.link.graveyard.pop().is_ok() {}
+        }
+        match cmd {
+            None => {}
+            Some(Command::Stop) => {
+                if let Some(out) = output.as_mut() {
+                    let _ = out.link.inbox.push(MixerMsg::Stop);
+                }
+                if let Some(id) = active_station.take() {
+                    events.emit(PlayerEvent::state(&id, PlayerState::Stopped));
+                }
+            }
+            Some(Command::Play { station_id, url }) => {
+                events.emit(PlayerEvent::state(&station_id, PlayerState::Connecting));
+                if output.as_ref().is_some_and(|o| o.broken.load(Ordering::Relaxed)) {
+                    output = None;
+                }
+                if output.is_none() {
+                    match open_output(&controls) {
+                        Ok(o) => output = Some(o),
+                        Err(e) => {
+                            events.emit(PlayerEvent::error(&station_id, e));
+                            continue;
+                        }
+                    }
+                }
+                let Some(out) = output.as_mut() else { continue };
+
+                let capacity = (out.format.sample_rate as f32 * BUFFER_SECS) as usize * 2;
+                let (producer, consumer) = rtrb::RingBuffer::new(capacity);
+                let cancel = Arc::new(AtomicBool::new(false));
+                let session = decode::Session {
+                    station_id: station_id.clone(),
+                    url,
+                    device_rate: out.format.sample_rate,
+                    producer,
+                    cancel: cancel.clone(),
+                    client: client.clone(),
+                    events: events.clone(),
+                };
+                if let Err(e) = thread::Builder::new().name("audio-decoder".into()).spawn(move || decode::run(session))
+                {
+                    events.emit(PlayerEvent::error(&station_id, format!("Can't start decoding: {e}")));
+                    continue;
+                }
+                // The mixer keeps the previous station playing until this one is buffered,
+                // then crossfades.
+                if out.link.inbox.push(MixerMsg::Play(Source::new(consumer, cancel.clone()))).is_err() {
+                    cancel.store(true, Ordering::Relaxed);
+                    events.emit(PlayerEvent::error(&station_id, "Audio output is not responding".into()));
+                    continue;
+                }
+                active_station = Some(station_id);
             }
         }
-        let Command::Play { station_id, url } = cmd else { continue };
-
-        events.emit(PlayerEvent::state(&station_id, PlayerState::Connecting));
-        let cancel = Arc::new(AtomicBool::new(false));
-        let mut producer = None;
-        let error_events = events.clone();
-        let error_station = station_id.clone();
-        let opened = output::open_default_output(
-            controls.clone(),
-            |format| {
-                let capacity = (format.sample_rate as f32 * BUFFER_SECS) as usize * 2;
-                let (p, c) = rtrb::RingBuffer::new(capacity);
-                producer = Some(p);
-                c
-            },
-            move |e| {
-                log::warn!("audio output error: {e}");
-                error_events.emit(PlayerEvent::error(&error_station, format!("Audio output error: {e}")));
-            },
-        );
-        let (stream, format) = match opened {
-            Ok(v) => v,
-            Err(e) => {
-                events.emit(PlayerEvent::error(&station_id, e));
-                continue;
-            }
-        };
-        let Some(producer) = producer else { continue };
-
-        let session = decode::Session {
-            station_id: station_id.clone(),
-            url,
-            device_rate: format.sample_rate,
-            producer,
-            cancel: cancel.clone(),
-            client: client.clone(),
-            events: events.clone(),
-        };
-        if let Err(e) = thread::Builder::new().name("audio-decoder".into()).spawn(move || decode::run(session)) {
-            events.emit(PlayerEvent::error(&station_id, format!("Can't start decoding: {e}")));
-            continue;
-        }
-        active = Some(Active { station_id, cancel, _stream: stream });
     }
 }
