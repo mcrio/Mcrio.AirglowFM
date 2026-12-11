@@ -150,7 +150,7 @@ where
         if version != eq_version
             && let Ok(settings) = controls.eq.try_lock()
         {
-            eq.apply(&settings);
+            eq.set_target(&settings);
             eq_version = version;
         }
         let target = controls.target_gain();

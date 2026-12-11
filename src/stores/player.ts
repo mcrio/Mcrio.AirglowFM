@@ -2,10 +2,9 @@ import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 import { api, onPlayerEvent } from "../lib/api";
 import { settingsFile } from "../lib/persist";
+import { clampGain, DEFAULT_EQ, type EqGains, normalizeEq } from "../lib/eq";
 import type { EqSettings, PlayerState, Station } from "../lib/types";
 import { useLibraryStore } from "./library";
-
-const DEFAULT_EQ: EqSettings = { enabled: true, gainsDb: [0, 0, 0, 0, 0] };
 
 export const usePlayerStore = defineStore("player", () => {
   const station = ref<Station | null>(null);
@@ -24,7 +23,7 @@ export const usePlayerStore = defineStore("player", () => {
   async function init() {
     volume.value = (await settingsFile.get<number>("volume")) ?? 60;
     muted.value = (await settingsFile.get<boolean>("muted")) ?? false;
-    eq.value = (await settingsFile.get<EqSettings>("equalizer")) ?? eq.value;
+    eq.value = normalizeEq(await settingsFile.get<EqSettings>("equalizer"));
     station.value = (await settingsFile.get<Station>("lastStation")) ?? null;
     await Promise.all([api.setVolume(volume.value / 100), api.setMuted(muted.value), api.setEqualizer(eq.value)]);
 
@@ -86,10 +85,19 @@ export const usePlayerStore = defineStore("player", () => {
     void settingsFile.set("muted", m);
   }
 
+  /** Applies at once (the engine ramps to it without clicks) and saves (debounced by the store). */
   function setEqualizer(settings: EqSettings) {
-    eq.value = settings;
-    void api.setEqualizer(settings);
-    void settingsFile.set("equalizer", settings);
+    eq.value = { enabled: settings.enabled, gainsDb: [...settings.gainsDb] as EqGains };
+    void api.setEqualizer(eq.value);
+    void settingsFile.set("equalizer", eq.value);
+  }
+
+  function setEqBand(band: number, db: number) {
+    const gainsDb = [...eq.value.gainsDb] as EqGains;
+    const value = clampGain(db);
+    if (gainsDb[band] === value) return;
+    gainsDb[band] = value;
+    setEqualizer({ ...eq.value, gainsDb });
   }
 
   return {
@@ -109,5 +117,6 @@ export const usePlayerStore = defineStore("player", () => {
     setVolume,
     setMuted,
     setEqualizer,
+    setEqBand,
   };
 });
