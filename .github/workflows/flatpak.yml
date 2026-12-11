@@ -20,23 +20,39 @@ concurrency:
 jobs:
   flatpak:
     runs-on: ubuntu-24.04
-    container:
-      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
-      options: --privileged
     steps:
+      # SDK + extensions + vendored crates + an LTO release build need more than the runner's
+      # default free space.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo docker image prune -af >/dev/null || true
+          df -h /
+
       - uses: actions/checkout@v4
 
-      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
-        with:
-          bundle: airglow-fm.flatpak
-          manifest-path: flatpak/rs.trimedia.apps.airglow_fm.yml
-          cache-key: flatpak-builder-${{ github.sha }}
-
-      - name: Lint metainfo
+      - name: Install Flatpak and the build tools
         run: |
-          if command -v flatpak-builder-lint >/dev/null; then
-            flatpak-builder-lint manifest flatpak/rs.trimedia.apps.airglow_fm.yml
-            flatpak-builder-lint appstream flatpak/rs.trimedia.apps.airglow_fm.metainfo.xml
-          else
-            appstreamcli validate --no-net flatpak/rs.trimedia.apps.airglow_fm.metainfo.xml
-          fi
+          sudo apt-get update
+          sudo apt-get install -y flatpak
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y --noninteractive flathub org.flatpak.Builder
+
+      - name: Build (offline, like Flathub)
+        working-directory: flatpak
+        run: |
+          flatpak run org.flatpak.Builder --user --install-deps-from=flathub --disable-rofiles-fuse \
+            --force-clean --repo=repo build-dir rs.trimedia.apps.airglow_fm.yml
+          flatpak build-bundle repo airglow-fm.flatpak rs.trimedia.apps.airglow_fm
+
+      - name: Lint
+        working-directory: flatpak
+        run: |
+          flatpak run --command=flatpak-builder-lint org.flatpak.Builder appstream rs.trimedia.apps.airglow_fm.metainfo.xml
+          flatpak run --command=flatpak-builder-lint org.flatpak.Builder repo repo
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: airglow-fm-flatpak
+          path: flatpak/airglow-fm.flatpak
+          if-no-files-found: error
