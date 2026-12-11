@@ -20,7 +20,6 @@
   "player": {
     "browse": "浏览",
     "searchStations": "搜索电台",
-    "language": "语言",
     "lightTheme": "切换到浅色主题",
     "darkTheme": "切换到深色主题",
     "equalizerOn": "均衡器（已开启）",
@@ -36,7 +35,8 @@
     "muted": "已静音",
     "volume": "音量",
     "favorites": "收藏",
-    "favoritesEmpty": "点按电台旁的爱心，即可收藏到这里。"
+    "favoritesEmpty": "点按电台旁的爱心，即可收藏到这里。",
+    "about": "关于 Airglow FM"
   },
   "nowPlaying": {
     "openPlayer": "打开播放器",
@@ -157,5 +157,30 @@
     "decode": "无法解码音频流",
     "decodeStart": "无法开始解码",
     "resample": "无法设置重采样"
+  },
+  "about": {
+    "title": "关于",
+    "version": "版本 {version}",
+    "publisher": "发行方",
+    "developedBy": "开发者",
+    "website": "网站",
+    "support": "支持",
+    "email": "发送邮件至 {address}",
+    "stationDirectory": "电台目录",
+    "stationDirectoryText": "电台数据来自 Radio Browser，这是一个免费的社区目录，与 Airglow FM 无关联。",
+    "sourceCode": "源代码",
+    "licenses": "许可证",
+    "llmCredit": "在 LLM 的协助下完成：它不知疲倦地敲代码，既不要咖啡也不要署名。",
+    "mitLicense": "MIT 许可证",
+    "openFailed": "无法打开链接：{error}"
+  },
+  "licenses": {
+    "title": "许可证",
+    "filterLabel": "筛选组件",
+    "filterPlaceholder": "按名称或许可证筛选",
+    "intro": "Airglow FM 使用了以下开源组件。点按任一组件即可查看其许可证。",
+    "loadFailed": "无法加载许可证列表。",
+    "noFile": "此软件包未附带许可证文件。它采用 {license} 许可；完整文本请参阅其代码仓库。",
+    "noMatch": "没有与“{query}”匹配的组件。"
   }
 }

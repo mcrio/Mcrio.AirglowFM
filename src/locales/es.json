@@ -20,7 +20,6 @@
   "player": {
     "browse": "Explorar",
     "searchStations": "Buscar emisoras",
-    "language": "Idioma",
     "lightTheme": "Cambiar al tema claro",
     "darkTheme": "Cambiar al tema oscuro",
     "equalizerOn": "Ecualizador (activado)",
@@ -36,7 +35,8 @@
     "muted": "Silencio",
     "volume": "Volumen",
     "favorites": "Favoritos",
-    "favoritesEmpty": "Toca el corazón de una emisora para guardarla aquí."
+    "favoritesEmpty": "Toca el corazón de una emisora para guardarla aquí.",
+    "about": "Acerca de Airglow FM"
   },
   "nowPlaying": {
     "openPlayer": "Abrir el reproductor",
@@ -157,5 +157,30 @@
     "decode": "No se puede decodificar la emisión",
     "decodeStart": "No se puede iniciar la decodificación",
     "resample": "No se puede configurar el remuestreo"
+  },
+  "about": {
+    "title": "Acerca de",
+    "version": "Versión {version}",
+    "publisher": "Editor",
+    "developedBy": "Desarrollado por",
+    "website": "Sitio web",
+    "support": "Soporte",
+    "email": "Escribir a {address}",
+    "stationDirectory": "Directorio de emisoras",
+    "stationDirectoryText": "Las emisoras provienen de Radio Browser, un directorio comunitario gratuito sin relación con Airglow FM.",
+    "sourceCode": "Código fuente",
+    "licenses": "Licencias",
+    "llmCredit": "Creado con la ayuda de un LLM, que tecleó sin descanso y no pidió ni café ni reconocimiento.",
+    "mitLicense": "Licencia MIT",
+    "openFailed": "No se pudo abrir el enlace: {error}"
+  },
+  "licenses": {
+    "title": "Licencias",
+    "filterLabel": "Filtrar componentes",
+    "filterPlaceholder": "Filtrar por nombre o licencia",
+    "intro": "Airglow FM está hecho con estos componentes de código abierto. Toca uno para leer su licencia.",
+    "loadFailed": "No se pudo cargar la lista de licencias.",
+    "noFile": "Este paquete no incluye archivo de licencia. Su licencia es {license}; consulta su repositorio para ver el texto completo.",
+    "noMatch": "Ningún componente coincide con «{query}»."
   }
 }

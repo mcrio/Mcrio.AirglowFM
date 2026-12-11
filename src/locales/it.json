@@ -20,7 +20,6 @@
   "player": {
     "browse": "Esplora",
     "searchStations": "Cerca stazioni",
-    "language": "Lingua",
     "lightTheme": "Passa al tema chiaro",
     "darkTheme": "Passa al tema scuro",
     "equalizerOn": "Equalizzatore (attivo)",
@@ -36,7 +35,8 @@
     "muted": "Muto",
     "volume": "Volume",
     "favorites": "Preferiti",
-    "favoritesEmpty": "Tocca il cuore di una stazione per tenerla qui."
+    "favoritesEmpty": "Tocca il cuore di una stazione per tenerla qui.",
+    "about": "Informazioni su Airglow FM"
   },
   "nowPlaying": {
     "openPlayer": "Apri il player",
@@ -157,5 +157,30 @@
     "decode": "Impossibile decodificare il flusso",
     "decodeStart": "Impossibile avviare la decodifica",
     "resample": "Impossibile configurare il ricampionamento"
+  },
+  "about": {
+    "title": "Informazioni",
+    "version": "Versione {version}",
+    "publisher": "Editore",
+    "developedBy": "Sviluppato da",
+    "website": "Sito web",
+    "support": "Assistenza",
+    "email": "Scrivi a {address}",
+    "stationDirectory": "Elenco delle stazioni",
+    "stationDirectoryText": "Le stazioni provengono da Radio Browser, un elenco comunitario gratuito non affiliato ad Airglow FM.",
+    "sourceCode": "Codice sorgente",
+    "licenses": "Licenze",
+    "llmCredit": "Realizzato con l’aiuto di un LLM, che ha digitato instancabilmente senza chiedere né caffè né riconoscimenti.",
+    "mitLicense": "Licenza MIT",
+    "openFailed": "Impossibile aprire il link: {error}"
+  },
+  "licenses": {
+    "title": "Licenze",
+    "filterLabel": "Filtra componenti",
+    "filterPlaceholder": "Filtra per nome o licenza",
+    "intro": "Airglow FM è realizzato con questi componenti open source. Toccane uno per leggerne la licenza.",
+    "loadFailed": "Impossibile caricare l’elenco delle licenze.",
+    "noFile": "Questo pacchetto non include un file di licenza. È distribuito con licenza {license}; consulta il suo repository per il testo completo.",
+    "noMatch": "Nessun componente corrisponde a “{query}”."
   }
 }

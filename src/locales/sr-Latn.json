@@ -20,7 +20,6 @@
   "player": {
     "browse": "Pregledaj",
     "searchStations": "Pretraži stanice",
-    "language": "Jezik",
     "lightTheme": "Pređi na svetlu temu",
     "darkTheme": "Pređi na tamnu temu",
     "equalizerOn": "Ekvilajzer (uključen)",
@@ -36,7 +35,8 @@
     "muted": "Bez zvuka",
     "volume": "Jačina zvuka",
     "favorites": "Omiljene",
-    "favoritesEmpty": "Dodirni srce kod stanice da je sačuvaš ovde."
+    "favoritesEmpty": "Dodirni srce kod stanice da je sačuvaš ovde.",
+    "about": "O aplikaciji Airglow FM"
   },
   "nowPlaying": {
     "openPlayer": "Otvori plejer",
@@ -157,5 +157,30 @@
     "decode": "Strim ne može da se dekodira",
     "decodeStart": "Dekodiranje ne može da se pokrene",
     "resample": "Promena frekvencije uzorkovanja ne može da se podesi"
+  },
+  "about": {
+    "title": "O aplikaciji",
+    "version": "Verzija {version}",
+    "publisher": "Izdavač",
+    "developedBy": "Razvio",
+    "website": "Veb-sajt",
+    "support": "Podrška",
+    "email": "Pošalji imejl na {address}",
+    "stationDirectory": "Imenik stanica",
+    "stationDirectoryText": "Stanice dolaze iz Radio Browser-a, besplatnog imenika zajednice koji nije povezan sa Airglow FM-om.",
+    "sourceCode": "Izvorni kod",
+    "licenses": "Licence",
+    "llmCredit": "Nastalo uz pomoć LLM-a, koji je neumorno kucao i nije tražio ni kafu ni zasluge.",
+    "mitLicense": "MIT licenca",
+    "openFailed": "Link nije mogao da se otvori: {error}"
+  },
+  "licenses": {
+    "title": "Licence",
+    "filterLabel": "Filtriraj komponente",
+    "filterPlaceholder": "Filtriraj po nazivu ili licenci",
+    "intro": "Airglow FM je napravljen pomoću ovih komponenti otvorenog koda. Dodirni jednu da pročitaš njenu licencu.",
+    "loadFailed": "Lista licenci nije mogla da se učita.",
+    "noFile": "Ovaj paket nema datoteku licence. Licenciran je pod {license}; ceo tekst potraži u njegovom repozitorijumu.",
+    "noMatch": "Nijedna komponenta ne odgovara upitu „{query}”."
   }
 }

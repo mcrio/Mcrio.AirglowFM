@@ -20,7 +20,6 @@
   "player": {
     "browse": "Explorer",
     "searchStations": "Rechercher des stations",
-    "language": "Langue",
     "lightTheme": "Passer au thème clair",
     "darkTheme": "Passer au thème sombre",
     "equalizerOn": "Égaliseur (activé)",
@@ -36,7 +35,8 @@
     "muted": "Muet",
     "volume": "Volume",
     "favorites": "Favoris",
-    "favoritesEmpty": "Touchez le cœur d’une station pour la retrouver ici."
+    "favoritesEmpty": "Touchez le cœur d’une station pour la retrouver ici.",
+    "about": "À propos d’Airglow FM"
   },
   "nowPlaying": {
     "openPlayer": "Ouvrir le lecteur",
@@ -157,5 +157,30 @@
     "decode": "Impossible de décoder le flux",
     "decodeStart": "Impossible de démarrer le décodage",
     "resample": "Impossible de configurer le rééchantillonnage"
+  },
+  "about": {
+    "title": "À propos",
+    "version": "Version {version}",
+    "publisher": "Éditeur",
+    "developedBy": "Développé par",
+    "website": "Site web",
+    "support": "Assistance",
+    "email": "Écrire à {address}",
+    "stationDirectory": "Annuaire des stations",
+    "stationDirectoryText": "Les stations proviennent de Radio Browser, un annuaire communautaire gratuit sans lien avec Airglow FM.",
+    "sourceCode": "Code source",
+    "licenses": "Licences",
+    "llmCredit": "Conçu avec l’aide d’un LLM, qui a tapé sans relâche sans réclamer ni café ni crédit.",
+    "mitLicense": "Licence MIT",
+    "openFailed": "Impossible d’ouvrir le lien : {error}"
+  },
+  "licenses": {
+    "title": "Licences",
+    "filterLabel": "Filtrer les composants",
+    "filterPlaceholder": "Filtrer par nom ou licence",
+    "intro": "Airglow FM est construit avec ces composants open source. Touchez-en un pour lire sa licence.",
+    "loadFailed": "Impossible de charger la liste des licences.",
+    "noFile": "Ce paquet ne fournit pas de fichier de licence. Il est distribué sous {license} ; consultez son dépôt pour le texte complet.",
+    "noMatch": "Aucun composant ne correspond à « {query} »."
   }
 }

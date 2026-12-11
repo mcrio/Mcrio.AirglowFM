@@ -20,7 +20,6 @@
   "player": {
     "browse": "Göz at",
     "searchStations": "İstasyon ara",
-    "language": "Dil",
     "lightTheme": "Açık temaya geç",
     "darkTheme": "Koyu temaya geç",
     "equalizerOn": "Ekolayzer (açık)",
@@ -36,7 +35,8 @@
     "muted": "Sessiz",
     "volume": "Ses düzeyi",
     "favorites": "Favoriler",
-    "favoritesEmpty": "Bir istasyonu burada tutmak için kalbine dokunun."
+    "favoritesEmpty": "Bir istasyonu burada tutmak için kalbine dokunun.",
+    "about": "Airglow FM hakkında"
   },
   "nowPlaying": {
     "openPlayer": "Oynatıcıyı aç",
@@ -157,5 +157,30 @@
     "decode": "Yayının kodu çözülemiyor",
     "decodeStart": "Kod çözme başlatılamıyor",
     "resample": "Yeniden örnekleme ayarlanamıyor"
+  },
+  "about": {
+    "title": "Hakkında",
+    "version": "Sürüm {version}",
+    "publisher": "Yayıncı",
+    "developedBy": "Geliştiren",
+    "website": "Web sitesi",
+    "support": "Destek",
+    "email": "E-posta gönder: {address}",
+    "stationDirectory": "İstasyon dizini",
+    "stationDirectoryText": "İstasyonlar, Airglow FM ile bağlantısı olmayan ücretsiz bir topluluk dizini olan Radio Browser'dan gelir.",
+    "sourceCode": "Kaynak kodu",
+    "licenses": "Lisanslar",
+    "llmCredit": "Yorulmadan yazan, ne kahve ne de övgü isteyen bir LLM'in desteğiyle geliştirildi.",
+    "mitLicense": "MIT Lisansı",
+    "openFailed": "Bağlantı açılamadı: {error}"
+  },
+  "licenses": {
+    "title": "Lisanslar",
+    "filterLabel": "Bileşenleri filtrele",
+    "filterPlaceholder": "Ada veya lisansa göre filtrele",
+    "intro": "Airglow FM bu açık kaynak bileşenlerle yapılmıştır. Lisansını okumak için birine dokunun.",
+    "loadFailed": "Lisans listesi yüklenemedi.",
+    "noFile": "Bu paket bir lisans dosyası içermiyor. {license} lisansıyla dağıtılır; tam metin için deposuna bakın.",
+    "noMatch": "“{query}” ile eşleşen bileşen yok."
   }
 }

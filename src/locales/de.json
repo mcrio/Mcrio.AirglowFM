@@ -20,7 +20,6 @@
   "player": {
     "browse": "Entdecken",
     "searchStations": "Sender suchen",
-    "language": "Sprache",
     "lightTheme": "Zum hellen Design wechseln",
     "darkTheme": "Zum dunklen Design wechseln",
     "equalizerOn": "Equalizer (an)",
@@ -36,7 +35,8 @@
     "muted": "Stumm",
     "volume": "Lautstärke",
     "favorites": "Favoriten",
-    "favoritesEmpty": "Tippe bei einem Sender auf das Herz, um ihn hier zu speichern."
+    "favoritesEmpty": "Tippe bei einem Sender auf das Herz, um ihn hier zu speichern.",
+    "about": "Über Airglow FM"
   },
   "nowPlaying": {
     "openPlayer": "Player öffnen",
@@ -157,5 +157,30 @@
     "decode": "Der Stream kann nicht dekodiert werden",
     "decodeStart": "Die Dekodierung kann nicht gestartet werden",
     "resample": "Die Abtastratenkonvertierung kann nicht eingerichtet werden"
+  },
+  "about": {
+    "title": "Über",
+    "version": "Version {version}",
+    "publisher": "Herausgeber",
+    "developedBy": "Entwickelt von",
+    "website": "Website",
+    "support": "Support",
+    "email": "E-Mail an {address}",
+    "stationDirectory": "Senderverzeichnis",
+    "stationDirectoryText": "Die Sender stammen von Radio Browser, einem freien Community-Verzeichnis, das nicht mit Airglow FM verbunden ist.",
+    "sourceCode": "Quellcode",
+    "licenses": "Lizenzen",
+    "llmCredit": "Entstanden mit Hilfe eines LLM, das unermüdlich tippte und weder Kaffee noch Anerkennung verlangte.",
+    "mitLicense": "MIT-Lizenz",
+    "openFailed": "Der Link konnte nicht geöffnet werden: {error}"
+  },
+  "licenses": {
+    "title": "Lizenzen",
+    "filterLabel": "Komponenten filtern",
+    "filterPlaceholder": "Nach Name oder Lizenz filtern",
+    "intro": "Airglow FM nutzt diese Open-Source-Komponenten. Tippe auf eine, um ihre Lizenz zu lesen.",
+    "loadFailed": "Die Lizenzliste konnte nicht geladen werden.",
+    "noFile": "Dieses Paket enthält keine Lizenzdatei. Es steht unter {license}; den vollständigen Text findest du in seinem Repository.",
+    "noMatch": "Keine Komponente passt zu „{query}“."
   }
 }

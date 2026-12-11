@@ -1,0 +1,71 @@
+name: Flatpak
+
+# Builds the Flatpak exactly as Flathub would (offline, from flatpak/*-sources.json) and lints it.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    paths:
+      - flatpak/**
+      - src-tauri/Cargo.lock
+      - package-lock.json
+      - .github/workflows/flatpak.yml
+  workflow_dispatch:
+
+concurrency:
+  group: flatpak-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flatpak:
+    runs-on: ubuntu-24.04
+    steps:
+      # SDK + extensions + vendored crates + an LTO release build need more than the runner's
+      # default free space.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo docker image prune -af >/dev/null || true
+          df -h /
+
+      - uses: actions/checkout@v4
+
+      - name: Install Flatpak and the build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak dbus-daemon ostree
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y --noninteractive flathub org.flatpak.Builder \
+            org.gnome.Platform//51 org.gnome.Sdk//51 \
+            org.freedesktop.Sdk.Extension.rust-stable//26.08 org.freedesktop.Sdk.Extension.node24//26.08
+
+      - name: Build (offline, like Flathub)
+        working-directory: flatpak
+        run: |
+          dbus-run-session flatpak run org.flatpak.Builder --user --disable-rofiles-fuse \
+            --mirror-screenshots-url=https://dl.flathub.org/media/ \
+            --force-clean --repo=repo build-dir rs.trimedia.apps.airglow_fm.yml
+          # Commit the mirrored screenshots like Flathub does, so the repo lint can check them.
+          if [ -d build-dir/files/share/app-info/media ]; then
+            ostree commit --repo=repo --canonical-permissions --branch=screenshots/x86_64 build-dir/files/share/app-info/media
+          fi
+          flatpak build-bundle repo airglow-fm.flatpak rs.trimedia.apps.airglow_fm
+
+      # Both lints check that the repository, issue tracker and screenshot URLs resolve, which
+      # they can't while the repository is private. They become blocking once it is public.
+      - name: Lint metainfo
+        continue-on-error: ${{ github.event.repository.private }}
+        working-directory: flatpak
+        run: dbus-run-session flatpak run --command=flatpak-builder-lint org.flatpak.Builder appstream rs.trimedia.apps.airglow_fm.metainfo.xml
+
+      - name: Lint built repo
+        continue-on-error: ${{ github.event.repository.private }}
+        working-directory: flatpak
+        run: dbus-run-session flatpak run --command=flatpak-builder-lint org.flatpak.Builder repo repo
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: airglow-fm-flatpak
+          path: flatpak/airglow-fm.flatpak
+          if-no-files-found: error

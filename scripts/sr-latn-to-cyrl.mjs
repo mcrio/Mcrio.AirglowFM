@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const dir = new URL("../src/locales/", import.meta.url);
-const KEEP = ["Airglow FM", "HLS"];
+const KEEP = ["Airglow FM", "Radio Browser", "HLS", "LLM", "MIT"];
 const DIGRAPHS = { Lj: "Љ", LJ: "Љ", lj: "љ", Nj: "Њ", NJ: "Њ", nj: "њ", Dž: "Џ", DŽ: "Џ", dž: "џ" };
 const LETTERS = Object.fromEntries(
   [..."ABCČĆDĐEFGHIJKLMNOPRSŠTUVZŽ"].map((c, i) => [c, [..."АБЦЧЋДЂЕФГХИЈКЛМНОПРСШТУВЗЖ"][i]]),

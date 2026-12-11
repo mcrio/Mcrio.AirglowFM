@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Airglow FM
+GenericName=Internet Radio
+Comment=Listen to thousands of internet radio stations
+Exec=airglow-fm
+Icon=rs.trimedia.apps.airglow_fm
+# The window's Wayland app id / X11 class is the binary name, not the Flatpak app id.
+StartupWMClass=airglow-fm
+Categories=AudioVideo;Audio;Player;
+Keywords=radio;internet radio;stream;music;station;
+Terminal=false
+SingleMainWindow=true

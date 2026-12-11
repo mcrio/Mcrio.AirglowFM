@@ -19,7 +19,10 @@ defineProps<{
     | "copy"
     | "close"
     | "globe"
-    | "check";
+    | "check"
+    | "info"
+    | "external"
+    | "chevronRight";
   size?: number;
   filled?: boolean;
 }>();
@@ -87,5 +90,11 @@ defineProps<{
       <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
     </template>
     <path v-else-if="name === 'check'" d="m5 12.5 4.5 4.5L19 7.5" />
+    <template v-else-if="name === 'info'">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v6M12 7.5v.01" />
+    </template>
+    <path v-else-if="name === 'external'" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+    <path v-else-if="name === 'chevronRight'" d="m9 6 6 6-6 6" />
   </svg>
 </template>

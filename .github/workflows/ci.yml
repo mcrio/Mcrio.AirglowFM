@@ -56,3 +56,7 @@ jobs:
       - name: Tests
         working-directory: src-tauri
         run: cargo test --locked
+
+      - name: Open-source license list is current
+        if: runner.os == 'Linux'
+        run: node scripts/gen-licenses.mjs --check

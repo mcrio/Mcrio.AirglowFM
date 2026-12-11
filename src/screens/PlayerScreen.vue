@@ -12,7 +12,7 @@ import { useLibraryStore } from "../stores/library";
 import { usePlayerStore } from "../stores/player";
 import { useThemeStore } from "../stores/theme";
 
-const emit = defineEmits<{ navigate: ["browse" | "equalizer" | "station" | "language"]; open: [Station] }>();
+const emit = defineEmits<{ navigate: ["browse" | "equalizer" | "station" | "about"]; open: [Station] }>();
 
 const player = usePlayerStore();
 const library = useLibraryStore();
@@ -42,9 +42,6 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
       <button class="icon-button" :aria-label="t('player.searchStations')" @click="emit('navigate', 'browse')">
         <AppIcon name="search" />
       </button>
-      <button class="icon-button" :aria-label="t('player.language')" @click="emit('navigate', 'language')">
-        <AppIcon name="globe" />
-      </button>
       <button
         class="icon-button"
         :aria-label="theme.isDark ? t('player.lightTheme') : t('player.darkTheme')"
@@ -60,6 +57,9 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
         @click="emit('navigate', 'equalizer')"
       >
         <AppIcon name="eq" />
+      </button>
+      <button class="icon-button" :aria-label="t('player.about')" @click="emit('navigate', 'about')">
+        <AppIcon name="info" />
       </button>
     </header>
 
