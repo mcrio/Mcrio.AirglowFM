@@ -20,8 +20,6 @@
   "player": {
     "browse": "Browse",
     "searchStations": "Search stations",
-    "lightTheme": "Switch to light theme",
-    "darkTheme": "Switch to dark theme",
     "equalizerOn": "Equalizer (on)",
     "equalizerOff": "Equalizer (off)",
     "stationDetails": "Station details",
@@ -35,8 +33,7 @@
     "muted": "Muted",
     "volume": "Volume",
     "favorites": "Favorites",
-    "favoritesEmpty": "Tap the heart on a station to keep it here.",
-    "about": "About Airglow FM"
+    "favoritesEmpty": "Tap the heart on a station to keep it here."
   },
   "nowPlaying": {
     "openPlayer": "Open player",
@@ -144,6 +141,14 @@
     "title": "Language",
     "system": "System language",
     "systemHint": "Now {language}"
+  },
+  "settings": {
+    "title": "Settings",
+    "theme": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "about": "About Airglow FM"
   },
   "errors": {
     "radioBrowser": "The station directory didn't respond",

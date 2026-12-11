@@ -11,13 +11,11 @@ import type { Station } from "../lib/types";
 import { useBrowseStore } from "../stores/browse";
 import { useLibraryStore } from "../stores/library";
 import { usePlayerStore } from "../stores/player";
-import { useThemeStore } from "../stores/theme";
 
-const emit = defineEmits<{ navigate: ["browse" | "equalizer" | "station" | "about"]; open: [Station] }>();
+const emit = defineEmits<{ navigate: ["browse" | "equalizer" | "station" | "settings"]; open: [Station] }>();
 
 const player = usePlayerStore();
 const library = useLibraryStore();
-const theme = useThemeStore();
 const browse = useBrowseStore();
 
 /** The magnifier opens Browse ready to type; the Browse button doesn't. */
@@ -50,13 +48,6 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
       <button class="icon-button" :aria-label="t('player.searchStations')" @click="openSearch">
         <AppIcon name="search" />
       </button>
-      <button
-        class="icon-button"
-        :aria-label="theme.isDark ? t('player.lightTheme') : t('player.darkTheme')"
-        @click="theme.toggle()"
-      >
-        <AppIcon :name="theme.isDark ? 'sun' : 'moon'" />
-      </button>
       <!-- Faint accent tint while the EQ is on, so it's noticeable without drawing the eye. -->
       <button
         class="icon-button"
@@ -66,8 +57,8 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
       >
         <AppIcon name="eq" />
       </button>
-      <button class="icon-button" :aria-label="t('player.about')" @click="emit('navigate', 'about')">
-        <AppIcon name="info" />
+      <button class="icon-button" :aria-label="t('settings.title')" @click="emit('navigate', 'settings')">
+        <AppIcon name="gear" />
       </button>
     </header>
 

@@ -20,8 +20,6 @@
   "player": {
     "browse": "Göz at",
     "searchStations": "İstasyon ara",
-    "lightTheme": "Açık temaya geç",
-    "darkTheme": "Koyu temaya geç",
     "equalizerOn": "Ekolayzer (açık)",
     "equalizerOff": "Ekolayzer (kapalı)",
     "stationDetails": "İstasyon ayrıntıları",
@@ -35,8 +33,7 @@
     "muted": "Sessiz",
     "volume": "Ses düzeyi",
     "favorites": "Favoriler",
-    "favoritesEmpty": "Bir istasyonu burada tutmak için kalbine dokunun.",
-    "about": "Airglow FM hakkında"
+    "favoritesEmpty": "Bir istasyonu burada tutmak için kalbine dokunun."
   },
   "nowPlaying": {
     "openPlayer": "Oynatıcıyı aç",
@@ -144,6 +141,14 @@
     "title": "Dil",
     "system": "Sistem dili",
     "systemHint": "Şu an: {language}"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "theme": "Tema",
+    "system": "Sistem",
+    "light": "Açık",
+    "dark": "Koyu",
+    "about": "Airglow FM hakkında"
   },
   "errors": {
     "radioBrowser": "İstasyon dizini yanıt vermiyor",

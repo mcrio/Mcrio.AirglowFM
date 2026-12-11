@@ -5,14 +5,11 @@ import appIcon from "../../assets/icon/airglow-fm.svg?url";
 import AppIcon from "../components/AppIcon.vue";
 import { about, linkLabel } from "../lib/about";
 import { api } from "../lib/api";
-import { endonym } from "../i18n";
-import { useLanguageStore } from "../stores/language";
 
 /** About: app name and version, publisher and contact, Radio Browser credit, link to licenses. */
-const emit = defineEmits<{ back: []; navigate: ["licenses" | "language"] }>();
+const emit = defineEmits<{ back: []; navigate: ["licenses"] }>();
 
 const { t } = useI18n();
-const language = useLanguageStore();
 const error = ref("");
 async function open(url: string) {
   error.value = "";
@@ -41,17 +38,6 @@ async function open(url: string) {
         <span class="text-[13px] text-muted">{{ t("about.version", { version: about.version }) }}</span>
       </div>
 
-      <!-- The globe and the endonym stay recognizable whatever language the UI is in. -->
-      <button
-        class="flex h-11 shrink-0 items-center gap-3 rounded-[20px] border px-4 text-left text-[13px] text-fg"
-        :style="{ background: 'var(--ag-surface)', borderColor: 'var(--ag-surface-border)' }"
-        @click="emit('navigate', 'language')"
-      >
-        <AppIcon name="globe" :size="16" class="shrink-0 text-muted" />
-        <span class="grow text-muted">{{ t("language.title") }}</span>
-        <span class="min-w-0 truncate font-semibold">{{ endonym(language.active) }}</span>
-        <AppIcon name="chevronRight" :size="16" class="shrink-0 text-muted" />
-      </button>
 
       <section
         class="flex shrink-0 flex-col rounded-[20px] border px-4 py-1 text-[13px]"

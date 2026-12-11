@@ -20,8 +20,6 @@
   "player": {
     "browse": "Обзор",
     "searchStations": "Поиск станций",
-    "lightTheme": "Включить светлую тему",
-    "darkTheme": "Включить тёмную тему",
     "equalizerOn": "Эквалайзер (вкл.)",
     "equalizerOff": "Эквалайзер (выкл.)",
     "stationDetails": "О станции",
@@ -35,8 +33,7 @@
     "muted": "Без звука",
     "volume": "Громкость",
     "favorites": "Избранное",
-    "favoritesEmpty": "Нажмите на сердечко у станции, чтобы она появилась здесь.",
-    "about": "О программе Airglow FM"
+    "favoritesEmpty": "Нажмите на сердечко у станции, чтобы она появилась здесь."
   },
   "nowPlaying": {
     "openPlayer": "Открыть плеер",
@@ -144,6 +141,14 @@
     "title": "Язык",
     "system": "Язык системы",
     "systemHint": "Сейчас: {language}"
+  },
+  "settings": {
+    "title": "Настройки",
+    "theme": "Тема",
+    "system": "Системная",
+    "light": "Светлая",
+    "dark": "Тёмная",
+    "about": "О программе Airglow FM"
   },
   "errors": {
     "radioBrowser": "Каталог станций не отвечает",

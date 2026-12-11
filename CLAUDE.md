@@ -19,7 +19,7 @@ Tauri 2 + Rust backend, Vue 3 + TypeScript + Tailwind CSS 4 + Pinia frontend, bu
 - Station data from the Radio Browser API only. Rules: descriptive user agent
   (`AirglowFM/<version>`), pick a mirror from `all.api.radio-browser.info` with failover,
   report a click (`/json/url/{uuid}`) every time the user starts a station.
-- Theme follows the system by default; the sun/moon button switches manually.
+- Theme follows the system by default; Settings (gear on the player) offers System, Light, Dark.
 - AAC is decoded by Fraunhofer FDK AAC (HE-AAC support). Its license is not GPL-compatible:
   never relicense the app as GPL, and keep `licenses/FDK-AAC-NOTICE.txt` bundled.
 - Out of scope: adding stations to the directory, map view, Opus and HLS streams (v1).
@@ -29,11 +29,12 @@ Tauri 2 + Rust backend, Vue 3 + TypeScript + Tailwind CSS 4 + Pinia frontend, bu
 
 ```
 src/                      Vue UI
-  App.vue                 screen switch (no router; 5 design screens + About, Licenses, Language; Browse kept alive)
-  screens/                one component per design screen, plus About, Licenses and Language (reached from About)
+  App.vue                 screen switch (no router; 5 design screens + Settings, Language, About, Licenses; Browse kept alive)
+  screens/                one component per design screen, plus Settings (gear on the player: theme, language,
+                          About), Language and About (from Settings) and Licenses (from About)
   components/             StationTile (logo + initials fallback), StationRow, NowPlayingBar, ToggleSwitch,
                           CategoryPicker (Browse "All countries/…" list),
-                          WaveBars, EqSlider, AppIcon, LanguagePicker (self-contained; can move to a Settings screen)
+                          WaveBars, EqSlider, AppIcon, LanguagePicker (self-contained list, used by the Language screen)
   stores/                 Pinia: player (playback + volume + EQ), library (favorites, recents), theme,
                           browse (search, genre/country/language picks, Filters options), language
   i18n/index.ts           vue-i18n setup, LANGUAGES (endonyms, sorted), matchLocale (OS tags → our locale)

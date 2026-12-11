@@ -20,8 +20,6 @@
   "player": {
     "browse": "浏览",
     "searchStations": "搜索电台",
-    "lightTheme": "切换到浅色主题",
-    "darkTheme": "切换到深色主题",
     "equalizerOn": "均衡器（已开启）",
     "equalizerOff": "均衡器（已关闭）",
     "stationDetails": "电台详情",
@@ -35,8 +33,7 @@
     "muted": "已静音",
     "volume": "音量",
     "favorites": "收藏",
-    "favoritesEmpty": "点按电台旁的爱心，即可收藏到这里。",
-    "about": "关于 Airglow FM"
+    "favoritesEmpty": "点按电台旁的爱心，即可收藏到这里。"
   },
   "nowPlaying": {
     "openPlayer": "打开播放器",
@@ -144,6 +141,14 @@
     "title": "语言",
     "system": "系统语言",
     "systemHint": "当前：{language}"
+  },
+  "settings": {
+    "title": "设置",
+    "theme": "主题",
+    "system": "跟随系统",
+    "light": "浅色",
+    "dark": "深色",
+    "about": "关于 Airglow FM"
   },
   "errors": {
     "radioBrowser": "电台目录没有响应",

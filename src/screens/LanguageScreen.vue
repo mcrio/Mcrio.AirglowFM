@@ -4,7 +4,7 @@ import AppIcon from "../components/AppIcon.vue";
 import LanguagePicker from "../components/LanguagePicker.vue";
 import NowPlayingBar from "../components/NowPlayingBar.vue";
 
-/** UI language, reached from About; closes once a language is picked. The list is `LanguagePicker`. */
+/** UI language, reached from Settings; closes once a language is picked. The list is `LanguagePicker`. */
 const emit = defineEmits<{ back: []; navigate: ["player"] }>();
 const { t } = useI18n();
 </script>

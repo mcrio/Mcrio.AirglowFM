@@ -20,8 +20,6 @@
   "player": {
     "browse": "ブラウズ",
     "searchStations": "局を検索",
-    "lightTheme": "ライトテーマに切り替え",
-    "darkTheme": "ダークテーマに切り替え",
     "equalizerOn": "イコライザー（オン）",
     "equalizerOff": "イコライザー（オフ）",
     "stationDetails": "局の詳細",
@@ -35,8 +33,7 @@
     "muted": "ミュート中",
     "volume": "音量",
     "favorites": "お気に入り",
-    "favoritesEmpty": "局のハートをタップすると、ここに保存されます。",
-    "about": "Airglow FM について"
+    "favoritesEmpty": "局のハートをタップすると、ここに保存されます。"
   },
   "nowPlaying": {
     "openPlayer": "プレーヤーを開く",
@@ -144,6 +141,14 @@
     "title": "言語",
     "system": "システムの言語",
     "systemHint": "現在：{language}"
+  },
+  "settings": {
+    "title": "設定",
+    "theme": "テーマ",
+    "system": "システム",
+    "light": "ライト",
+    "dark": "ダーク",
+    "about": "Airglow FM について"
   },
   "errors": {
     "radioBrowser": "局のディレクトリが応答しません",
