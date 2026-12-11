@@ -36,8 +36,13 @@ webview, so playback behaves the same on every system and uses little memory.
 
 ## Install
 
-- **Linux:** on Flathub as `rs.trimedia.apps.airglow_fm` (coming soon).
-- **Windows and macOS:** build from source for now (below).
+Installers are attached to each [GitHub release](https://github.com/mcrio/mcrio.airglowfm/releases):
+
+- **Windows:** the `x64-setup.exe` installer. It is not code-signed yet, so SmartScreen may warn
+  before it runs.
+- **Linux:** `.deb` (Debian, Ubuntu, Mint), `.rpm` (Fedora, openSUSE) or `.AppImage` (any
+  distribution). Flathub (`rs.trimedia.apps.airglow_fm`) is coming soon.
+- **macOS:** build from source for now (below).
 
 ## Build from source
 
@@ -91,6 +96,13 @@ cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings &
 
 After changing dependencies, regenerate the license list (`node scripts/gen-licenses.mjs`) and
 the Flatpak offline sources (`scripts/flatpak-sources.sh`).
+
+## Releasing
+
+Bump the version in `package.json`, add the release to `CHANGELOG.md` and the Flatpak metainfo,
+then push a matching tag (`git tag v1.2.3 && git push origin v1.2.3`). The Release workflow builds
+the Linux and Windows installers, attaches them to a **draft** GitHub release with the changelog
+entry as its notes, and stops there: review the draft and publish it by hand.
 
 ## License
 

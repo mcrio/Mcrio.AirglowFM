@@ -105,6 +105,9 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
   through Vite's `define` (`__APP_VERSION__`); `build.rs` passes it to Rust as `AIRGLOW_VERSION`
   (the user agent), so Cargo.toml's version is unused. Bump it there, add a `<release>` to the
   metainfo and an entry to `CHANGELOG.md`.
+- Releases: pushing a `v*` tag runs `.github/workflows/release.yml`, which checks the tag against
+  `package.json`, builds Linux (.deb, .rpm, AppImage on Ubuntu 22.04) and Windows (NSIS .exe,
+  unsigned) and attaches them to a draft GitHub release; the maintainer publishes it by hand.
 - After adding, removing or updating a dependency, run `node scripts/gen-licenses.mjs` and commit
   `src/generated/licenses.json` (CI checks it on Linux).
 
