@@ -183,8 +183,8 @@ keeps the frame's shadow margins as extra size once decorations go off.
 Tray: `tray.rs` builds the menu from what the UI sends (`set_tray_info`, already translated) and
 sends Play/Stop back as `tray://toggle-play`. Left-click toggles the window on Windows and macOS;
 Linux trays (StatusNotifierItem, libayatana-appindicator) only open the menu. "Close to tray"
-(Settings) is on by default on Windows and macOS and off on Linux, because stock GNOME shows no
-tray icons. The single-instance plugin makes a second launch show the running window, so a window
+(Settings) is off by default on every platform (Nikola's call: closing the window quits, so the radio
+never keeps playing unseen); a choice the user saved is kept. The single-instance plugin makes a second launch show the running window, so a window
 closed to an invisible tray is never lost (under Flatpak its D-Bus name uses `FLATPAK_ID`). On
 Linux the tray image is written to the app cache folder so the host can read it from a Flatpak;
 the Flatpak builds libayatana-appindicator from `flatpak/modules/` (copied from Flathub's
