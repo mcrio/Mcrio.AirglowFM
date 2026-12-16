@@ -13,6 +13,9 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 - "Close to tray" is now off by default on every platform (it was on for Windows and macOS), so
   closing the window quits the app. The tray icon stays, the switch is still in Settings, and a
   choice you already saved is kept.
+- The tray menu always offers "Show window", which brings the window to the front even when it is
+  open but buried behind other windows; "Hide window" is listed next to it while the window is
+  open. Left-clicking the tray icon (Windows, macOS) hides the window only if it was in front.
 
 ## [1.1.0] - 2026-12-11
 
