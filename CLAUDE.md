@@ -54,7 +54,7 @@ src/                      Vue UI
 src-tauri/src/
   lib.rs                  app setup, plugins, managed state
   commands.rs             the whole invoke surface; keep commands thin
-  tray.rs                 tray icon + menu (station, song, Play/Stop, Show/Hide, Quit), "close to tray"
+  tray.rs                 tray icon + menu (station, song, Play/Stop, Show window, Hide window while open, Quit), "close to tray"
   media_controls/         system media controls + media keys: mpris.rs (Linux, zbus), windows.rs (SMTC),
                           macos.rs (Now Playing)
   audio/                  playback engine (see below)
@@ -181,7 +181,10 @@ shows it. Showing it only after setup also matters on Linux: mapped with GTK's f
 keeps the frame's shadow margins as extra size once decorations go off.
 
 Tray: `tray.rs` builds the menu from what the UI sends (`set_tray_info`, already translated) and
-sends Play/Stop back as `tray://toggle-play`. Left-click toggles the window on Windows and macOS;
+sends Play/Stop back as `tray://toggle-play`. The menu always offers "Show window" (unminimize, show, focus), since an open window may be
+buried behind others and the tray can't tell (clicking the taskbar takes its focus); "Hide window" is
+added while the window is open. Left-click on Windows and macOS hides the window only if it had focus
+(or lost it within 700 ms, to the tray click itself), otherwise brings it to the front;
 Linux trays (StatusNotifierItem, libayatana-appindicator) only open the menu. "Close to tray"
 (Settings) is off by default on every platform (Nikola's call: closing the window quits, so the radio
 never keeps playing unseen); a choice the user saved is kept. The single-instance plugin makes a second launch show the running window, so a window

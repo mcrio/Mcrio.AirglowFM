@@ -71,7 +71,11 @@ pub fn run() {
                     tray::hide_window(window.app_handle());
                 }
             }
-            // Keeps Show/Hide in the tray menu right after minimizing or restoring.
+            // Keeps "Hide window" in the tray menu right after minimizing or restoring, and tells the
+            // tray's left-click whether the window is in front.
+            WindowEvent::Focused(focused) if window.label() == "main" => {
+                tray::focus_changed(window.app_handle(), *focused)
+            }
             WindowEvent::Focused(_) | WindowEvent::Resized(_) => tray::sync_visibility(window.app_handle()),
             _ => {}
         })
