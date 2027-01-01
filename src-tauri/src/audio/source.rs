@@ -17,6 +17,10 @@ pub struct StreamInfo {
     pub name: Option<String>,
 }
 
+/// Most bytes handed over per read. The ICY reader waits until it has filled the whole request, and
+/// Symphonia asks for up to 32 KB: 4 to 8 seconds of a 64 or 32 kbps station, longer than our buffer.
+const MAX_READ_BYTES: usize = 512;
+
 /// The stream body with ICY metadata blocks removed.
 /// Symphonia needs `Send + Sync`; the mutex provides `Sync` for the HTTP body.
 pub struct StreamReader {
@@ -29,7 +33,8 @@ impl Read for StreamReader {
         if self.deadline.is_some_and(|d| Instant::now() > d) {
             return Err(std::io::ErrorKind::TimedOut.into());
         }
-        self.body.get_mut().unwrap_or_else(|e| e.into_inner()).read(buf)
+        let len = buf.len().min(MAX_READ_BYTES);
+        self.body.get_mut().unwrap_or_else(|e| e.into_inner()).read(&mut buf[..len])
     }
 }
 
@@ -203,6 +208,34 @@ mod tests {
             assert_eq!(name(nothing.as_bytes()), None);
         }
         assert_eq!(station_name(&HeaderMap::new()), None);
+    }
+
+    /// A low-bitrate station sends a little at a time: what has arrived must not wait for a full block.
+    #[test]
+    fn a_large_read_returns_the_audio_that_has_arrived() {
+        use std::io::{BufRead, BufReader, Write};
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let url = format!("http://{}/stream", listener.local_addr().unwrap());
+        let (done, wait) = std::sync::mpsc::channel::<()>();
+        let server = std::thread::spawn(move || {
+            let (mut conn, _) = listener.accept().unwrap();
+            let mut reader = BufReader::new(conn.try_clone().unwrap());
+            let mut line = String::new();
+            while reader.read_line(&mut line).is_ok_and(|n| n > 2) {
+                line.clear();
+            }
+            conn.write_all(b"HTTP/1.1 200 OK\r\nContent-Type: audio/aacp\r\nicy-metaint: 16000\r\n\r\n").unwrap();
+            conn.write_all(&[7; 2048]).unwrap();
+            // Nothing more until the test is over.
+            let _ = wait.recv();
+        });
+        let client = Client::builder().no_proxy().timeout(std::time::Duration::from_secs(3)).build().unwrap();
+        let (mut stream, _) = open_stream(&client, &url, None, |_| {}).unwrap();
+        let mut buf = vec![0; 32 * 1024];
+        let n = stream.read(&mut buf).expect("waited for a full block");
+        assert!(n > 0 && buf[..n].iter().all(|b| *b == 7), "{n} bytes");
+        drop(done);
+        server.join().unwrap();
     }
 
     #[test]

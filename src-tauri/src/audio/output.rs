@@ -11,7 +11,7 @@ use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
-use cpal::{FromSample, SampleFormat, SizedSample, StreamConfig};
+use cpal::{ErrorKind, FromSample, SampleFormat, SizedSample, StreamConfig};
 use rtrb::{Consumer, Producer, RingBuffer};
 
 use super::eq::{EqSettings, Equalizer};
@@ -109,12 +109,18 @@ pub struct MixerLink {
     pub graveyard: Consumer<Source>,
 }
 
+/// Whether an error means the stream is dead. After the others it keeps playing by itself, and
+/// reopening it would only interrupt the station.
+pub fn needs_reopen(kind: ErrorKind) -> bool {
+    !matches!(kind, ErrorKind::Xrun | ErrorKind::RealtimeDenied | ErrorKind::DeviceChanged)
+}
+
 /// Opens the default output device and starts a stream that plays the mixer.
 /// The returned `cpal::Stream` must be kept alive (and on the thread that created it,
 /// since it is not `Send` on every platform).
 pub fn open_default_output(
     controls: Arc<SharedControls>,
-    on_error: impl Fn(String) + Send + 'static,
+    on_error: impl Fn(cpal::Error) + Send + 'static,
 ) -> Result<(cpal::Stream, DeviceFormat, MixerLink), String> {
     let host = cpal::default_host();
     let device = host.default_output_device().ok_or("No audio output device found")?;
@@ -152,7 +158,7 @@ fn build_stream<T>(
     config: StreamConfig,
     mut mixer: Mixer,
     controls: Arc<SharedControls>,
-    on_error: impl Fn(String) + Send + 'static,
+    on_error: impl Fn(cpal::Error) + Send + 'static,
 ) -> Result<cpal::Stream, String>
 where
     T: SizedSample + FromSample<f32>,
@@ -208,6 +214,21 @@ where
     };
 
     device
-        .build_output_stream::<T, _, _>(config, data_callback, move |e| on_error(e.to_string()), None)
+        .build_output_stream::<T, _, _>(config, data_callback, on_error, None)
         .map_err(|e| format!("Can't open audio output: {e}"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_errors_that_end_the_stream_reopen_it() {
+        for kind in [ErrorKind::Xrun, ErrorKind::RealtimeDenied, ErrorKind::DeviceChanged] {
+            assert!(!needs_reopen(kind), "{kind:?}");
+        }
+        for kind in [ErrorKind::DeviceNotAvailable, ErrorKind::StreamInvalidated, ErrorKind::BackendError] {
+            assert!(needs_reopen(kind), "{kind:?}");
+        }
+    }
 }

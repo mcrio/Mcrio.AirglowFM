@@ -56,6 +56,13 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 - Adding or removing a favorite on the player animates the list: the row slides in or out and the
   others make room, instead of jumping. It stays still if your system is set to reduce motion.
 
+### Fixed
+
+- A station could stay silent while its song title showed, usually on the first Play after opening
+  the app, until you stopped it and played it again.
+- Low-bitrate stations (about 64 kbps and below) no longer go quiet for a few seconds shortly after
+  they start.
+
 ## [1.1.0] - 2026-12-11
 
 ### Added
