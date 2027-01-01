@@ -5,12 +5,11 @@ Tauri 2 + Rust backend, Vue 3 + TypeScript + Tailwind CSS 4 + Pinia frontend, bu
 
 ## Source of truth
 
-- **Design**: the "Glow" design canvas (https://claude.ai/artifact/XUnzw5DBZ5fAWCHEmw9tPa) is
+- **Design**: the "Glow" design canvas (kept outside the repo; ask the maintainer for it) is
   authoritative for layout, colors and type. Five screens, each in dark and light: player,
   browse/search, filters, station details, equalizer. Window is a 400 × 720 mini player.
   Station names in the mockups are example data. EQ sliders are static in the mockup but must
   be draggable in the app.
-- **Stack proposal**: https://claude.ai/artifact/4cifpo6sTESKdLZDinYgnu
 
 ## Decisions (don't revisit without asking)
 
@@ -188,7 +187,7 @@ buried behind others and the tray can't tell (clicking the taskbar takes its foc
 added while the window is open. Left-click on Windows and macOS hides the window only if it had focus
 (or lost it within 700 ms, to the tray click itself), otherwise brings it to the front;
 Linux trays (StatusNotifierItem, libayatana-appindicator) only open the menu. "Close to tray"
-(Settings) is off by default on every platform (Nikola's call: closing the window quits, so the radio
+(Settings) is off by default on every platform (a deliberate choice: closing the window quits, so the radio
 never keeps playing unseen); a choice the user saved is kept. The single-instance plugin makes a second launch show the running window, so a window
 closed to an invisible tray is never lost (under Flatpak its D-Bus name uses `FLATPAK_ID`). On
 Linux the tray image is written to the app cache folder so the host can read it from a Flatpak;
@@ -201,7 +200,7 @@ station, song, state text, logo URL, playing/paused/stopped) in MPRIS (Linux), S
 to the main window's HWND) and Now Playing (macOS), and sends Play, Pause, Toggle and Stop back as
 `media://command`; Pause stops (a live stream can't pause). A picked station that isn't playing is
 reported as paused, so the Play key resumes it. Next, previous and seeking are off. No keyboard
-shortcuts in the app (Nikola's call): media keys come only through these system controls. The MPRIS
+shortcuts in the app (a deliberate choice): media keys come only through these system controls. The MPRIS
 name is `org.mpris.MediaPlayer2.<FLATPAK_ID>` in Flatpak (owned without extra finish-args) and
 `org.mpris.MediaPlayer2.airglow_fm` elsewhere. Windows and macOS work on the main thread only.
 
