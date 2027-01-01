@@ -16,6 +16,7 @@ bar. Station names are sample data.
 ## Features
 
 - Search by name, or browse by genre, country and language
+- Add stations that aren't in the directory by their stream URL
 - Filters: sort order, codec, minimum bitrate, hide stations that are offline
 - Live song titles from the stream (ICY metadata)
 - Smooth 1-second crossfade when you switch stations

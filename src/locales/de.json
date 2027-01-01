@@ -12,7 +12,8 @@
     "reconnecting": "Verbinde erneut…",
     "addToFavorites": "Zu Favoriten hinzufügen",
     "removeFromFavorites": "Aus Favoriten entfernen",
-    "notListed": "Nicht angegeben"
+    "notListed": "Nicht angegeben",
+    "cancel": "Abbrechen"
   },
   "titleBar": {
     "minimize": "Minimieren",
@@ -126,7 +127,6 @@
     "clearTitle": "Titelverlauf löschen?",
     "clearText": "Alle gespeicherten Titel werden entfernt. Das lässt sich nicht rückgängig machen.",
     "clearConfirm": "Löschen",
-    "cancel": "Abbrechen",
     "savedHint": "Nur auf diesem Computer gespeichert. Die letzten {n} Titel bleiben erhalten.",
     "empty": "Noch keine Titel",
     "emptyHint": "Gehörte Titel erscheinen hier mit Sender und Uhrzeit. Manche Sender übermitteln keine Titel, dann wird nur der Sender aufgeführt.",
@@ -156,6 +156,28 @@
     "linkCopied": "Stream-Link kopiert.",
     "copyFailed": "Der Link konnte nicht kopiert werden: {error}",
     "openFailed": "Die Website konnte nicht geöffnet werden: {error}"
+  },
+  "customStation": {
+    "addTitle": "Sender hinzufügen",
+    "editTitle": "Sender bearbeiten",
+    "link": "Stream-Link",
+    "linkHint": "Ein direkter Stream oder eine .pls- oder .m3u-Playlist. Die Webseite eines Senders funktioniert nicht.",
+    "name": "Name",
+    "namePlaceholder": "Wird ausgefüllt, wenn der Sender ihn mitschickt",
+    "testing": "Link wird geprüft…",
+    "works": "Der Link funktioniert: {format}",
+    "invalidLink": "Gib einen Link ein, der mit http:// oder https:// beginnt",
+    "duplicate": "Dieser Link ist bereits in deinen Favoriten: {name}",
+    "nameMissing": "Gib einen Namen für den Sender ein",
+    "save": "Speichern",
+    "localHint": "Wird nur auf diesem Computer gespeichert, nicht im öffentlichen Senderverzeichnis.",
+    "addByUrl": "Sender per URL hinzufügen",
+    "browseHint": "Wenn du den Stream-Link eines Senders kennst, kannst du ihn selbst hinzufügen.",
+    "addedByYou": "Von dir hinzugefügt",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "deleteTitle": "{name} löschen?",
+    "deleteText": "Der Sender wird aus deinen Favoriten entfernt. Um ihn zurückzuholen, müsstest du den Link erneut eingeben."
   },
   "language": {
     "title": "Sprache",
@@ -223,6 +245,7 @@
     "outputStuck": "Die Audioausgabe reagiert nicht",
     "ended": "Der Sender hat den Stream beendet",
     "lost": "Die Verbindung zum Sender ist abgebrochen",
+    "webPage": "Dieser Link öffnet eine Webseite, keinen Stream",
     "unknownFormat": "Unbekanntes Stream-Format",
     "noAudio": "Der Stream enthält keinen Ton",
     "noAudioFormat": "Das Audioformat des Streams fehlt",

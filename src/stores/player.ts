@@ -82,6 +82,31 @@ export const usePlayerStore = defineStore("player", () => {
     }
   }
 
+  /** The user edited the current station: shows the new name and, if it plays, switches to the new link. */
+  async function update(s: Station) {
+    if (station.value?.stationuuid !== s.stationuuid) return;
+    const sameLink = station.value.url === s.url;
+    station.value = s;
+    void settingsFile.set("lastStation", s);
+    if (sameLink) return;
+    if (isActive.value) await play(s);
+    else state.value = "stopped";
+  }
+
+  /** The user deleted this station: if it is the current one, stops it and goes back to none. */
+  async function forget(id: string) {
+    if (station.value?.stationuuid !== id) return;
+    const wasActive = isActive.value;
+    station.value = null;
+    state.value = "stopped";
+    title.value = null;
+    codec.value = null;
+    bitrateKbps.value = null;
+    error.value = null;
+    void settingsFile.set("lastStation", null);
+    if (wasActive) await api.stop();
+  }
+
   function setVolume(v: number) {
     volume.value = Math.max(0, Math.min(100, Math.round(v)));
     if (volume.value > 0 && muted.value) setMuted(false);
@@ -131,6 +156,8 @@ export const usePlayerStore = defineStore("player", () => {
     init,
     play,
     togglePlay,
+    update,
+    forget,
     setVolume,
     setMuted,
     setNormalizeVolume,

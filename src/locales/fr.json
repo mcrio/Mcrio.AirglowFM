@@ -12,7 +12,8 @@
     "reconnecting": "Reconnexion…",
     "addToFavorites": "Ajouter aux favoris",
     "removeFromFavorites": "Retirer des favoris",
-    "notListed": "Non renseigné"
+    "notListed": "Non renseigné",
+    "cancel": "Annuler"
   },
   "titleBar": {
     "minimize": "Réduire",
@@ -126,7 +127,6 @@
     "clearTitle": "Effacer l’historique des titres ?",
     "clearText": "Tous les titres enregistrés seront supprimés. Cette action est irréversible.",
     "clearConfirm": "Effacer",
-    "cancel": "Annuler",
     "savedHint": "Enregistré uniquement sur cet ordinateur. Les {n} derniers titres sont conservés.",
     "empty": "Aucun titre pour l’instant",
     "emptyHint": "Les titres que vous écoutez s’afficheront ici avec la station et l’heure. Certaines stations n’envoient pas les titres ; seule la station est alors indiquée.",
@@ -156,6 +156,28 @@
     "linkCopied": "Lien du flux copié.",
     "copyFailed": "Impossible de copier le lien : {error}",
     "openFailed": "Impossible d’ouvrir le site web : {error}"
+  },
+  "customStation": {
+    "addTitle": "Ajouter une station",
+    "editTitle": "Modifier la station",
+    "link": "Lien du flux",
+    "linkHint": "Un flux direct ou une playlist .pls ou .m3u. La page web d’une station ne fonctionne pas.",
+    "name": "Nom",
+    "namePlaceholder": "Rempli si la station l’envoie",
+    "testing": "Test du lien…",
+    "works": "Le lien fonctionne : {format}",
+    "invalidLink": "Saisissez un lien qui commence par http:// ou https://",
+    "duplicate": "Ce lien est déjà dans vos favoris : {name}",
+    "nameMissing": "Saisissez un nom pour la station",
+    "save": "Enregistrer",
+    "localHint": "Enregistrée uniquement sur cet ordinateur, pas dans l’annuaire public des stations.",
+    "addByUrl": "Ajouter une station par URL",
+    "browseHint": "Si vous connaissez le lien du flux d’une station, vous pouvez l’ajouter vous-même.",
+    "addedByYou": "Ajoutée par vous",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "deleteTitle": "Supprimer {name} ?",
+    "deleteText": "Elle sera retirée de vos favoris. Pour la retrouver, il faudra saisir à nouveau son lien."
   },
   "language": {
     "title": "Langue",
@@ -223,6 +245,7 @@
     "outputStuck": "La sortie audio ne répond pas",
     "ended": "La station a mis fin au flux",
     "lost": "La connexion à la station a été perdue",
+    "webPage": "Ce lien ouvre une page web, pas un flux",
     "unknownFormat": "Format de flux non reconnu",
     "noAudio": "Le flux ne contient pas d’audio",
     "noAudioFormat": "Le format audio du flux est manquant",
