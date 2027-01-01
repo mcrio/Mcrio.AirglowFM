@@ -28,6 +28,8 @@ pub struct SharedControls {
     /// Volume 0.0..=1.0 as f32 bits (slider position, not gain).
     volume: AtomicU32,
     muted: AtomicBool,
+    /// The sleep timer's fade-out as a gain, f32 bits: 1 unless it is about to stop the radio.
+    sleep_fade: AtomicU32,
     /// Volume normalization (and its limiter) on.
     normalize: AtomicBool,
     eq: Mutex<EqSettings>,
@@ -41,6 +43,7 @@ impl SharedControls {
         Self {
             volume: AtomicU32::new(volume.clamp(0.0, 1.0).to_bits()),
             muted: AtomicBool::new(false),
+            sleep_fade: AtomicU32::new(1.0_f32.to_bits()),
             normalize: AtomicBool::new(false),
             eq: Mutex::new(eq.sanitized()),
             eq_version: AtomicU64::new(1),
@@ -55,6 +58,14 @@ impl SharedControls {
 
     pub fn set_muted(&self, muted: bool) {
         self.muted.store(muted, Ordering::Relaxed);
+    }
+
+    pub fn set_sleep_fade(&self, level: f32) {
+        self.sleep_fade.store(level.to_bits(), Ordering::Relaxed);
+    }
+
+    pub fn sleep_fade(&self) -> f32 {
+        f32::from_bits(self.sleep_fade.load(Ordering::Relaxed))
     }
 
     pub fn set_normalize(&self, on: bool) {
@@ -153,6 +164,9 @@ where
     let mut gain = 0.0_f32;
     // ~5 ms smoothing for volume changes, so dragging the slider doesn't crackle.
     let smoothing = 1.0 - (-1.0 / (0.005 * config.sample_rate as f32)).exp();
+    // The sleep fade arrives in 250 ms steps, so it is smoothed over about as long.
+    let mut sleep_gain = 1.0_f32;
+    let sleep_smoothing = 1.0 - (-1.0 / (0.15 * config.sample_rate as f32)).exp();
 
     let data_callback = move |data: &mut [T], _: &cpal::OutputCallbackInfo| {
         let version = controls.eq_version.load(Ordering::Acquire);
@@ -163,6 +177,7 @@ where
             eq_version = version;
         }
         let target = controls.target_gain();
+        let sleep_target = controls.sleep_fade();
 
         let normalize = controls.normalize.load(Ordering::Relaxed);
         mixer.set_normalize(normalize);
@@ -173,7 +188,9 @@ where
             let (l, r) = mixer.next_frame();
             let (l, r) = eq.process_frame(l, r);
             gain += (target - gain) * smoothing;
-            let (l, r) = limiter.process_frame(l * gain, r * gain);
+            sleep_gain += (sleep_target - sleep_gain) * sleep_smoothing;
+            let level = gain * sleep_gain;
+            let (l, r) = limiter.process_frame(l * level, r * level);
             let (l, r) = (l.clamp(-1.0, 1.0), r.clamp(-1.0, 1.0));
             match frame.len() {
                 1 => frame[0] = T::from_sample((l + r) * 0.5),

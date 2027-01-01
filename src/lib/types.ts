@@ -76,7 +76,9 @@ export type PlayerEvent =
       bitrateKbps: number | null;
       message: string | null;
     }
-  | { kind: "title"; stationId: string; title: string };
+  | { kind: "title"; stationId: string; title: string }
+  /** 0 minutes: the sleep timer has just stopped the radio. `fading`: the music is fading out. */
+  | { kind: "sleepTimer"; minutesLeft: number; fading: boolean };
 
 /** Mirrors `tray::TrayInfo`: the tray menu's contents in the UI language. */
 export interface TrayInfo {

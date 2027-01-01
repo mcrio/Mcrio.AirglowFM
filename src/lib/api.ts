@@ -25,6 +25,8 @@ export const api = {
   /** Gets the first sound from a stream or playlist link without playing it; rejects if there is none. */
   checkStream: (url: string) => invoke<StreamCheck>("check_stream", { url }),
   stop: () => invoke<void>("stop"),
+  /** Null turns the sleep timer off. `sleepTimer` player events report the minutes left. */
+  setSleepTimer: (minutes: number | null) => invoke<void>("set_sleep_timer", { minutes }),
   setVolume: (volume: number) => invoke<void>("set_volume", { volume }),
   setMuted: (muted: boolean) => invoke<void>("set_muted", { muted }),
   setNormalizeVolume: (on: boolean) => invoke<void>("set_normalize_volume", { on }),

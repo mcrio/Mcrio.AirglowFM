@@ -2,7 +2,8 @@
 //!
 //! Threads:
 //! - **control thread** (`audio-control`): owns the cpal output stream (not `Send` on all
-//!   platforms), handles play/stop commands from the UI and frees retired sources.
+//!   platforms), handles play/stop commands from the UI, runs the sleep timer and frees retired
+//!   sources.
 //! - **decoder thread** (`audio-decoder`), one per station start: network, decoding and
 //!   resampling. Stopped through a cancel flag (set when the mixer retires its source),
 //!   never joined, so a slow network read can't block the UI.
@@ -17,13 +18,14 @@ pub mod loudness;
 pub mod mixer;
 pub mod output;
 pub mod resample;
+pub mod sleep;
 pub mod source;
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
 use std::thread;
-use std::time::{Duration, SystemTime};
+use std::time::{Duration, Instant, SystemTime};
 
 use serde::Serialize;
 
@@ -31,6 +33,7 @@ use eq::EqSettings;
 use loudness::{Leveler, LoudnessMemory, StationGain};
 use mixer::{MixerMsg, Source};
 use output::{BUFFER_SECS, SharedControls};
+use sleep::SleepTimer;
 
 pub const USER_AGENT: &str = concat!("AirglowFM/", env!("AIRGLOW_VERSION"));
 
@@ -59,6 +62,10 @@ pub enum PlayerEvent {
     },
     #[serde(rename_all = "camelCase")]
     Title { station_id: String, title: String },
+    /// Sent when the sleep timer is set, whenever its minutes change and when the music starts to
+    /// fade out; 0 minutes means it has just stopped the radio.
+    #[serde(rename_all = "camelCase")]
+    SleepTimer { minutes_left: u32, fading: bool },
 }
 
 impl PlayerEvent {
@@ -102,8 +109,13 @@ impl EventSink {
 }
 
 enum Command {
-    Play { station_id: String, url: String },
+    Play {
+        station_id: String,
+        url: String,
+    },
     Stop,
+    /// Sets the sleep timer, replacing a running one, or turns it off.
+    SleepTimer(Option<Duration>),
 }
 
 /// Handle used by Tauri commands. Cheap to share; all methods return immediately.
@@ -130,6 +142,12 @@ impl Player {
 
     pub fn stop(&self) {
         let _ = self.commands.send(Command::Stop);
+    }
+
+    /// Stops the radio after this long, with a slow fade-out; `None` turns the timer off. Stopping
+    /// by hand turns it off too, switching stations doesn't.
+    pub fn set_sleep_timer(&self, after: Option<Duration>) {
+        let _ = self.commands.send(Command::SleepTimer(after));
     }
 
     pub fn set_volume(&self, volume: f32) {
@@ -206,6 +224,7 @@ fn control_loop(rx: Receiver<Command>, controls: Arc<SharedControls>, events: Ev
     let loudness = LoudnessMemory::default();
     let mut output: Option<Output> = None;
     let mut active: Option<Active> = None;
+    let mut sleep: Option<SleepTimer> = None;
     let mut last_tick = SystemTime::now();
 
     loop {
@@ -225,17 +244,35 @@ fn control_loop(rx: Receiver<Command>, controls: Arc<SharedControls>, events: Ev
         if broken {
             output = None;
         }
+        // Before the restart below, so a timer that ran out while the system slept wins over it.
+        if let Some(timer) = sleep.as_mut() {
+            let remaining = timer.remaining(Instant::now(), now);
+            controls.set_sleep_fade(sleep::fade_level(remaining));
+            let report = timer.report(remaining);
+            if remaining.is_zero() {
+                sleep = None;
+                stop(&mut output, &mut active, &events);
+            }
+            if let Some((minutes_left, fading)) = report {
+                events.emit(PlayerEvent::SleepTimer { minutes_left, fading });
+            }
+        }
         match cmd {
             Some(Command::Stop) => {
-                if let Some(out) = output.as_mut() {
-                    let _ = out.link.inbox.push(MixerMsg::Stop);
-                }
-                if let Some(a) = active.take() {
-                    a.cancel.store(true, Ordering::Relaxed);
-                    events.emit(PlayerEvent::state(&a.station_id, PlayerState::Stopped));
+                // The fade level stays where it is, so the music doesn't swell while it stops.
+                sleep = None;
+                stop(&mut output, &mut active, &events);
+            }
+            Some(Command::SleepTimer(after)) => {
+                sleep = after.map(|length| SleepTimer::new(length, Instant::now(), now));
+                if sleep.is_none() && active.is_some() {
+                    controls.set_sleep_fade(1.0);
                 }
             }
             Some(Command::Play { station_id, url }) => {
+                if sleep.is_none() {
+                    controls.set_sleep_fade(1.0);
+                }
                 events.emit(PlayerEvent::state(&station_id, PlayerState::Connecting));
                 // On failure the previous station (if any) keeps its slot; the mixer still owns it.
                 if let Some(a) = start(&mut output, &controls, &client, &events, &loudness, station_id, url, false) {
@@ -253,6 +290,17 @@ fn control_loop(rx: Receiver<Command>, controls: Arc<SharedControls>, events: Ev
                 }
             }
         }
+    }
+}
+
+/// Fades the radio out and stops its decoder.
+fn stop(output: &mut Option<Output>, active: &mut Option<Active>, events: &EventSink) {
+    if let Some(out) = output.as_mut() {
+        let _ = out.link.inbox.push(MixerMsg::Stop);
+    }
+    if let Some(a) = active.take() {
+        a.cancel.store(true, Ordering::Relaxed);
+        events.emit(PlayerEvent::state(&a.station_id, PlayerState::Stopped));
     }
 }
 
@@ -307,4 +355,30 @@ fn start(
         return None;
     }
     Some(Active { station_id, url, cancel, finished })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sleep_timer_reports_its_minutes_then_its_end_and_a_stop_cancels_it() {
+        let (tx, rx) = mpsc::channel();
+        let events = EventSink::new(move |e| {
+            if let PlayerEvent::SleepTimer { minutes_left, .. } = e {
+                let _ = tx.send(minutes_left);
+            }
+        });
+        let player = Player::new(events, 0.5, EqSettings::default());
+        let next = || rx.recv_timeout(Duration::from_secs(5)).ok();
+
+        player.set_sleep_timer(Some(Duration::from_millis(400)));
+        assert_eq!((next(), next()), (Some(1), Some(0)));
+        assert!(player.controls.sleep_fade() < 0.001, "stays faded out until the next play");
+
+        player.set_sleep_timer(Some(Duration::from_millis(600)));
+        assert_eq!(next(), Some(1));
+        player.stop();
+        assert!(rx.recv_timeout(Duration::from_secs(1)).is_err(), "cancelled");
+    }
 }
