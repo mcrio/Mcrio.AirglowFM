@@ -21,6 +21,7 @@ bar. Station names are sample data.
 - Smooth 1-second crossfade when you switch stations
 - Five-band equalizer with presets
 - Favorites and recently played, saved locally
+- Song history with copy and online search, saved locally
 - Light and dark themes that follow your system
 - Plays MP3, AAC and HE-AAC, Ogg Vorbis and FLAC streams
 - Reconnects by itself after network drops and sleep

@@ -4,6 +4,7 @@ import AboutScreen from "./screens/AboutScreen.vue";
 import BrowseScreen from "./screens/BrowseScreen.vue";
 import EqualizerScreen from "./screens/EqualizerScreen.vue";
 import FiltersScreen from "./screens/FiltersScreen.vue";
+import HistoryScreen from "./screens/HistoryScreen.vue";
 import LanguageScreen from "./screens/LanguageScreen.vue";
 import LicensesScreen from "./screens/LicensesScreen.vue";
 import PlayerScreen from "./screens/PlayerScreen.vue";
@@ -13,12 +14,13 @@ import TitleBar from "./components/TitleBar.vue";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import type { Station } from "./lib/types";
 import { useBrowseStore } from "./stores/browse";
+import { useHistoryStore } from "./stores/history";
 import { useLibraryStore } from "./stores/library";
 import { usePlayerStore } from "./stores/player";
 import { useMediaControlsStore } from "./stores/mediaControls";
 import { useTrayStore } from "./stores/tray";
 
-/** The design's five screens plus Settings, Language, About and Licenses, in a 400-wide window: a plain
+/** The design's five screens plus Song history, Settings, Language, About and Licenses, in a 400-wide window: a plain
  *  switch, no router. Browse is kept alive so its results and scroll position survive a trip to
  *  Filters or Station details. */
 type Screen =
@@ -27,6 +29,7 @@ type Screen =
   | "filters"
   | "equalizer"
   | "station"
+  | "history"
   | "settings"
   | "language"
   | "about"
@@ -44,7 +47,7 @@ const browse = useBrowseStore();
 
 onMounted(async () => {
   customTitleBar.value = !(await getCurrentWindow().isDecorated());
-  await Promise.all([library.load(), browse.load()]);
+  await Promise.all([library.load(), browse.load(), useHistoryStore().init()]);
   await player.init();
   await Promise.all([useTrayStore().init(), useMediaControlsStore().init()]);
 });
@@ -81,6 +84,7 @@ function openStation(s: Station) {
         <BrowseScreen v-if="screen === 'browse'" @navigate="navigate" @open="openStation" />
         <FiltersScreen v-else-if="screen === 'filters'" @navigate="navigate" />
         <EqualizerScreen v-else-if="screen === 'equalizer'" @navigate="navigate" />
+        <HistoryScreen v-else-if="screen === 'history'" @back="screen = 'player'" @navigate="navigate" />
         <SettingsScreen v-else-if="screen === 'settings'" @back="screen = 'player'" @navigate="navigate" />
         <LanguageScreen v-else-if="screen === 'language'" @back="screen = 'settings'" @navigate="navigate" />
         <StationScreen

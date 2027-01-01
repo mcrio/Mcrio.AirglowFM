@@ -12,7 +12,7 @@ import { useBrowseStore } from "../stores/browse";
 import { useLibraryStore } from "../stores/library";
 import { usePlayerStore } from "../stores/player";
 
-const emit = defineEmits<{ navigate: ["browse" | "equalizer" | "station" | "settings"]; open: [Station] }>();
+const emit = defineEmits<{ navigate: ["browse" | "equalizer" | "history" | "station" | "settings"]; open: [Station] }>();
 
 const player = usePlayerStore();
 const library = useLibraryStore();
@@ -57,6 +57,9 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
         @click="emit('navigate', 'equalizer')"
       >
         <AppIcon name="eq" />
+      </button>
+      <button class="icon-button" :aria-label="t('history.title')" @click="emit('navigate', 'history')">
+        <AppIcon name="history" />
       </button>
       <button class="icon-button" :aria-label="t('settings.title')" @click="emit('navigate', 'settings')">
         <AppIcon name="gear" />

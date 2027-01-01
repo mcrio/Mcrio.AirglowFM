@@ -115,6 +115,24 @@
       "classical": "Klasik"
     }
   },
+  "history": {
+    "title": "Şarkı geçmişi",
+    "now": "Şimdi",
+    "noSongInfo": "Bu istasyon şarkı bilgisi göndermiyor",
+    "copy": "Başlığı kopyala",
+    "copied": "Kopyalandı",
+    "search": "İnternette ara",
+    "clear": "Şarkı geçmişini temizle",
+    "clearTitle": "Şarkı geçmişi temizlensin mi?",
+    "clearText": "Kayıtlı tüm şarkılar kaldırılacak. Bu işlem geri alınamaz.",
+    "clearConfirm": "Temizle",
+    "cancel": "İptal",
+    "savedHint": "Yalnızca bu bilgisayarda saklanır. Son {n} şarkı tutulur.",
+    "empty": "Henüz şarkı yok",
+    "emptyHint": "Dinlediğiniz şarkılar burada istasyon ve saatle birlikte görünür. Bazı istasyonlar şarkı adı göndermez; bu durumda yalnızca istasyon listelenir.",
+    "copyFailed": "Başlık kopyalanamadı: {error}",
+    "searchFailed": "Arama açılamadı: {error}"
+  },
   "station": {
     "title": "İstasyon",
     "tags": "Etiketler",

@@ -115,6 +115,24 @@
       "classical": "Classical"
     }
   },
+  "history": {
+    "title": "Song history",
+    "now": "Now",
+    "noSongInfo": "No song info from this station",
+    "copy": "Copy title",
+    "copied": "Copied",
+    "search": "Search online",
+    "clear": "Clear song history",
+    "clearTitle": "Clear song history?",
+    "clearText": "All saved songs will be removed. You can't undo this.",
+    "clearConfirm": "Clear",
+    "cancel": "Cancel",
+    "savedHint": "Saved only on this computer. Keeps the last {n} songs.",
+    "empty": "No songs yet",
+    "emptyHint": "Songs you hear will show up here with the station and time. Some stations don't send song titles, so only the station is listed.",
+    "copyFailed": "Couldn't copy the title: {error}",
+    "searchFailed": "Couldn't open the search: {error}"
+  },
   "station": {
     "title": "Station",
     "tags": "Tags",

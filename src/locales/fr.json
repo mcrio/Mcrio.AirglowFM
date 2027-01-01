@@ -115,6 +115,24 @@
       "classical": "Classique"
     }
   },
+  "history": {
+    "title": "Historique des titres",
+    "now": "En cours",
+    "noSongInfo": "Pas d’infos sur les titres",
+    "copy": "Copier le titre",
+    "copied": "Copié",
+    "search": "Chercher en ligne",
+    "clear": "Effacer l’historique des titres",
+    "clearTitle": "Effacer l’historique des titres ?",
+    "clearText": "Tous les titres enregistrés seront supprimés. Cette action est irréversible.",
+    "clearConfirm": "Effacer",
+    "cancel": "Annuler",
+    "savedHint": "Enregistré uniquement sur cet ordinateur. Les {n} derniers titres sont conservés.",
+    "empty": "Aucun titre pour l’instant",
+    "emptyHint": "Les titres que vous écoutez s’afficheront ici avec la station et l’heure. Certaines stations n’envoient pas les titres ; seule la station est alors indiquée.",
+    "copyFailed": "Impossible de copier le titre : {error}",
+    "searchFailed": "Impossible d’ouvrir la recherche : {error}"
+  },
   "station": {
     "title": "Station",
     "tags": "Tags",

@@ -115,6 +115,24 @@
       "classical": "Klassik"
     }
   },
+  "history": {
+    "title": "Titelverlauf",
+    "now": "Jetzt",
+    "noSongInfo": "Dieser Sender sendet keine Titelinfos",
+    "copy": "Titel kopieren",
+    "copied": "Kopiert",
+    "search": "Online suchen",
+    "clear": "Titelverlauf löschen",
+    "clearTitle": "Titelverlauf löschen?",
+    "clearText": "Alle gespeicherten Titel werden entfernt. Das lässt sich nicht rückgängig machen.",
+    "clearConfirm": "Löschen",
+    "cancel": "Abbrechen",
+    "savedHint": "Nur auf diesem Computer gespeichert. Die letzten {n} Titel bleiben erhalten.",
+    "empty": "Noch keine Titel",
+    "emptyHint": "Gehörte Titel erscheinen hier mit Sender und Uhrzeit. Manche Sender übermitteln keine Titel, dann wird nur der Sender aufgeführt.",
+    "copyFailed": "Titel konnte nicht kopiert werden: {error}",
+    "searchFailed": "Suche konnte nicht geöffnet werden: {error}"
+  },
   "station": {
     "title": "Sender",
     "tags": "Tags",

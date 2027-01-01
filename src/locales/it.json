@@ -115,6 +115,24 @@
       "classical": "Classica"
     }
   },
+  "history": {
+    "title": "Cronologia brani",
+    "now": "Ora",
+    "noSongInfo": "Nessuna informazione sui brani",
+    "copy": "Copia titolo",
+    "copied": "Copiato",
+    "search": "Cerca online",
+    "clear": "Cancella la cronologia dei brani",
+    "clearTitle": "Cancellare la cronologia dei brani?",
+    "clearText": "Tutti i brani salvati verranno rimossi. L’operazione non può essere annullata.",
+    "clearConfirm": "Cancella",
+    "cancel": "Annulla",
+    "savedHint": "Salvata solo su questo computer. Conserva gli ultimi {n} brani.",
+    "empty": "Ancora nessun brano",
+    "emptyHint": "I brani che ascolti appariranno qui con la stazione e l’ora. Alcune stazioni non inviano i titoli: in quel caso è indicata solo la stazione.",
+    "copyFailed": "Impossibile copiare il titolo: {error}",
+    "searchFailed": "Impossibile aprire la ricerca: {error}"
+  },
   "station": {
     "title": "Stazione",
     "tags": "Tag",
