@@ -94,6 +94,7 @@ pub fn run() {
             commands::stop,
             commands::set_volume,
             commands::set_muted,
+            commands::set_normalize_volume,
             commands::set_equalizer,
             commands::is_buffering,
             commands::search_stations,

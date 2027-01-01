@@ -18,10 +18,14 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use rtrb::{Consumer, Producer};
 
+use super::loudness::{GainGlide, StationGain};
+
 /// How long a crossfade between two stations takes.
 pub const CROSSFADE_SECS: f32 = 1.0;
 /// Fade-out on stop, and fade-in of the first station (avoids clicks).
 pub const SHORT_FADE_SECS: f32 = 0.25;
+/// Station gains are recomputed once per this many frames (the steps are far too small to hear).
+const GAIN_BLOCK_FRAMES: u32 = 32;
 
 /// One station's decoded audio (interleaved stereo f32 at the device rate).
 pub struct Source {
@@ -35,11 +39,24 @@ pub struct Source {
     level: f32,
     target: f32,
     step: f32,
+    /// Volume normalization: the station's gain in dB, and what is applied (linear).
+    glide: GainGlide,
+    gain: f32,
 }
 
 impl Source {
-    pub fn new(consumer: Consumer<f32>, cancel: Arc<AtomicBool>) -> Self {
-        Self { consumer, cancel, started: false, ever_started: false, level: 0.0, target: 0.0, step: 0.0 }
+    pub fn new(consumer: Consumer<f32>, cancel: Arc<AtomicBool>, gain: StationGain) -> Self {
+        Self {
+            consumer,
+            cancel,
+            started: false,
+            ever_started: false,
+            level: 0.0,
+            target: 0.0,
+            step: 0.0,
+            glide: GainGlide::new(gain),
+            gain: 1.0,
+        }
     }
 
     fn fade_to(&mut self, target: f32, frames: f32) {
@@ -62,9 +79,21 @@ impl Source {
             // Start once prefilled, or play out whatever is left if the decoder is gone.
             if slots >= prefill || (self.consumer.is_abandoned() && slots >= 2) {
                 self.started = true;
+                if !self.ever_started {
+                    // The buffered audio has been measured: start at its gain.
+                    self.glide.snap();
+                }
                 self.ever_started = true;
             }
         }
+    }
+
+    /// `mix` is how much of the normalization applies, 0 (off) to 1 (on).
+    fn update_gain(&mut self, secs: f32, mix: f32) {
+        if self.started {
+            self.glide.advance(secs);
+        }
+        self.gain = 10.0_f32.powf(self.glide.db() * mix / 20.0);
     }
 
     #[inline]
@@ -82,7 +111,7 @@ impl Source {
             self.level = (self.level - self.step).max(self.target);
         }
         // Equal-power curve: at the crossfade midpoint each side is at -3 dB.
-        let w = (self.level * std::f32::consts::FRAC_PI_2).sin();
+        let w = (self.level * std::f32::consts::FRAC_PI_2).sin() * self.gain;
         (l * w, r * w)
     }
 }
@@ -100,6 +129,11 @@ pub struct Mixer {
     next: Option<Source>,
     inbox: Consumer<MixerMsg>,
     graveyard: Producer<Source>,
+    normalize: bool,
+    /// Moves to 1 or 0 when normalization is switched on or off, over a short fade.
+    normalize_mix: f32,
+    gain_block_secs: f32,
+    frames_to_gain: u32,
 }
 
 impl Mixer {
@@ -113,6 +147,10 @@ impl Mixer {
             next: None,
             inbox,
             graveyard,
+            normalize: false,
+            normalize_mix: 0.0,
+            gain_block_secs: GAIN_BLOCK_FRAMES as f32 / rate,
+            frames_to_gain: 0,
         }
     }
 
@@ -122,6 +160,19 @@ impl Mixer {
             (Some(n), _) => !n.started,
             (None, Some(c)) => !c.started && !c.finished(),
             (None, None) => false,
+        }
+    }
+
+    pub fn set_normalize(&mut self, on: bool) {
+        self.normalize = on;
+    }
+
+    fn update_gains(&mut self) {
+        let step = self.gain_block_secs / SHORT_FADE_SECS;
+        let target = if self.normalize { 1.0 } else { 0.0 };
+        self.normalize_mix += (target - self.normalize_mix).clamp(-step, step);
+        for s in [self.current.as_mut(), self.next.as_mut()].into_iter().flatten() {
+            s.update_gain(self.gain_block_secs, self.normalize_mix);
         }
     }
 
@@ -166,6 +217,11 @@ impl Mixer {
 
     #[inline]
     pub fn next_frame(&mut self) -> (f32, f32) {
+        if self.frames_to_gain == 0 {
+            self.frames_to_gain = GAIN_BLOCK_FRAMES;
+            self.update_gains();
+        }
+        self.frames_to_gain -= 1;
         let (mut l, mut r) = (0.0, 0.0);
         for s in [self.current.as_mut(), self.next.as_mut()].into_iter().flatten() {
             let (sl, sr) = s.next_frame();
@@ -225,9 +281,15 @@ mod tests {
     }
 
     fn source(capacity_frames: usize) -> (Source, Feed) {
+        source_with_gain(capacity_frames, 0.0)
+    }
+
+    fn source_with_gain(capacity_frames: usize, db: f32) -> (Source, Feed) {
         let (producer, consumer) = RingBuffer::new(capacity_frames * 2);
         let cancel = Arc::new(AtomicBool::new(false));
-        (Source::new(consumer, cancel.clone()), Feed { producer, cancel })
+        let gain = StationGain::default();
+        gain.set_db(db);
+        (Source::new(consumer, cancel.clone(), gain), Feed { producer, cancel })
     }
 
     fn fill(feed: &mut Feed, value: f32, frames: usize) {
@@ -320,6 +382,42 @@ mod tests {
         let out = render(&mut m, 500);
         assert_eq!(*out.last().unwrap(), 0.0);
         assert!(fa.cancel.load(Ordering::Relaxed));
+    }
+
+    #[test]
+    fn stations_play_at_their_own_gain_through_a_switch() {
+        let (mut m, mut tx, _dead) = mixer();
+        m.set_normalize(true);
+        // A loud station and one 12 dB quieter, each with the gain that makes it 0.25.
+        let (a, mut fa) = source_with_gain(10_000, -12.041);
+        fill(&mut fa, 1.0, 9_000);
+        let _ = tx.push(MixerMsg::Play(a));
+        let out = render(&mut m, 1_000);
+        assert!((out[999] - 0.25).abs() < 1e-3, "loud station: {}", out[999]);
+
+        let (b, mut fb) = source_with_gain(10_000, 6.021);
+        fill(&mut fb, 0.125, 9_000);
+        let _ = tx.push(MixerMsg::Play(b));
+        let fade = (RATE as f32 * CROSSFADE_SECS) as usize;
+        let out = render(&mut m, fade + 200);
+        // Equal-power fade of two equal levels: between 1 and 1.42 times the level, never a jump.
+        assert!(out.iter().all(|s| (0.245..0.36).contains(s)), "{out:?}");
+        assert!((out[fade + 150] - 0.25).abs() < 1e-3, "quiet station: {}", out[fade + 150]);
+    }
+
+    #[test]
+    fn switching_normalization_fades_between_raw_and_levelled() {
+        let (mut m, mut tx, _dead) = mixer();
+        let (a, mut fa) = source_with_gain(10_000, -12.041);
+        fill(&mut fa, 1.0, 9_000);
+        let _ = tx.push(MixerMsg::Play(a));
+        assert_eq!(render(&mut m, 1_000)[999], 1.0, "off: untouched");
+        m.set_normalize(true);
+        let out = render(&mut m, 1_000);
+        assert!(out[0] > 0.7, "no jump: {}", out[0]);
+        assert!((out[999] - 0.25).abs() < 1e-3);
+        m.set_normalize(false);
+        assert_eq!(render(&mut m, 1_000)[999], 1.0);
     }
 
     #[test]

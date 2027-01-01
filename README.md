@@ -19,6 +19,7 @@ bar. Station names are sample data.
 - Filters: sort order, codec, minimum bitrate, hide stations that are offline
 - Live song titles from the stream (ICY metadata)
 - Smooth 1-second crossfade when you switch stations
+- Volume normalization, so loud and quiet stations play at a similar level
 - Five-band equalizer with presets
 - Favorites and recently played, saved locally
 - Light and dark themes that follow your system
