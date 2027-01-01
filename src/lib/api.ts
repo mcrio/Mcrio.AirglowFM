@@ -43,6 +43,8 @@ export const api = {
   /** The "close to tray" setting the backend uses now (its platform default before the UI sets it). */
   closeToTray: () => invoke<boolean>("close_to_tray"),
   setCloseToTray: (on: boolean) => invoke<void>("set_close_to_tray", { on }),
+  /** Turns the schedule's once-a-minute tick on or off (see `onScheduleTick`). */
+  setScheduleClock: (on: boolean) => invoke<void>("set_schedule_clock", { on }),
   /** Whether the system opens the app at sign-in; null where it can't be asked (Flatpak). */
   startupEnabled: () => invoke<boolean | null>("startup_enabled"),
   /** `reason` is shown by desktops that ask the user first. */
@@ -50,6 +52,11 @@ export const api = {
   /** True once if the system opened the app at sign-in. */
   takeStartupLaunch: () => invoke<boolean>("take_startup_launch"),
 };
+
+/** A new minute started; sent only while the schedule clock is on. */
+export function onScheduleTick(handler: () => void): Promise<UnlistenFn> {
+  return listen("schedule://tick", () => handler());
+}
 
 /** Play/Stop picked in the tray menu. */
 export function onTrayTogglePlay(handler: () => void): Promise<UnlistenFn> {

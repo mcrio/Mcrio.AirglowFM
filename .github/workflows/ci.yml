@@ -43,6 +43,7 @@ jobs:
       - run: npm ci
       - run: npx vue-tsc --noEmit
       - run: npm run build
+      - run: npm test
 
       - name: Rust format
         if: runner.os == 'Linux'

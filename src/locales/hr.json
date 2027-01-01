@@ -156,9 +156,25 @@
     "startup": "Pokretanje",
     "playOnStartup": "Sviraj pri pokretanju računala",
     "playOnStartupHint": "Otvara Airglow FM nakon prijave i pušta zadnju postaju",
+    "playOnStartupScheduled": "Tjedni raspored je uključen pa svira samo u zakazano vrijeme",
     "closeToTray": "Zatvori u traku sustava",
     "closeToTrayHint": "Nastavi svirati u traci sustava kad se prozor zatvori",
     "about": "O aplikaciji Airglow FM"
+  },
+  "schedule": {
+    "title": "Tjedni raspored",
+    "on": "Uključeno",
+    "off": "Isključeno",
+    "enable": "Sviraj prema rasporedu",
+    "enableHint": "Pokreće i zaustavlja zadnju slušanu postaju u vremenima navedenima ispod",
+    "nextStart": "Sljedeće pokretanje: {time}",
+    "nextStop": "Sljedeće zaustavljanje: {time}",
+    "noStation": "Najprije odaberi postaju kako bi se imalo što reproducirati.",
+    "startTime": "{day}: vrijeme početka",
+    "stopTime": "{day}: vrijeme završetka",
+    "nextDay": "Završava sljedeći dan",
+    "everyDay": "Koristi {start}–{stop} svaki dan",
+    "whileRunning": "Raspored radi samo dok je računalo uključeno i nije u mirovanju, a Airglow FM pokrenut, u prozoru ili u traci sustava."
   },
   "tray": {
     "show": "Prikaži prozor",
