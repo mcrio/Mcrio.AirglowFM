@@ -21,8 +21,6 @@
   "player": {
     "browse": "Przeglądaj",
     "searchStations": "Szukaj stacji",
-    "equalizerOn": "Korektor (włączony)",
-    "equalizerOff": "Korektor (wyłączony)",
     "stationDetails": "Szczegóły stacji",
     "pickStation": "Wybierz stację",
     "pickStationHint": "Przeglądaj lub szukaj, aby zacząć słuchać",
@@ -101,6 +99,8 @@
   "equalizer": {
     "title": "Korektor",
     "onOff": "Włącz lub wyłącz korektor",
+    "stateOn": "Wł.",
+    "stateOff": "Wył.",
     "presets": "Ustawienia wstępne",
     "bands": "Pasma",
     "band": "Pasmo {label}",

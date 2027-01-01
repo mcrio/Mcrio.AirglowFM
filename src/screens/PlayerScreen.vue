@@ -12,7 +12,7 @@ import { useBrowseStore } from "../stores/browse";
 import { useLibraryStore } from "../stores/library";
 import { usePlayerStore } from "../stores/player";
 
-const emit = defineEmits<{ navigate: ["browse" | "equalizer" | "history" | "station" | "settings"]; open: [Station] }>();
+const emit = defineEmits<{ navigate: ["browse" | "history" | "station" | "settings"]; open: [Station] }>();
 
 const player = usePlayerStore();
 const library = useLibraryStore();
@@ -48,15 +48,6 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
       <span class="grow" />
       <button class="icon-button" :aria-label="t('player.searchStations')" @click="openSearch">
         <AppIcon name="search" />
-      </button>
-      <!-- Faint accent tint while the EQ is on, so it's noticeable without drawing the eye. -->
-      <button
-        class="icon-button"
-        :class="player.eq.enabled ? 'border-accent/30 bg-accent/15 dark:border-accent/40 dark:bg-accent/25' : ''"
-        :aria-label="player.eq.enabled ? t('player.equalizerOn') : t('player.equalizerOff')"
-        @click="emit('navigate', 'equalizer')"
-      >
-        <AppIcon name="eq" />
       </button>
       <button class="icon-button" :aria-label="t('history.title')" @click="emit('navigate', 'history')">
         <AppIcon name="history" />

@@ -31,7 +31,7 @@ Tauri 2 + Rust backend, Vue 3 + TypeScript + Tailwind CSS 4 + Pinia frontend, bu
 ```
 src/                      Vue UI
   App.vue                 screen switch (no router; 5 design screens + Song history, Settings, Language, About, Licenses; Browse kept alive)
-  screens/                one component per design screen, Song history (clock on the player), plus Settings (gear on the player: theme, schedule, language,
+  screens/                one component per design screen, Song history (clock on the player), plus Settings (gear on the player: theme, equalizer, schedule, language,
                           About), Schedule (from Settings), Language and About (from Settings) and Licenses (from About)
   components/             StationTile (logo + initials fallback), StationRow, NowPlayingBar, ToggleSwitch,
                           CategoryPicker (Browse "All countries/…" list),

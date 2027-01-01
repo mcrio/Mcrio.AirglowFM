@@ -90,7 +90,7 @@ function openStation(s: Station) {
       <KeepAlive include="BrowseScreen">
         <BrowseScreen v-if="screen === 'browse'" @navigate="navigate" @open="openStation" />
         <FiltersScreen v-else-if="screen === 'filters'" @navigate="navigate" />
-        <EqualizerScreen v-else-if="screen === 'equalizer'" @navigate="navigate" />
+        <EqualizerScreen v-else-if="screen === 'equalizer'" @back="screen = 'settings'" @navigate="navigate" />
         <HistoryScreen v-else-if="screen === 'history'" @back="screen = 'player'" @navigate="navigate" />
         <SettingsScreen v-else-if="screen === 'settings'" @back="screen = 'player'" @navigate="navigate" />
         <ScheduleScreen v-else-if="screen === 'schedule'" @back="screen = 'settings'" @navigate="navigate" />

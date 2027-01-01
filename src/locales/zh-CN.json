@@ -21,8 +21,6 @@
   "player": {
     "browse": "浏览",
     "searchStations": "搜索电台",
-    "equalizerOn": "均衡器（已开启）",
-    "equalizerOff": "均衡器（已关闭）",
     "stationDetails": "电台详情",
     "pickStation": "选择一个电台",
     "pickStationHint": "浏览或搜索，开始收听",
@@ -101,6 +99,8 @@
   "equalizer": {
     "title": "均衡器",
     "onOff": "开启或关闭均衡器",
+    "stateOn": "开",
+    "stateOff": "关",
     "presets": "预设",
     "bands": "频段",
     "band": "{label} 频段",

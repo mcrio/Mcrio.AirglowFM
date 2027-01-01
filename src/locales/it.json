@@ -21,8 +21,6 @@
   "player": {
     "browse": "Esplora",
     "searchStations": "Cerca stazioni",
-    "equalizerOn": "Equalizzatore (attivo)",
-    "equalizerOff": "Equalizzatore (disattivato)",
     "stationDetails": "Dettagli della stazione",
     "pickStation": "Scegli una stazione",
     "pickStationHint": "Esplora o cerca per iniziare ad ascoltare",
@@ -101,6 +99,8 @@
   "equalizer": {
     "title": "Equalizzatore",
     "onOff": "Attiva o disattiva l’equalizzatore",
+    "stateOn": "Attivo",
+    "stateOff": "Disattivato",
     "presets": "Preimpostazioni",
     "bands": "Bande",
     "band": "Banda {label}",

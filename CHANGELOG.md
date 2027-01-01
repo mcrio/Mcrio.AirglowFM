@@ -27,6 +27,8 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 
 ### Changed
 
+- The equalizer moved from the player's top row to Settings, under Playback, where its row says
+  whether it is on.
 - The dark theme is now the default. A theme you already picked in Settings is kept, and System
   (follow the desktop's theme) and Light are still there.
 - "Close to tray" is now off by default on every platform (it was on for Windows and macOS), so

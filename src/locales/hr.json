@@ -21,8 +21,6 @@
   "player": {
     "browse": "Istraži",
     "searchStations": "Traži postaje",
-    "equalizerOn": "Ekvilajzer (uključen)",
-    "equalizerOff": "Ekvilajzer (isključen)",
     "stationDetails": "Pojedinosti o postaji",
     "pickStation": "Odaberi postaju",
     "pickStationHint": "Istraži ili pretraži postaje i počni slušati",
@@ -101,6 +99,8 @@
   "equalizer": {
     "title": "Ekvilajzer",
     "onOff": "Uključi ili isključi ekvilajzer",
+    "stateOn": "Uključeno",
+    "stateOff": "Isključeno",
     "presets": "Predlošci",
     "bands": "Pojasevi",
     "band": "Pojas {label}",

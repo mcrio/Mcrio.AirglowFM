@@ -21,8 +21,6 @@
   "player": {
     "browse": "Göz at",
     "searchStations": "İstasyon ara",
-    "equalizerOn": "Ekolayzer (açık)",
-    "equalizerOff": "Ekolayzer (kapalı)",
     "stationDetails": "İstasyon ayrıntıları",
     "pickStation": "Bir istasyon seçin",
     "pickStationHint": "Dinlemeye başlamak için göz atın veya arayın",
@@ -101,6 +99,8 @@
   "equalizer": {
     "title": "Ekolayzer",
     "onOff": "Ekolayzeri aç veya kapat",
+    "stateOn": "Açık",
+    "stateOff": "Kapalı",
     "presets": "Hazır ayarlar",
     "bands": "Bantlar",
     "band": "{label} bandı",

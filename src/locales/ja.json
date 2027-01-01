@@ -21,8 +21,6 @@
   "player": {
     "browse": "ブラウズ",
     "searchStations": "局を検索",
-    "equalizerOn": "イコライザー（オン）",
-    "equalizerOff": "イコライザー（オフ）",
     "stationDetails": "局の詳細",
     "pickStation": "局を選んでください",
     "pickStationHint": "ブラウズか検索で聴き始めましょう",
@@ -101,6 +99,8 @@
   "equalizer": {
     "title": "イコライザー",
     "onOff": "イコライザーのオン／オフ",
+    "stateOn": "オン",
+    "stateOff": "オフ",
     "presets": "プリセット",
     "bands": "バンド",
     "band": "{label} バンド",

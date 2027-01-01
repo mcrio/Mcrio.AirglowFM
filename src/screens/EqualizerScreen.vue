@@ -8,7 +8,7 @@ import ToggleSwitch from "../components/ToggleSwitch.vue";
 import { EQ_BANDS_HZ, EQ_MAX_DB, EQ_PRESETS, type EqGains, formatHz, matchingPreset } from "../lib/eq";
 import { usePlayerStore } from "../stores/player";
 
-const emit = defineEmits<{ navigate: ["player"] }>();
+const emit = defineEmits<{ back: []; navigate: ["player"] }>();
 const player = usePlayerStore();
 const { t, locale } = useI18n();
 
@@ -29,7 +29,7 @@ function reset() {
 <template>
   <main class="flex h-full flex-col gap-4 p-5">
     <header class="flex h-11 shrink-0 items-center gap-2">
-      <button class="icon-button" :aria-label="t('common.backToPlayer')" @click="emit('navigate', 'player')">
+      <button class="icon-button" :aria-label="t('common.back')" @click="emit('back')">
         <AppIcon name="back" />
       </button>
       <h1 class="m-0 grow text-center text-[17px] font-bold">{{ t("equalizer.title") }}</h1>

@@ -21,8 +21,6 @@
   "player": {
     "browse": "Истражи",
     "searchStations": "Претражи станице",
-    "equalizerOn": "Еквилајзер (укључен)",
-    "equalizerOff": "Еквилајзер (искључен)",
     "stationDetails": "Детаљи станице",
     "pickStation": "Изабери станицу",
     "pickStationHint": "Истражи или претражи станице и почни да слушаш",
@@ -101,6 +99,8 @@
   "equalizer": {
     "title": "Еквилајзер",
     "onOff": "Укључи или искључи еквилајзер",
+    "stateOn": "Укључено",
+    "stateOff": "Искључено",
     "presets": "Шаблони",
     "bands": "Опсези",
     "band": "Опсег {label}",
