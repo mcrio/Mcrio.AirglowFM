@@ -4,13 +4,14 @@ import { i18n } from "../i18n";
 import { api, onStartupLaunch } from "../lib/api";
 import { settingsFile } from "../lib/persist";
 import { usePlayerStore } from "./player";
+import { useScheduleStore } from "./schedule";
 
 /** At sign-in the network or the sound system may not be up yet, so a failed start is tried again. */
 const RETRY_EVERY_MS = 10_000;
 const RETRY_FOR_MS = 5 * 60_000;
 
 /** "Play when the computer starts": the system opens the app at sign-in and the last station plays.
- *  Off by default. The system's own startup entry decides whether it is on (the user can also turn
+ *  Off by default. With the weekly schedule on, it plays only in the scheduled hours. The system's own startup entry decides whether it is on (the user can also turn
  *  it off there); the saved copy is for Flatpak, where the system can't be asked. */
 export const useStartupStore = defineStore("startup", () => {
   const enabled = ref(false);
@@ -29,6 +30,7 @@ export const useStartupStore = defineStore("startup", () => {
     const launched = await api.takeStartupLaunch();
     const player = usePlayerStore();
     if (!launched || !enabled.value || player.isActive || !player.station) return;
+    if (!useScheduleStore().allowsStartup()) return;
     const { stationuuid } = player.station;
     const giveUpAt = Date.now() + RETRY_FOR_MS;
     let timer: ReturnType<typeof setTimeout> | undefined;

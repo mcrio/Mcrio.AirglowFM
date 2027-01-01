@@ -8,6 +8,7 @@ mod favorites;
 mod locale;
 mod media_controls;
 mod radio_browser;
+mod schedule_clock;
 mod startup;
 mod tray;
 
@@ -55,6 +56,7 @@ pub fn run() {
             app.manage(Player::new(events, 0.6, EqSettings::default()));
             app.manage(RadioBrowser::new()?);
             app.manage(tray::TrayState::new());
+            app.manage(schedule_clock::ScheduleClock::default());
             app.manage(startup::StartupState::new());
             #[cfg(not(debug_assertions))]
             std::thread::spawn(startup::refresh);
@@ -108,6 +110,7 @@ pub fn run() {
             commands::set_media_info,
             commands::close_to_tray,
             commands::set_close_to_tray,
+            commands::set_schedule_clock,
             commands::startup_enabled,
             commands::set_startup_enabled,
             commands::take_startup_launch,

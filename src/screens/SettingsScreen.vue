@@ -9,19 +9,21 @@ import { about } from "../lib/about";
 import { errorText } from "../lib/errors";
 import { useLanguageStore } from "../stores/language";
 import { usePlayerStore } from "../stores/player";
+import { useScheduleStore } from "../stores/schedule";
 import { useStartupStore } from "../stores/startup";
 import { type ThemeMode, useThemeStore } from "../stores/theme";
 import { useTrayStore } from "../stores/tray";
 
-/** Settings, behind the gear on the player: theme (System, Light, Dark), volume normalization,
- *  Startup, "Close to tray", favorites export and import, the UI language (opens the Language screen)
- *  and About. Every choice is saved by its store. */
-const emit = defineEmits<{ back: []; navigate: ["language" | "about" | "player"] }>();
+/** Settings, behind the gear on the player: theme (System, Light, Dark), volume normalization, the
+ *  weekly schedule (opens its own screen), Startup, "Close to tray", favorites export and
+ *  import, the UI language (opens the Language screen) and About. Every choice is saved by its store. */
+const emit = defineEmits<{ back: []; navigate: ["schedule" | "language" | "about" | "player"] }>();
 
 const { t } = useI18n();
 const theme = useThemeStore();
 const language = useLanguageStore();
 const tray = useTrayStore();
+const schedule = useScheduleStore();
 const player = usePlayerStore();
 const startup = useStartupStore();
 
@@ -86,6 +88,17 @@ const THEMES: { mode: ThemeMode; icon: "monitor" | "sun" | "moon"; label: string
             @toggle="player.setNormalizeVolume(!player.normalizeVolume)"
           />
         </div>
+        <div
+          class="flex flex-col rounded-[20px] border px-4 py-1 text-[13px]"
+          :style="{ background: 'var(--ag-surface)', borderColor: 'var(--ag-surface-border)' }"
+        >
+          <button class="flex h-12 items-center gap-3 text-left text-fg" @click="emit('navigate', 'schedule')">
+            <AppIcon name="clock" :size="18" class="shrink-0 text-muted" />
+            <span class="grow truncate font-semibold">{{ t("schedule.title") }}</span>
+            <span class="shrink-0 text-muted">{{ t(schedule.schedule.enabled ? "schedule.on" : "schedule.off") }}</span>
+            <AppIcon name="chevronRight" :size="16" class="shrink-0 text-muted" />
+          </button>
+        </div>
       </section>
 
       <section class="flex shrink-0 flex-col gap-2.5" aria-labelledby="settings-startup">
@@ -99,6 +112,9 @@ const THEMES: { mode: ThemeMode; icon: "monitor" | "sun" | "moon"; label: string
           <span class="flex min-w-0 grow flex-col gap-0.5 py-2">
             <span class="font-semibold text-fg">{{ t("settings.playOnStartup") }}</span>
             <span class="text-xs text-muted">{{ t("settings.playOnStartupHint") }}</span>
+            <span v-if="startup.enabled && schedule.schedule.enabled" class="text-xs text-accent">
+              {{ t("settings.playOnStartupScheduled") }}
+            </span>
             <span v-if="startup.error" class="text-xs text-fg" role="alert">{{ errorText(startup.error) }}</span>
           </span>
           <ToggleSwitch

@@ -156,6 +156,7 @@
     "startup": "Inicialização",
     "playOnStartup": "Tocar ao ligar o computador",
     "playOnStartupHint": "Abre o Airglow FM quando você entra no sistema e toca a última estação",
+    "playOnStartupScheduled": "A programação semanal está ativada, então só toca nos horários programados",
     "closeToTray": "Fechar para a bandeja",
     "closeToTrayHint": "Continuar tocando na bandeja quando a janela for fechada",
     "exportFavorites": "Exportar favoritos",
@@ -166,6 +167,21 @@
     "favoritesExported": "Rádios exportadas: {n}.",
     "favoritesImported": "Adicionadas: {added}. Já estavam nos seus favoritos: {existing}.",
     "about": "Sobre o Airglow FM"
+  },
+  "schedule": {
+    "title": "Programação semanal",
+    "on": "Ativada",
+    "off": "Desativada",
+    "enable": "Tocar em horários programados",
+    "enableHint": "Inicia e para a última estação ouvida nos horários abaixo",
+    "nextStart": "Próximo início: {time}",
+    "nextStop": "Próxima parada: {time}",
+    "noStation": "Escolha primeiro uma estação para ter o que tocar.",
+    "startTime": "{day}: hora de início",
+    "stopTime": "{day}: hora de parada",
+    "nextDay": "Para no dia seguinte",
+    "everyDay": "Usar {start}–{stop} todos os dias",
+    "whileRunning": "A programação só funciona com o computador ligado e fora da suspensão e com o Airglow FM aberto, na janela ou na bandeja."
   },
   "tray": {
     "show": "Mostrar janela",

@@ -8,6 +8,7 @@ import LanguageScreen from "./screens/LanguageScreen.vue";
 import LicensesScreen from "./screens/LicensesScreen.vue";
 import PlayerScreen from "./screens/PlayerScreen.vue";
 import SettingsScreen from "./screens/SettingsScreen.vue";
+import ScheduleScreen from "./screens/ScheduleScreen.vue";
 import StationScreen from "./screens/StationScreen.vue";
 import TitleBar from "./components/TitleBar.vue";
 import { getCurrentWindow } from "@tauri-apps/api/window";
@@ -16,10 +17,11 @@ import { useBrowseStore } from "./stores/browse";
 import { useLibraryStore } from "./stores/library";
 import { usePlayerStore } from "./stores/player";
 import { useMediaControlsStore } from "./stores/mediaControls";
+import { useScheduleStore } from "./stores/schedule";
 import { useStartupStore } from "./stores/startup";
 import { useTrayStore } from "./stores/tray";
 
-/** The design's five screens plus Settings, Language, About and Licenses, in a 400-wide window: a plain
+/** The design's five screens plus Settings, Weekly schedule, Language, About and Licenses, in a 400-wide window: a plain
  *  switch, no router. Browse is kept alive so its results and scroll position survive a trip to
  *  Filters or Station details. */
 type Screen =
@@ -29,6 +31,7 @@ type Screen =
   | "equalizer"
   | "station"
   | "settings"
+  | "schedule"
   | "language"
   | "about"
   | "licenses";
@@ -48,6 +51,8 @@ onMounted(async () => {
   await Promise.all([library.load(), browse.load()]);
   await player.init();
   await Promise.all([useTrayStore().init(), useMediaControlsStore().init()]);
+  // The schedule first: while it is on, it decides whether a launch at startup plays.
+  await useScheduleStore().init();
   await useStartupStore().init();
 });
 
@@ -84,6 +89,7 @@ function openStation(s: Station) {
         <FiltersScreen v-else-if="screen === 'filters'" @navigate="navigate" />
         <EqualizerScreen v-else-if="screen === 'equalizer'" @navigate="navigate" />
         <SettingsScreen v-else-if="screen === 'settings'" @back="screen = 'player'" @navigate="navigate" />
+        <ScheduleScreen v-else-if="screen === 'schedule'" @back="screen = 'settings'" @navigate="navigate" />
         <LanguageScreen v-else-if="screen === 'language'" @back="screen = 'settings'" @navigate="navigate" />
         <StationScreen
           v-else-if="screen === 'station' && detail"
