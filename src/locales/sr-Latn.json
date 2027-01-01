@@ -65,6 +65,7 @@
     "stationsIn": "Stanice: {within}",
     "allStations": "Sve stanice",
     "clearPicks": "Obriši žanr, zemlju i jezik",
+    "surpriseMe": "Iznenadi me",
     "sort": "Redosled: {order}",
     "searching": "Pretraga",
     "noStations": "Nije pronađena nijedna stanica.",
@@ -95,8 +96,7 @@
       "popular": "Popularne",
       "trending": "U trendu",
       "topVoted": "Najbolje ocenjene",
-      "name": "Naziv",
-      "random": "Nasumično"
+      "name": "Naziv"
     }
   },
   "equalizer": {

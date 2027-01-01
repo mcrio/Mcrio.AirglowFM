@@ -65,6 +65,7 @@
     "stationsIn": "{within} の局",
     "allStations": "すべての局",
     "clearPicks": "ジャンル・国・言語をクリア",
+    "surpriseMe": "おまかせ再生",
     "sort": "並び順：{order}",
     "searching": "検索中",
     "noStations": "局が見つかりません。",
@@ -95,8 +96,7 @@
       "popular": "人気",
       "trending": "急上昇",
       "topVoted": "投票数順",
-      "name": "名前",
-      "random": "ランダム"
+      "name": "名前"
     }
   },
   "equalizer": {

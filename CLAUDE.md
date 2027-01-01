@@ -55,6 +55,7 @@ src/                      Vue UI
   lib/history.ts          song history rules, pure; tested by tests/history.test.mjs
   lib/customStation.ts    stations added by URL: ids, link checks, pure; tested by tests/customStation.test.mjs
   lib/schedule.ts         weekly schedule date logic, pure; tested by tests/schedule.test.mjs
+  lib/surprise.ts         "Surprise me" pick, pure; tested by tests/surprise.test.mjs
   lib/about.ts            publisher, website, support email (keep in step with the Flatpak metainfo)
   generated/licenses.json every shipped crate/npm package + license texts; from scripts/gen-licenses.mjs
   styles/main.css         Tailwind + Glow tokens (CSS variables, light in :root, dark in .dark)
@@ -216,6 +217,10 @@ most, only on the computer. Lines without letters or digits, or equal to the sta
 as songs. A station that plays 30 s without a title gets one entry with `line: null` ("No song info from
 this station"), replaced if titles arrive after all. The same line on the same station within 15 minutes,
 or in the same listen (reconnects), is logged once. "Search online" opens a Google search in the browser.
+
+Surprise me (Browse, above the list): plays a random station from the current search, picks and filters
+(`order: "random"`, 50 at a time, `lib/surprise.ts` picks one not heard from it yet). One button on purpose: no
+timer, no favorites-only switch. It replaced the "Random" sort order, so `random` stays in the API types only.
 
 Stations added by URL: a normal `Station` record with an id starting `custom-` (`isCustom`, `CUSTOM_ID_PREFIX` in
 `commands.rs`), saved only in the favorites. No clicks, votes, online check or directory lookup for them. A link

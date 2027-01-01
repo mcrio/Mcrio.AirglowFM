@@ -8,6 +8,8 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 
 ### Added
 
+- "Surprise me" on Browse plays a random station from what is selected there: the search, genre,
+  country, language and filters. With nothing selected it can be any station. Click again for another.
 - Song history: the clock button on the player lists the songs you heard by day, with the artist,
   station and time. Click a song to copy its title or search for it online. A station that sends no
   song titles gets one line saying so. The last 500 songs are saved, only on your computer, and the
@@ -35,6 +37,8 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 
 ### Changed
 
+- The "Random" sort order in Filters is gone; "Surprise me" on Browse replaces it. If you had it
+  selected, the list goes back to "Popular".
 - The dark theme is now the default. A theme you already picked in Settings is kept, and System
   (follow the desktop's theme) and Light are still there.
 - "Close to tray" is now off by default on every platform (it was on for Windows and macOS), so

@@ -65,6 +65,7 @@
     "stationsIn": "Stacje: {within}",
     "allStations": "Wszystkie stacje",
     "clearPicks": "Wyczyść gatunek, kraj i język",
+    "surpriseMe": "Zaskocz mnie",
     "sort": "Sortuj: {order}",
     "searching": "Wyszukiwanie",
     "noStations": "Nie znaleziono stacji.",
@@ -95,8 +96,7 @@
       "popular": "Popularne",
       "trending": "Zyskujące popularność",
       "topVoted": "Najwyżej oceniane",
-      "name": "Nazwa",
-      "random": "Losowo"
+      "name": "Nazwa"
     }
   },
   "equalizer": {

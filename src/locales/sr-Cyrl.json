@@ -65,6 +65,7 @@
     "stationsIn": "Станице: {within}",
     "allStations": "Све станице",
     "clearPicks": "Обриши жанр, земљу и језик",
+    "surpriseMe": "Изненади ме",
     "sort": "Редослед: {order}",
     "searching": "Претрага",
     "noStations": "Није пронађена ниједна станица.",
@@ -95,8 +96,7 @@
       "popular": "Популарне",
       "trending": "У тренду",
       "topVoted": "Најбоље оцењене",
-      "name": "Назив",
-      "random": "Насумично"
+      "name": "Назив"
     }
   },
   "equalizer": {

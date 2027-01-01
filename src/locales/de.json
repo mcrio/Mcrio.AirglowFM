@@ -65,6 +65,7 @@
     "stationsIn": "Sender: {within}",
     "allStations": "Alle Sender",
     "clearPicks": "Genre, Land und Sprache zurücksetzen",
+    "surpriseMe": "Überrasch mich",
     "sort": "Sortierung: {order}",
     "searching": "Suche läuft",
     "noStations": "Keine Sender gefunden.",
@@ -95,8 +96,7 @@
       "popular": "Beliebt",
       "trending": "Im Trend",
       "topVoted": "Bestbewertet",
-      "name": "Name",
-      "random": "Zufällig"
+      "name": "Name"
     }
   },
   "equalizer": {
