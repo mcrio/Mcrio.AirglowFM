@@ -151,6 +151,8 @@
     "light": "Hell",
     "dark": "Dunkel",
     "playback": "Wiedergabe",
+    "normalizeVolume": "Lautstärkeanpassung",
+    "normalizeVolumeHint": "Laute und leise Sender ähnlich laut abspielen",
     "closeToTray": "In den Infobereich schließen",
     "closeToTrayHint": "Beim Schließen des Fensters im Infobereich weiterspielen",
     "about": "Über Airglow FM"

@@ -151,6 +151,8 @@
     "light": "Açık",
     "dark": "Koyu",
     "playback": "Oynatma",
+    "normalizeVolume": "Ses düzeyi eşitleme",
+    "normalizeVolumeHint": "Yüksek ve kısık sesli istasyonları benzer düzeyde çal",
     "closeToTray": "Kapatınca tepsiye küçült",
     "closeToTrayHint": "Pencere kapatıldığında tepside çalmaya devam et",
     "about": "Airglow FM hakkında"

@@ -6,10 +6,13 @@
 //! - **decoder thread** (`audio-decoder`), one per station start: network, decoding and
 //!   resampling. Stopped through a cancel flag (set when the mixer retires its source),
 //!   never joined, so a slow network read can't block the UI.
-//! - **cpal callback**: mixer (crossfade between stations), EQ, volume, device output.
+//! - **cpal callback**: mixer (normalization gain, crossfade between stations), EQ, volume,
+//!   limiter, device output.
 
 pub mod decode;
 pub mod eq;
+pub mod limiter;
+pub mod loudness;
 pub mod mixer;
 pub mod output;
 pub mod resample;
@@ -24,6 +27,7 @@ use std::time::{Duration, SystemTime};
 use serde::Serialize;
 
 use eq::EqSettings;
+use loudness::{Leveler, LoudnessMemory, StationGain};
 use mixer::{MixerMsg, Source};
 use output::{BUFFER_SECS, SharedControls};
 
@@ -135,6 +139,10 @@ impl Player {
         self.controls.set_muted(muted);
     }
 
+    pub fn set_normalize(&self, on: bool) {
+        self.controls.set_normalize(on);
+    }
+
     pub fn set_eq(&self, settings: EqSettings) {
         self.controls.set_eq(settings);
     }
@@ -190,6 +198,7 @@ fn control_loop(rx: Receiver<Command>, controls: Arc<SharedControls>, events: Ev
             return;
         }
     };
+    let loudness = LoudnessMemory::default();
     let mut output: Option<Output> = None;
     let mut active: Option<Active> = None;
     let mut last_tick = SystemTime::now();
@@ -224,7 +233,7 @@ fn control_loop(rx: Receiver<Command>, controls: Arc<SharedControls>, events: Ev
             Some(Command::Play { station_id, url }) => {
                 events.emit(PlayerEvent::state(&station_id, PlayerState::Connecting));
                 // On failure the previous station (if any) keeps its slot; the mixer still owns it.
-                if let Some(a) = start(&mut output, &controls, &client, &events, station_id, url, false) {
+                if let Some(a) = start(&mut output, &controls, &client, &events, &loudness, station_id, url, false) {
                     active = Some(a);
                 }
             }
@@ -235,7 +244,7 @@ fn control_loop(rx: Receiver<Command>, controls: Arc<SharedControls>, events: Ev
                     log::info!("restarting {} ({})", a.station_id, if woke { "system woke" } else { "device error" });
                     a.cancel.store(true, Ordering::Relaxed);
                     events.emit(PlayerEvent::state(&a.station_id, PlayerState::Reconnecting));
-                    active = start(&mut output, &controls, &client, &events, a.station_id, a.url, true);
+                    active = start(&mut output, &controls, &client, &events, &loudness, a.station_id, a.url, true);
                 }
             }
         }
@@ -243,11 +252,13 @@ fn control_loop(rx: Receiver<Command>, controls: Arc<SharedControls>, events: Ev
 }
 
 /// Opens the output if needed and starts a decoder for the station. Reports failures to the UI.
+#[allow(clippy::too_many_arguments)]
 fn start(
     output: &mut Option<Output>,
     controls: &Arc<SharedControls>,
     client: &reqwest::blocking::Client,
     events: &EventSink,
+    loudness: &LoudnessMemory,
     station_id: String,
     url: String,
     resume: bool,
@@ -267,6 +278,7 @@ fn start(
     let (producer, consumer) = rtrb::RingBuffer::new(capacity);
     let cancel = Arc::new(AtomicBool::new(false));
     let finished = Arc::new(AtomicBool::new(false));
+    let gain = StationGain::default();
     let session = decode::Session {
         station_id: station_id.clone(),
         url: url.clone(),
@@ -274,6 +286,7 @@ fn start(
         producer,
         cancel: cancel.clone(),
         finished: finished.clone(),
+        leveler: Leveler::new(out.format.sample_rate, &station_id, loudness.clone(), gain.clone()),
         resume,
         client: client.clone(),
         events: events.clone(),
@@ -283,7 +296,7 @@ fn start(
         return None;
     }
     // The mixer keeps the previous station playing until this one is buffered, then crossfades.
-    if out.link.inbox.push(MixerMsg::Play(Source::new(consumer, cancel.clone()))).is_err() {
+    if out.link.inbox.push(MixerMsg::Play(Source::new(consumer, cancel.clone(), gain))).is_err() {
         cancel.store(true, Ordering::Relaxed);
         events.emit(PlayerEvent::error(&station_id, "Audio output is not responding".into()));
         return None;

@@ -151,6 +151,8 @@
     "light": "Chiaro",
     "dark": "Scuro",
     "playback": "Riproduzione",
+    "normalizeVolume": "Normalizzazione del volume",
+    "normalizeVolumeHint": "Riproduci le stazioni forti e deboli a un volume simile",
     "closeToTray": "Chiudi nell'area di notifica",
     "closeToTrayHint": "Continua a suonare nell'area di notifica quando la finestra è chiusa",
     "about": "Informazioni su Airglow FM"

@@ -11,6 +11,9 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 - Weekly schedule (Settings, Playback): starts the last station and stops it at the times you set
   for each day of the week. Off by default. It works while the app is running, in its window or in
   the tray. Opening the app during the scheduled hours starts the station.
+- Volume normalization: stations play at a similar loudness, so you don't have to reach for the
+  volume when you switch. On by default, which makes most stations a little quieter than before;
+  the switch is in Settings under Playback.
 
 ### Changed
 

@@ -151,6 +151,8 @@
     "light": "Svijetla",
     "dark": "Tamna",
     "playback": "Reprodukcija",
+    "normalizeVolume": "Ujednačavanje glasnoće",
+    "normalizeVolumeHint": "Glasne i tihe postaje sviraju podjednako glasno",
     "closeToTray": "Zatvori u traku sustava",
     "closeToTrayHint": "Nastavi svirati u traci sustava kad se prozor zatvori",
     "about": "O aplikaciji Airglow FM"
