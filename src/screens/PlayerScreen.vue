@@ -2,7 +2,7 @@
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import AppIcon from "../components/AppIcon.vue";
-import StationRow from "../components/StationRow.vue";
+import FavoritesList from "../components/FavoritesList.vue";
 import StationTile from "../components/StationTile.vue";
 import WaveBars from "../components/WaveBars.vue";
 import { errorText } from "../lib/errors";
@@ -164,76 +164,6 @@ function toggleFavorite(station: Station) {
       <h2 class="m-0 text-[17px] font-bold">{{ t("player.favorites") }}</h2>
     </div>
 
-    <TransitionGroup
-      tag="div"
-      name="favorite"
-      :css="animateFavorites"
-      class="relative -mt-1.5 flex min-h-0 grow flex-col gap-1 scroll-list"
-    >
-      <StationRow
-        v-for="s in library.favorites"
-        :key="s.stationuuid"
-        class="favorite-row"
-        :station="s"
-        :playing="player.station?.stationuuid === s.stationuuid && player.isActive"
-        @play="player.play"
-        @open="emit('open', $event)"
-      />
-      <p v-if="library.favorites.length === 0" key="empty" class="favorites-empty px-1 text-[13px] text-muted">
-        {{ t("player.favoritesEmpty") }}
-      </p>
-    </TransitionGroup>
+    <FavoritesList class="-mt-1.5 min-h-0 grow" :animate="animateFavorites" @open="emit('open', $event)" />
   </main>
 </template>
-
-<style scoped>
-/* A new favorite opens its space and then fades in; a removed one fades out as its space closes. */
-.favorite-row.favorite-enter-active,
-.favorite-row.favorite-leave-active {
-  overflow: hidden;
-  pointer-events: none;
-}
-.favorite-row.favorite-enter-active {
-  transition:
-    height 280ms cubic-bezier(0.2, 0, 0, 1),
-    margin-top 280ms cubic-bezier(0.2, 0, 0, 1),
-    opacity 220ms ease-out 80ms,
-    transform 280ms cubic-bezier(0.2, 0, 0, 1) 40ms;
-}
-.favorite-row.favorite-leave-active {
-  transition:
-    height 240ms cubic-bezier(0.2, 0, 0, 1) 60ms,
-    margin-top 240ms cubic-bezier(0.2, 0, 0, 1) 60ms,
-    opacity 160ms ease-out,
-    transform 200ms ease-in;
-}
-.favorite-row.favorite-enter-from,
-.favorite-row.favorite-leave-to {
-  height: 0;
-  /* Cancels the list's 4 px gap and the row's 1 px border, which height: 0 keeps. */
-  margin-top: -5px;
-  opacity: 0;
-  transform: translateX(-12px);
-}
-
-.favorites-empty.favorite-enter-active {
-  transition: opacity 200ms ease-out 140ms;
-}
-/* Out of the flow, so the first favorite opens in its place rather than above it. */
-.favorites-empty.favorite-leave-active {
-  position: absolute;
-  inset-inline: 0;
-  transition: opacity 100ms ease-out;
-}
-.favorites-empty.favorite-enter-from,
-.favorites-empty.favorite-leave-to {
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .favorite-row,
-  .favorites-empty {
-    transition: none !important;
-  }
-}
-</style>

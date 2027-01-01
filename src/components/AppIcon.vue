@@ -30,7 +30,8 @@ defineProps<{
     | "history"
     | "trash"
     | "monitor"
-    | "clock";
+    | "clock"
+    | "grip";
   size?: number;
   filled?: boolean;
 }>();
@@ -129,5 +130,6 @@ defineProps<{
       <circle cx="12" cy="12" r="9" />
       <path d="M12 7v5l3 2" />
     </template>
+    <path v-else-if="name === 'grip'" d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3" />
   </svg>
 </template>

@@ -24,6 +24,9 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 - Export and import favorites (Settings, Favorites): save them to a file as a backup or to move them
   to another computer. Importing adds the file's stations below the favorites you already have and
   skips the ones already there.
+- Sort your favorites: press a station in the player's list and drag it up or down. The list scrolls
+  by itself near its edges, Esc puts the station back, and the new order is saved right away. With
+  the keyboard, Alt + Up/Down moves the focused station.
 
 ### Changed
 
