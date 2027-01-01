@@ -21,7 +21,6 @@
   },
   "player": {
     "browse": "Entdecken",
-    "searchStations": "Sender suchen",
     "stationDetails": "Senderdetails",
     "pickStation": "Wähle einen Sender",
     "pickStationHint": "Entdecke oder suche Sender, um loszuhören",

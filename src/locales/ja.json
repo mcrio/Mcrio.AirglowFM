@@ -21,7 +21,6 @@
   },
   "player": {
     "browse": "ブラウズ",
-    "searchStations": "局を検索",
     "stationDetails": "局の詳細",
     "pickStation": "局を選んでください",
     "pickStationHint": "ブラウズか検索で聴き始めましょう",

@@ -21,7 +21,6 @@
   },
   "player": {
     "browse": "Обзор",
-    "searchStations": "Поиск станций",
     "stationDetails": "О станции",
     "pickStation": "Выберите станцию",
     "pickStationHint": "Найдите станцию в обзоре или через поиск",
