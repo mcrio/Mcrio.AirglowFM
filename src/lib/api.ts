@@ -43,11 +43,22 @@ export const api = {
   /** The "close to tray" setting the backend uses now (its platform default before the UI sets it). */
   closeToTray: () => invoke<boolean>("close_to_tray"),
   setCloseToTray: (on: boolean) => invoke<void>("set_close_to_tray", { on }),
+  /** Whether the system opens the app at sign-in; null where it can't be asked (Flatpak). */
+  startupEnabled: () => invoke<boolean | null>("startup_enabled"),
+  /** `reason` is shown by desktops that ask the user first. */
+  setStartupEnabled: (on: boolean, reason: string) => invoke<void>("set_startup_enabled", { on, reason }),
+  /** True once if the system opened the app at sign-in. */
+  takeStartupLaunch: () => invoke<boolean>("take_startup_launch"),
 };
 
 /** Play/Stop picked in the tray menu. */
 export function onTrayTogglePlay(handler: () => void): Promise<UnlistenFn> {
   return listen("tray://toggle-play", () => handler());
+}
+
+/** The system opened the app at sign-in while it was already running. */
+export function onStartupLaunch(handler: () => void): Promise<UnlistenFn> {
+  return listen("startup://play", () => handler());
 }
 
 /** A media key or the system media controls asked for play, pause, play/pause or stop. */

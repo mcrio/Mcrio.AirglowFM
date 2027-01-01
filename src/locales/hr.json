@@ -171,6 +171,9 @@
     "playback": "Reprodukcija",
     "normalizeVolume": "Ujednačavanje glasnoće",
     "normalizeVolumeHint": "Glasne i tihe postaje sviraju podjednako glasno",
+    "startup": "Pokretanje",
+    "playOnStartup": "Sviraj pri pokretanju računala",
+    "playOnStartupHint": "Otvara Airglow FM nakon prijave i pušta zadnju postaju",
     "closeToTray": "Zatvori u traku sustava",
     "closeToTrayHint": "Nastavi svirati u traci sustava kad se prozor zatvori",
     "about": "O aplikaciji Airglow FM"
@@ -182,6 +185,7 @@
   },
   "errors": {
     "radioBrowser": "Imenik postaja ne odgovara",
+    "startup": "Nije moguće promijeniti postavku pokretanja",
     "noStreamAddress": "Ova postaja nema adresu streama koja se može reproducirati",
     "connect": "Nije moguće spojiti se na postaju",
     "playlistRead": "Nije moguće pročitati popis za reprodukciju postaje",

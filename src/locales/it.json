@@ -171,6 +171,9 @@
     "playback": "Riproduzione",
     "normalizeVolume": "Normalizzazione del volume",
     "normalizeVolumeHint": "Riproduci le stazioni forti e deboli a un volume simile",
+    "startup": "Avvio",
+    "playOnStartup": "Riproduci all'avvio del computer",
+    "playOnStartupHint": "Apre Airglow FM quando accedi e riproduce l'ultima stazione",
     "closeToTray": "Chiudi nell'area di notifica",
     "closeToTrayHint": "Continua a suonare nell'area di notifica quando la finestra è chiusa",
     "about": "Informazioni su Airglow FM"
@@ -182,6 +185,7 @@
   },
   "errors": {
     "radioBrowser": "L’elenco delle stazioni non risponde",
+    "startup": "Impossibile modificare l'impostazione di avvio",
     "noStreamAddress": "Questa stazione non ha un indirizzo di flusso riproducibile",
     "connect": "Impossibile connettersi alla stazione",
     "playlistRead": "Impossibile leggere la playlist della stazione",

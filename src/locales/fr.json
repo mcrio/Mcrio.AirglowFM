@@ -171,6 +171,9 @@
     "playback": "Lecture",
     "normalizeVolume": "Normalisation du volume",
     "normalizeVolumeHint": "Écouter les stations fortes et faibles à un volume similaire",
+    "startup": "Démarrage",
+    "playOnStartup": "Lire au démarrage de l’ordinateur",
+    "playOnStartupHint": "Ouvre Airglow FM à l’ouverture de session et lit la dernière station",
     "closeToTray": "Fermer dans la zone de notification",
     "closeToTrayHint": "Continuer la lecture dans la zone de notification quand la fenêtre est fermée",
     "about": "À propos d’Airglow FM"
@@ -182,6 +185,7 @@
   },
   "errors": {
     "radioBrowser": "L’annuaire des stations ne répond pas",
+    "startup": "Impossible de modifier le réglage de démarrage",
     "noStreamAddress": "Cette station n’a pas d’adresse de flux lisible",
     "connect": "Impossible de se connecter à la station",
     "playlistRead": "Impossible de lire la playlist de la station",
