@@ -21,7 +21,6 @@
   },
   "player": {
     "browse": "Browse",
-    "searchStations": "Search stations",
     "stationDetails": "Station details",
     "pickStation": "Pick a station",
     "pickStationHint": "Browse or search to start listening",

@@ -14,7 +14,6 @@ import type { Station } from "../lib/types";
 import { useBrowseStore } from "../stores/browse";
 import { useLibraryStore } from "../stores/library";
 import { usePlayerStore } from "../stores/player";
-import { useSleepStore } from "../stores/sleep";
 
 const emit = defineEmits<{
   navigate: ["browse" | "history" | "station" | "settings"];
@@ -23,12 +22,11 @@ const emit = defineEmits<{
 }>();
 
 const player = usePlayerStore();
-const sleep = useSleepStore();
 const library = useLibraryStore();
 const browse = useBrowseStore();
 
-/** The magnifier opens Browse ready to type; the Browse button doesn't. */
-function openSearch() {
+/** Browse opens ready to type: it is the only way to the search. */
+function openBrowse() {
   browse.focusSearch = true;
   emit("navigate", "browse");
 }
@@ -61,13 +59,11 @@ function toggleFavorite(s: Station) {
 <template>
   <main class="flex h-full flex-col gap-4 p-5">
     <header class="flex h-11 shrink-0 items-center gap-2">
-      <button class="pill-button" @click="emit('navigate', 'browse')">
+      <button class="pill-button" @click="openBrowse">
         <AppIcon name="menu" :size="16" />{{ t("player.browse") }}
       </button>
       <span class="grow" />
-      <button class="icon-button" :aria-label="t('player.searchStations')" @click="openSearch">
-        <AppIcon name="search" />
-      </button>
+      <SleepTimer />
       <button class="icon-button" :aria-label="t('history.title')" @click="emit('navigate', 'history')">
         <AppIcon name="history" />
       </button>
@@ -94,29 +90,22 @@ function toggleFavorite(s: Station) {
           />
           <span class="flex min-w-0 grow flex-col gap-[3px]">
             <h1 class="m-0 truncate text-[22px] font-bold">{{ player.station?.name ?? t("player.pickStation") }}</h1>
-            <!-- Makes room for the sleep timer's countdown, which slides out over the end of this line. -->
-            <span
-              class="truncate text-[13px] text-muted transition-[padding] duration-250 ease-out motion-reduce:transition-none"
-              :class="sleep.minutesLeft !== null ? 'pr-6' : ''"
-            >
+            <span class="truncate text-[13px] text-muted">
               {{ player.station ? stationMeta(player.station) : t("player.pickStationHint") }}
             </span>
           </span>
         </button>
-        <!-- Heart level with the name, moon with the line below it. As tall as the logo together, so each
-             is lower than the usual 44 px. The countdown grows out of the column to the left. -->
-        <div v-if="player.station" class="relative -mr-[11px] -ml-3.5 flex w-11 shrink-0 flex-col items-end">
-          <button
-            class="flex h-[35px] w-11 items-center justify-center rounded-full pt-1.5"
-            :class="isFavorite ? 'text-favorite' : 'text-muted'"
-            :aria-label="isFavorite ? t('common.removeFromFavorites') : t('common.addToFavorites')"
-            :aria-pressed="isFavorite"
-            @click="toggleFavorite(player.station)"
-          >
-            <AppIcon name="heart" :size="22" :filled="isFavorite" />
-          </button>
-          <SleepTimer />
-        </div>
+        <!-- The negative margins line the icon up with the card's edge and give the name more room. -->
+        <button
+          v-if="player.station"
+          class="relative -mr-[11px] -ml-3.5 flex size-11 shrink-0 items-center justify-center rounded-full"
+          :class="isFavorite ? 'text-favorite' : 'text-muted'"
+          :aria-label="isFavorite ? t('common.removeFromFavorites') : t('common.addToFavorites')"
+          :aria-pressed="isFavorite"
+          @click="toggleFavorite(player.station)"
+        >
+          <AppIcon name="heart" :size="22" :filled="isFavorite" />
+        </button>
       </div>
 
       <div class="relative">

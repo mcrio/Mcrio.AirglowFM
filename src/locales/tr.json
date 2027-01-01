@@ -21,7 +21,6 @@
   },
   "player": {
     "browse": "Göz at",
-    "searchStations": "İstasyon ara",
     "stationDetails": "İstasyon ayrıntıları",
     "pickStation": "Bir istasyon seçin",
     "pickStationHint": "Dinlemeye başlamak için göz atın veya arayın",

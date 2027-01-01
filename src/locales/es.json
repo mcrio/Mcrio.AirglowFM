@@ -21,7 +21,6 @@
   },
   "player": {
     "browse": "Explorar",
-    "searchStations": "Buscar emisoras",
     "stationDetails": "Detalles de la emisora",
     "pickStation": "Elige una emisora",
     "pickStationHint": "Explora o busca para empezar a escuchar",

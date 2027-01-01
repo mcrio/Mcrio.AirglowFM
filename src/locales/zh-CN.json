@@ -21,7 +21,6 @@
   },
   "player": {
     "browse": "浏览",
-    "searchStations": "搜索电台",
     "stationDetails": "电台详情",
     "pickStation": "选择一个电台",
     "pickStationHint": "浏览或搜索，开始收听",

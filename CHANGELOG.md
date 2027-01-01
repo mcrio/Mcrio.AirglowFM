@@ -17,7 +17,7 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 - Weekly schedule (Settings, Playback): starts the last station and stops it at the times you set
   for each day of the week. Off by default. It works while the app is running, in its window or in
   the tray. Opening the app during the scheduled hours starts the station.
-- Sleep timer: the moon button next to the heart on the player stops the radio after 15, 30, 45, 60
+- Sleep timer: the moon button at the top of the player stops the radio after 15, 30, 45, 60
   or 90 minutes, fading it out over the last 30 seconds, and shows the minutes left. Stop or quitting
   the app cancels it; switching stations doesn't. With the weekly schedule on, the radio stays off
   until the next scheduled start.
@@ -40,6 +40,7 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 
 ### Changed
 
+- The search button on the player is gone: Browse now opens with the cursor in the search field.
 - The equalizer moved from the player's top row to Settings, under Playback, where its row says
   whether it is on.
 - The "Random" sort order in Filters is gone; "Surprise me" on Browse replaces it. If you had it
