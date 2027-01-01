@@ -16,6 +16,8 @@ bar. Station names are sample data.
 ## Features
 
 - Search by name, or browse by genre, country and language
+- Weekly schedule: starts and stops the radio at the times you set for each day, handy for shops,
+  offices and cafés
 - "Surprise me": play a random station from whatever you are browsing
 - Add stations that aren't in the directory by their stream URL
 - Filters: sort order, codec, minimum bitrate, hide stations that are offline
