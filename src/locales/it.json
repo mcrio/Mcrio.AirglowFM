@@ -208,6 +208,11 @@
     "favoritesImported": "Aggiunte: {added}. Già nei tuoi preferiti: {existing}.",
     "about": "Informazioni su Airglow FM"
   },
+  "sleepTimer": {
+    "title": "Timer di spegnimento",
+    "running": "Timer di spegnimento: {time}",
+    "off": "Disattivato"
+  },
   "schedule": {
     "title": "Programma settimanale",
     "on": "Attivo",

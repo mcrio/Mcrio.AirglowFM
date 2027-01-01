@@ -208,6 +208,11 @@
     "favoritesImported": "Added: {added}. Already in your favorites: {existing}.",
     "about": "About Airglow FM"
   },
+  "sleepTimer": {
+    "title": "Sleep timer",
+    "running": "Sleep timer: {time} left",
+    "off": "Off"
+  },
   "schedule": {
     "title": "Weekly schedule",
     "on": "On",

@@ -208,6 +208,11 @@
     "favoritesImported": "Ajoutées : {added}. Déjà dans vos favoris : {existing}.",
     "about": "À propos d’Airglow FM"
   },
+  "sleepTimer": {
+    "title": "Minuterie de veille",
+    "running": "Minuterie de veille : {time}",
+    "off": "Désactivée"
+  },
   "schedule": {
     "title": "Programme hebdomadaire",
     "on": "Activé",

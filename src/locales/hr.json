@@ -208,6 +208,11 @@
     "favoritesImported": "Dodano: {added}. Već u favoritima: {existing}.",
     "about": "O aplikaciji Airglow FM"
   },
+  "sleepTimer": {
+    "title": "Mjerač vremena za spavanje",
+    "running": "Mjerač vremena za spavanje: {time}",
+    "off": "Isključeno"
+  },
   "schedule": {
     "title": "Tjedni raspored",
     "on": "Uključeno",

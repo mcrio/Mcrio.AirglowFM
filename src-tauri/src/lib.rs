@@ -97,6 +97,7 @@ pub fn run() {
             commands::play_station,
             commands::check_stream,
             commands::stop,
+            commands::set_sleep_timer,
             commands::set_volume,
             commands::set_muted,
             commands::set_normalize_volume,

@@ -24,6 +24,7 @@ bar. Station names are sample data.
 - Optional volume normalization, so loud and quiet stations play at a similar level
 - Five-band equalizer with presets
 - Favorites and recently played, saved locally; export and import favorites as a file
+- Sleep timer that fades the radio out
 - Song history with copy and online search, saved locally
 - Light and dark themes that follow your system
 - Plays MP3, AAC and HE-AAC, Ogg Vorbis and FLAC streams

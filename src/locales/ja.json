@@ -208,6 +208,11 @@
     "favoritesImported": "追加：{added}、登録済み：{existing}",
     "about": "Airglow FM について"
   },
+  "sleepTimer": {
+    "title": "スリープタイマー",
+    "running": "スリープタイマー: 残り {time}",
+    "off": "オフ"
+  },
   "schedule": {
     "title": "週間スケジュール",
     "on": "オン",
