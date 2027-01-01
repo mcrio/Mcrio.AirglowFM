@@ -156,9 +156,25 @@
     "startup": "起動",
     "playOnStartup": "コンピューターの起動時に再生",
     "playOnStartupHint": "サインイン時に Airglow FM を開き、最後の放送局を再生します",
+    "playOnStartupScheduled": "週間スケジュールがオンのため、予定の時間帯にのみ再生します",
     "closeToTray": "閉じるとトレイに格納",
     "closeToTrayHint": "ウィンドウを閉じてもトレイで再生を続けます",
     "about": "Airglow FM について"
+  },
+  "schedule": {
+    "title": "週間スケジュール",
+    "on": "オン",
+    "off": "オフ",
+    "enable": "スケジュールで再生",
+    "enableHint": "最後に再生した局を下記の時刻に開始・停止します",
+    "nextStart": "次の開始: {time}",
+    "nextStop": "次の停止: {time}",
+    "noStation": "再生する局を先に選んでください。",
+    "startTime": "{day}: 開始時刻",
+    "stopTime": "{day}: 停止時刻",
+    "nextDay": "翌日に停止",
+    "everyDay": "毎日 {start}–{stop} にする",
+    "whileRunning": "スケジュールは、コンピューターがスリープしておらず、Airglow FM がウィンドウまたはトレイで動作している間だけ機能します。"
   },
   "tray": {
     "show": "ウィンドウを表示",

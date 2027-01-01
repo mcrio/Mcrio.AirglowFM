@@ -129,6 +129,12 @@ pub fn set_close_to_tray(state: State<'_, TrayState>, on: bool) {
     state.set_close_to_tray(on);
 }
 
+/// Turns the weekly schedule's once-a-minute tick on or off.
+#[tauri::command]
+pub fn set_schedule_clock(app: tauri::AppHandle, on: bool) {
+    crate::schedule_clock::set_enabled(&app, on);
+}
+
 /// Whether the system starts the app at sign-in; None where it can't be asked (Flatpak).
 #[tauri::command]
 pub async fn startup_enabled() -> Option<bool> {

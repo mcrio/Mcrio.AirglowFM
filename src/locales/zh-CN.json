@@ -156,9 +156,25 @@
     "startup": "启动",
     "playOnStartup": "电脑启动时播放",
     "playOnStartupHint": "登录时打开 Airglow FM 并播放上次的电台",
+    "playOnStartupScheduled": "每周计划已开启，因此仅在计划时段内播放",
     "closeToTray": "关闭时最小化到托盘",
     "closeToTrayHint": "关闭窗口后在托盘中继续播放",
     "about": "关于 Airglow FM"
+  },
+  "schedule": {
+    "title": "每周计划",
+    "on": "开",
+    "off": "关",
+    "enable": "按计划播放",
+    "enableHint": "在下列时间自动开始和停止上次播放的电台",
+    "nextStart": "下次开始：{time}",
+    "nextStop": "下次停止：{time}",
+    "noStation": "请先选择一个电台，这样才有内容可播放。",
+    "startTime": "{day}：开始时间",
+    "stopTime": "{day}：停止时间",
+    "nextDay": "次日停止",
+    "everyDay": "每天都用 {start}–{stop}",
+    "whileRunning": "仅当电脑未休眠且 Airglow FM 正在运行（窗口或托盘中）时，计划才会生效。"
   },
   "tray": {
     "show": "显示窗口",

@@ -25,7 +25,8 @@ defineProps<{
     | "chevronRight"
     | "list"
     | "gear"
-    | "monitor";
+    | "monitor"
+    | "clock";
   size?: number;
   filled?: boolean;
 }>();
@@ -109,6 +110,10 @@ defineProps<{
     <template v-else-if="name === 'monitor'">
       <rect x="3" y="4" width="18" height="12" rx="2" />
       <path d="M8 20h8M12 16v4" />
+    </template>
+    <template v-else-if="name === 'clock'">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
     </template>
   </svg>
 </template>

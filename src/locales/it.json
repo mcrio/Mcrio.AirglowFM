@@ -156,9 +156,25 @@
     "startup": "Avvio",
     "playOnStartup": "Riproduci all'avvio del computer",
     "playOnStartupHint": "Apre Airglow FM quando accedi e riproduce l'ultima stazione",
+    "playOnStartupScheduled": "Il programma settimanale è attivo, quindi riproduce solo negli orari previsti",
     "closeToTray": "Chiudi nell'area di notifica",
     "closeToTrayHint": "Continua a suonare nell'area di notifica quando la finestra è chiusa",
     "about": "Informazioni su Airglow FM"
+  },
+  "schedule": {
+    "title": "Programma settimanale",
+    "on": "Attivo",
+    "off": "Disattivato",
+    "enable": "Riproduci a orari programmati",
+    "enableHint": "Avvia e ferma l'ultima stazione ascoltata agli orari indicati sotto",
+    "nextStart": "Prossimo avvio: {time}",
+    "nextStop": "Prossimo arresto: {time}",
+    "noStation": "Scegli prima una stazione, così c'è qualcosa da riprodurre.",
+    "startTime": "{day}: ora di inizio",
+    "stopTime": "{day}: ora di fine",
+    "nextDay": "Si ferma il giorno dopo",
+    "everyDay": "Usa {start}–{stop} ogni giorno",
+    "whileRunning": "Il programma funziona solo se il computer non è in sospensione e Airglow FM è aperto, nella finestra o nell'area di notifica."
   },
   "tray": {
     "show": "Mostra finestra",
