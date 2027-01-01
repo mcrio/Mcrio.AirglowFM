@@ -184,8 +184,10 @@ fn open_output(controls: &Arc<SharedControls>) -> Result<Output, String> {
     let flag = broken.clone();
     let (stream, format, link) = output::open_default_output(controls.clone(), move |e| {
         log::warn!("audio output error: {e}");
-        // Device unplugged, or the system slept: the control thread opens a fresh stream.
-        flag.store(true, Ordering::Relaxed);
+        if output::needs_reopen(e.kind()) {
+            // Device unplugged, or the system slept: the control thread opens a fresh stream.
+            flag.store(true, Ordering::Relaxed);
+        }
     })?;
     Ok(Output { _stream: stream, format, link, broken })
 }
@@ -241,6 +243,9 @@ fn control_loop(rx: Receiver<Command>, controls: Arc<SharedControls>, events: Ev
             while out.link.graveyard.pop().is_ok() {}
         }
         let broken = output.as_ref().is_some_and(|o| o.broken.load(Ordering::Relaxed));
+        // Ask before closing a broken output: closing it frees the station's buffer, which ends its
+        // decoder within milliseconds, and the station would look as if it had given up by itself.
+        let running = active.as_ref().is_some_and(|a| !a.finished.load(Ordering::Relaxed));
         if broken {
             output = None;
         }
@@ -257,6 +262,9 @@ fn control_loop(rx: Receiver<Command>, controls: Arc<SharedControls>, events: Ev
                 events.emit(PlayerEvent::SleepTimer { minutes_left, fading });
             }
         }
+        // Resume a station that is still meant to be playing after sleep or a device error, unless
+        // the user just stopped it or picked another.
+        let restart = (woke || broken) && running && !matches!(cmd, Some(Command::Play { .. } | Command::Stop));
         match cmd {
             Some(Command::Stop) => {
                 // The fade level stays where it is, so the music doesn't swell while it stops.
@@ -279,16 +287,13 @@ fn control_loop(rx: Receiver<Command>, controls: Arc<SharedControls>, events: Ev
                     active = Some(a);
                 }
             }
-            None => {
-                // Resume a station that is still meant to be playing after sleep or a device error.
-                let restart = (woke || broken) && active.as_ref().is_some_and(|a| !a.finished.load(Ordering::Relaxed));
-                if restart && let Some(a) = active.take() {
-                    log::info!("restarting {} ({})", a.station_id, if woke { "system woke" } else { "device error" });
-                    a.cancel.store(true, Ordering::Relaxed);
-                    events.emit(PlayerEvent::state(&a.station_id, PlayerState::Reconnecting));
-                    active = start(&mut output, &controls, &client, &events, &loudness, a.station_id, a.url, true);
-                }
-            }
+            None => {}
+        }
+        if restart && let Some(a) = active.take() {
+            log::info!("restarting {} ({})", a.station_id, if woke { "system woke" } else { "device error" });
+            a.cancel.store(true, Ordering::Relaxed);
+            events.emit(PlayerEvent::state(&a.station_id, PlayerState::Reconnecting));
+            active = start(&mut output, &controls, &client, &events, &loudness, a.station_id, a.url, true);
         }
     }
 }

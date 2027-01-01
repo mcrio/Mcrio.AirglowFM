@@ -103,7 +103,8 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
   connection to the station"); a connection that lasted 15 s counts as recovered. HTTP reads
   time out after 12 s, so a dead connection is noticed soon after the buffer runs dry.
 - The control thread restarts the active station when the system wakes from sleep (a 250 ms
-  tick that took 8 s or more of wall-clock time) or when the output device errors. Stop
+  tick that took 8 s or more of wall-clock time) or when the output device errors
+  (not on underruns and other errors the stream survives, `output::needs_reopen`). Stop
   cancels everything; nothing reconnects after it.
 - Events to the UI: `player://event`, `{kind: "state" | "title", stationId, ...}`; states are connecting, reconnecting, playing,
   stopped, error. The UI
