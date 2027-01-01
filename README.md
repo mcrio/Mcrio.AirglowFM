@@ -23,7 +23,7 @@ bar. Station names are sample data.
 - Smooth 1-second crossfade when you switch stations
 - Optional volume normalization, so loud and quiet stations play at a similar level
 - Five-band equalizer with presets
-- Favorites and recently played, saved locally; export and import favorites as a file
+- Favorites (drag to sort) and recently played, saved locally; export and import favorites as a file
 - Sleep timer that fades the radio out
 - Song history with copy and online search, saved locally
 - Light and dark themes that follow your system

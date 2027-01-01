@@ -1,6 +1,7 @@
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 import { libraryFile } from "../lib/persist";
+import { moveItem } from "../lib/reorder";
 import type { Station } from "../lib/types";
 
 const MAX_RECENTS = 30;
@@ -26,6 +27,14 @@ export const useLibraryStore = defineStore("library", () => {
     favorites.value = isFavorite(station.stationuuid)
       ? favorites.value.filter((s) => s.stationuuid !== station.stationuuid)
       : [station, ...favorites.value];
+    void libraryFile.set("favorites", favorites.value);
+  }
+
+  /** Puts a favorite at another place in the list. */
+  function moveFavorite(id: string, to: number) {
+    const from = favorites.value.findIndex((s) => s.stationuuid === id);
+    if (from < 0 || from === to) return;
+    favorites.value = moveItem(favorites.value, from, to);
     void libraryFile.set("favorites", favorites.value);
   }
 
@@ -76,5 +85,5 @@ export const useLibraryStore = defineStore("library", () => {
     }
   }
 
-  return { favorites, recents, load, isFavorite, toggleFavorite, addFavorites, addRecent, remove, refresh };
+  return { favorites, recents, load, isFavorite, toggleFavorite, moveFavorite, addFavorites, addRecent, remove, refresh };
 });
