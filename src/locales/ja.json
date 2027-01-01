@@ -168,6 +168,9 @@
     "system": "システム",
     "light": "ライト",
     "dark": "ダーク",
+    "playback": "再生",
+    "normalizeVolume": "音量の均一化",
+    "normalizeVolumeHint": "音の大きい局も小さい局も同じくらいの音量で再生します",
     "closeToTray": "閉じるとトレイに格納",
     "closeToTrayHint": "ウィンドウを閉じてもトレイで再生を続けます",
     "about": "Airglow FM について"

@@ -12,6 +12,9 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
   station and time. Click a song to copy its title or search for it online. A station that sends no
   song titles gets one line saying so. The last 500 songs are saved, only on your computer, and the
   trash button clears them.
+- Volume normalization: stations play at a similar loudness, so you don't have to reach for the
+  volume when you switch. On by default, which makes most stations a little quieter than before;
+  the switch is in Settings under Playback.
 
 ### Changed
 

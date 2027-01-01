@@ -6,17 +6,19 @@ import ToggleSwitch from "../components/ToggleSwitch.vue";
 import { endonym } from "../i18n";
 import { about } from "../lib/about";
 import { useLanguageStore } from "../stores/language";
+import { usePlayerStore } from "../stores/player";
 import { type ThemeMode, useThemeStore } from "../stores/theme";
 import { useTrayStore } from "../stores/tray";
 
-/** Settings, behind the gear on the player: theme (System, Light, Dark), "Close to tray", the UI
- *  language (opens the Language screen) and About. Every choice is saved by its store. */
+/** Settings, behind the gear on the player: theme (System, Light, Dark), volume normalization,
+ *  "Close to tray", the UI language (opens the Language screen) and About. Every choice is saved by its store. */
 const emit = defineEmits<{ back: []; navigate: ["language" | "about" | "player"] }>();
 
 const { t } = useI18n();
 const theme = useThemeStore();
 const language = useLanguageStore();
 const tray = useTrayStore();
+const player = usePlayerStore();
 
 const THEMES: { mode: ThemeMode; icon: "monitor" | "sun" | "moon"; label: string }[] = [
   { mode: "system", icon: "monitor", label: "settings.system" },
@@ -58,6 +60,26 @@ const THEMES: { mode: ThemeMode; icon: "monitor" | "sun" | "moon"; label: string
             <AppIcon :name="o.icon" :size="18" />
             <span class="max-w-full truncate">{{ t(o.label) }}</span>
           </button>
+        </div>
+      </section>
+
+      <section class="flex shrink-0 flex-col gap-2.5" aria-labelledby="settings-playback">
+        <h2 id="settings-playback" class="m-0 text-[13px] font-semibold tracking-[0.04em] text-muted uppercase">
+          {{ t("settings.playback") }}
+        </h2>
+        <div
+          class="flex items-center gap-3 rounded-[20px] border py-1 pr-3 pl-4 text-[13px]"
+          :style="{ background: 'var(--ag-surface)', borderColor: 'var(--ag-surface-border)' }"
+        >
+          <span class="flex min-w-0 grow flex-col gap-0.5 py-2">
+            <span class="font-semibold text-fg">{{ t("settings.normalizeVolume") }}</span>
+            <span class="text-xs text-muted">{{ t("settings.normalizeVolumeHint") }}</span>
+          </span>
+          <ToggleSwitch
+            :checked="player.normalizeVolume"
+            :label="t('settings.normalizeVolume')"
+            @toggle="player.setNormalizeVolume(!player.normalizeVolume)"
+          />
         </div>
       </section>
 

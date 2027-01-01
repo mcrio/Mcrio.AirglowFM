@@ -71,8 +71,8 @@ scripts/                  gen-licenses.mjs, flatpak-sources.sh, linux-dev-deskto
 ```
 HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip (icy-metadata)
   → Symphonia probe/demux → decode (Symphonia MP3/Vorbis/FLAC, FDK for AAC)
-  → stereo f32 → rubato resample to device rate → rtrb ring buffer (one per station)
-  → cpal callback: mixer (crossfade) → EQ (5 biquads) → volume → device format
+  → stereo f32 → rubato resample to device rate → loudness measurement → rtrb ring buffer (one per station)
+  → cpal callback: mixer (normalization gain per station, crossfade) → EQ (5 biquads) → volume → limiter → device format
 ```
 
 - Threads: `audio-control` owns the cpal stream (not `Send`) and frees retired sources; one
@@ -97,6 +97,12 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
 - Events to the UI: `player://event`, `{kind: "state" | "title", stationId, ...}`; states are connecting, reconnecting, playing,
   stopped, error. The UI
   ignores events for a station it has switched away from.
+- Volume normalization (on by default, `audio/loudness.rs`): each decoder thread measures its station
+  (BS.1770 / EBU R128 gated loudness over the last 3 minutes) and publishes a gain towards -17 LUFS
+  (+10 to -15 dB, boosts limited to 1 dB per second heard); the mixer glides to it (3 dB/s down,
+  1 dB/s up). It levels stations, not the dynamics within one. Loudness per station is remembered
+  until the app quits. `audio/limiter.rs` (5 ms look-ahead, -1 dBFS) sits after the volume, so it only
+  acts when the output would really clip. Off: gain 0 dB and no limiting.
 - EQ bands: 60, 230, 910, 3600, 14000 Hz, ±12 dB, Q 0.9, applies to every station.
 
 ## Publishing
@@ -129,7 +135,7 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
   Both themes must work for every change.
 - Accessibility as in the design: real `<button>`s, `aria-label` on icon-only buttons,
   44 px touch targets.
-- Persist user data only through `lib/persist.ts`. Saved settings: theme, language, volume, muted,
+- Persist user data only through `lib/persist.ts`. Saved settings: theme, language, volume, muted, normalizeVolume,
   equalizer, filters, lastStation, recentPicks, closeToTray (settings.json); favorites, recents (library.json); songs (history.json). The store plugin
   saves 300 ms after a change and again on exit.
 

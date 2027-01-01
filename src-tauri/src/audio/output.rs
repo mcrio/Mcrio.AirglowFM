@@ -2,8 +2,8 @@
 //!
 //! One output stream stays open while the app runs. Each station's decoder thread writes
 //! interleaved **stereo f32** at the device's sample rate into its own ring buffer; the
-//! `Mixer` in the cpal callback plays one of them, or crossfades between two. The mixed
-//! signal then goes through the equalizer and volume, into whatever sample format and channel
+//! `Mixer` in the cpal callback plays one of them, or crossfades between two, each at its own
+//! normalization gain. The mixed signal then goes through the equalizer, volume and limiter, into whatever sample format and channel
 //! count the device wants.
 //! The callback never locks (it only `try_lock`s for EQ updates) and never allocates.
 
@@ -15,6 +15,7 @@ use cpal::{FromSample, SampleFormat, SizedSample, StreamConfig};
 use rtrb::{Consumer, Producer, RingBuffer};
 
 use super::eq::{EqSettings, Equalizer};
+use super::limiter::Limiter;
 use super::mixer::{Mixer, MixerMsg, Source};
 
 /// Seconds of audio buffered before playback starts (and after an underrun).
@@ -27,6 +28,8 @@ pub struct SharedControls {
     /// Volume 0.0..=1.0 as f32 bits (slider position, not gain).
     volume: AtomicU32,
     muted: AtomicBool,
+    /// Volume normalization (and its limiter) on.
+    normalize: AtomicBool,
     eq: Mutex<EqSettings>,
     eq_version: AtomicU64,
     /// True while the selected station is filling its buffer.
@@ -38,6 +41,7 @@ impl SharedControls {
         Self {
             volume: AtomicU32::new(volume.clamp(0.0, 1.0).to_bits()),
             muted: AtomicBool::new(false),
+            normalize: AtomicBool::new(true),
             eq: Mutex::new(eq.sanitized()),
             eq_version: AtomicU64::new(1),
             buffering: AtomicBool::new(false),
@@ -51,6 +55,10 @@ impl SharedControls {
 
     pub fn set_muted(&self, muted: bool) {
         self.muted.store(muted, Ordering::Relaxed);
+    }
+
+    pub fn set_normalize(&self, on: bool) {
+        self.normalize.store(on, Ordering::Relaxed);
     }
 
     pub fn set_eq(&self, settings: EqSettings) {
@@ -141,6 +149,7 @@ where
     let channels = config.channels as usize;
     let mut eq = Equalizer::new(config.sample_rate, &controls.eq());
     let mut eq_version = controls.eq_version.load(Ordering::Acquire);
+    let mut limiter = Limiter::new(config.sample_rate);
     let mut gain = 0.0_f32;
     // ~5 ms smoothing for volume changes, so dragging the slider doesn't crackle.
     let smoothing = 1.0 - (-1.0 / (0.005 * config.sample_rate as f32)).exp();
@@ -155,13 +164,17 @@ where
         }
         let target = controls.target_gain();
 
+        let normalize = controls.normalize.load(Ordering::Relaxed);
+        mixer.set_normalize(normalize);
+        limiter.set_enabled(normalize);
+
         mixer.begin_block();
         for frame in data.chunks_mut(channels) {
             let (l, r) = mixer.next_frame();
             let (l, r) = eq.process_frame(l, r);
             gain += (target - gain) * smoothing;
-            let l = (l * gain).clamp(-1.0, 1.0);
-            let r = (r * gain).clamp(-1.0, 1.0);
+            let (l, r) = limiter.process_frame(l * gain, r * gain);
+            let (l, r) = (l.clamp(-1.0, 1.0), r.clamp(-1.0, 1.0));
             match frame.len() {
                 1 => frame[0] = T::from_sample((l + r) * 0.5),
                 _ => {
