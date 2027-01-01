@@ -6,7 +6,7 @@ import { useSleepStore } from "../stores/sleep";
 import AppIcon from "./AppIcon.vue";
 
 /** The moon button on the player card and its menu. While the timer runs, the moon glows and the
- *  minutes left slide out to its left, so the moon and the heart next to it stay in place. */
+ *  minutes left slide out to its left, so the moon stays in place below the heart. */
 const CHOICES = [15, 30, 45, 60, 90];
 
 const sleep = useSleepStore();
@@ -50,7 +50,7 @@ function pick(minutes: number | null) {
   <!-- Nothing to stop while the radio is off. After an error a running timer can still be turned off. -->
   <button
     ref="button"
-    class="flex h-11 items-center rounded-full px-[7px] disabled:cursor-default disabled:opacity-40"
+    class="flex h-[29px] shrink-0 items-center rounded-full px-[13px] disabled:cursor-default disabled:opacity-40"
     :class="running ? 'text-accent' : 'text-muted'"
     :disabled="!player.isActive && !running"
     :aria-label="label"
@@ -62,7 +62,7 @@ function pick(minutes: number | null) {
         {{ number.format(sleep.minutesLeft) }}
       </span>
     </Transition>
-    <AppIcon name="moon" :size="20" :filled="running" class="moon" :class="{ glow: running, fading: sleep.fading }" />
+    <AppIcon name="moon" :size="18" :filled="running" class="moon" :class="{ glow: running, fading: sleep.fading }" />
   </button>
   <!-- A native modal: keeps focus inside, closes on Escape. The dialog itself has no padding, so a
        click that lands on it came from outside the menu. -->
