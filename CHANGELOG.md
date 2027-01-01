@@ -6,6 +6,12 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 
 ## [Unreleased]
 
+### Added
+
+- "Play when the computer starts" in Settings, off by default: Airglow FM opens when you sign in
+  and plays the last station. If the network isn't up yet, it keeps trying for five minutes.
+  Opening the app by hand never starts the radio.
+
 ### Changed
 
 - The dark theme is now the default. A theme you already picked in Settings is kept, and System

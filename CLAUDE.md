@@ -39,6 +39,7 @@ src/                      Vue UI
                           WaveBars, EqSlider, AppIcon, LanguagePicker (self-contained list, used by the Language screen)
   stores/                 Pinia: player (playback + volume + EQ), library (favorites, recents), theme,
                           browse (search, genre/country/language picks, Filters options), language,
+                          startup ("Play when the computer starts"),
                           tray (sends the tray menu's text, "Close to tray" setting),
                           mediaControls (sends what the system media controls show, handles media keys)
   i18n/index.ts           vue-i18n setup, LANGUAGES (endonyms, sorted), matchLocale (OS tags → our locale)
@@ -55,6 +56,7 @@ src-tauri/src/
   lib.rs                  app setup, plugins, managed state
   commands.rs             the whole invoke surface; keep commands thin
   tray.rs                 tray icon + menu (station, song, Play/Stop, Show window, Hide window while open, Quit), "close to tray"
+  startup/                "Play when the computer starts": login entry per system (linux.rs, windows.rs, macos.rs)
   media_controls/         system media controls + media keys: mpris.rs (Linux, zbus), windows.rs (SMTC),
                           macos.rs (Now Playing)
   audio/                  playback engine (see below)
@@ -129,7 +131,7 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
 - Accessibility as in the design: real `<button>`s, `aria-label` on icon-only buttons,
   44 px touch targets.
 - Persist user data only through `lib/persist.ts`. Saved settings: theme, language, volume, muted,
-  equalizer, filters, lastStation, recentPicks, closeToTray (settings.json); favorites, recents (library.json). The store plugin
+  equalizer, filters, lastStation, recentPicks, closeToTray, playOnStartup (settings.json); favorites, recents (library.json). The store plugin
   saves 300 ms after a change and again on exit.
 
 ## Translations
@@ -202,6 +204,14 @@ reported as paused, so the Play key resumes it. Next, previous and seeking are o
 shortcuts in the app (Nikola's call): media keys come only through these system controls. The MPRIS
 name is `org.mpris.MediaPlayer2.<FLATPAK_ID>` in Flatpak (owned without extra finish-args) and
 `org.mpris.MediaPlayer2.airglow_fm` elsewhere. Windows and macOS work on the main thread only.
+
+Play on startup: `startup/` registers the app to open at sign-in with `--autostart`; only such a launch
+plays the last station (`stores/startup.ts`, retried every 10 s for up to 5 minutes because the network
+may not be up), never one by hand. The window opens as usual. The entry is `~/.config/autostart/airglow-fm.desktop`
+(Linux), the user's `Run` key (Windows, named after the product so the NSIS uninstaller removes it) or a
+launch agent (macOS). In Flatpak the Background portal writes it (no finish-args); it can't be queried, so
+there the saved `playOnStartup` is shown, elsewhere the real entry. Release builds rewrite an existing entry
+at launch, so it follows a renamed AppImage.
 
 Linux builds need `libasound2-dev` plus the Tauri WebKitGTK packages (see README).
 Building on Windows/macOS needs a C++ toolchain for FDK AAC.

@@ -8,6 +8,7 @@ use crate::error::{AppError, AppResult};
 use crate::media_controls::{self, MediaInfo};
 use crate::radio_browser::models::{Category, SearchQuery, Station, VoteResult};
 use crate::radio_browser::{CategoryKind, RadioBrowser};
+use crate::startup::{self, StartupState};
 use crate::tray::{self, TrayInfo, TrayState};
 
 /// Starts a station: reports the click to Radio Browser (required by its usage rules), then
@@ -120,4 +121,26 @@ pub fn close_to_tray(state: State<'_, TrayState>) -> bool {
 #[tauri::command]
 pub fn set_close_to_tray(state: State<'_, TrayState>, on: bool) {
     state.set_close_to_tray(on);
+}
+
+/// Whether the system starts the app at sign-in; None where it can't be asked (Flatpak).
+#[tauri::command]
+pub async fn startup_enabled() -> Option<bool> {
+    startup::is_enabled()
+}
+
+/// Registers the app to start (and play) at sign-in, or removes it. `reason` is for desktops that
+/// ask the user first; the answer may take a while, so this waits on its own thread.
+#[tauri::command]
+pub async fn set_startup_enabled(on: bool, reason: String) -> AppResult<()> {
+    tauri::async_runtime::spawn_blocking(move || startup::set_enabled(on, &reason))
+        .await
+        .unwrap_or_else(|e| Err(e.to_string()))
+        .map_err(AppError::Startup)
+}
+
+/// True once if this launch came from the system's startup.
+#[tauri::command]
+pub fn take_startup_launch(state: State<'_, StartupState>) -> bool {
+    state.take()
 }
