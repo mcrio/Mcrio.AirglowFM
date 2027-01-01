@@ -2,9 +2,11 @@
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import AppIcon from "../components/AppIcon.vue";
+import DeleteStationDialog from "../components/DeleteStationDialog.vue";
 import FavoritesList from "../components/FavoritesList.vue";
 import StationTile from "../components/StationTile.vue";
 import WaveBars from "../components/WaveBars.vue";
+import { isCustom } from "../lib/customStation";
 import { errorText } from "../lib/errors";
 import { formatLabel, stationMeta } from "../lib/station";
 import type { Station } from "../lib/types";
@@ -12,7 +14,11 @@ import { useBrowseStore } from "../stores/browse";
 import { useLibraryStore } from "../stores/library";
 import { usePlayerStore } from "../stores/player";
 
-const emit = defineEmits<{ navigate: ["browse" | "equalizer" | "history" | "station" | "settings"]; open: [Station] }>();
+const emit = defineEmits<{
+  navigate: ["browse" | "equalizer" | "history" | "station" | "settings"];
+  open: [Station];
+  add: [];
+}>();
 
 const player = usePlayerStore();
 const library = useLibraryStore();
@@ -38,11 +44,14 @@ const volumeLabel = computed(() =>
 );
 const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid));
 
+const deleteDialog = ref<InstanceType<typeof DeleteStationDialog> | null>(null);
 /** Only the heart animates the favorites list; the saved list appears at once when the app opens. */
 const animateFavorites = ref(false);
-function toggleFavorite(station: Station) {
+/** A station added by URL exists only in the favorites, so taking its heart away deletes it: ask first. */
+function toggleFavorite(s: Station) {
   animateFavorites.value = true;
-  library.toggleFavorite(station);
+  if (isCustom(s) && isFavorite.value) deleteDialog.value?.open();
+  else library.toggleFavorite(s);
 }
 </script>
 
@@ -160,10 +169,21 @@ function toggleFavorite(station: Station) {
       </div>
     </section>
 
-    <div class="flex shrink-0 items-baseline justify-between px-1">
+    <div class="flex shrink-0 items-center justify-between px-1">
       <h2 class="m-0 text-[17px] font-bold">{{ t("player.favorites") }}</h2>
+      <!-- Just a quiet plus, centered over the play buttons below; the hit area is still 44 px. -->
+      <button
+        class="-my-2.5 -mr-1 flex size-11 shrink-0 items-center justify-center rounded-full text-muted"
+        :aria-label="t('customStation.addByUrl')"
+        :title="t('customStation.addByUrl')"
+        @click="emit('add')"
+      >
+        <AppIcon name="plus" :size="20" />
+      </button>
     </div>
 
     <FavoritesList class="-mt-1.5 min-h-0 grow" :animate="animateFavorites" @open="emit('open', $event)" />
+
+    <DeleteStationDialog v-if="player.station" ref="deleteDialog" :station="player.station" />
   </main>
 </template>

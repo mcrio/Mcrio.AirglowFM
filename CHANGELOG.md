@@ -27,6 +27,10 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 - Sort your favorites: press a station in the player's list and drag it up or down. The list scrolls
   by itself near its edges, Esc puts the station back, and the new order is saved right away. With
   the keyboard, Alt + Up/Down moves the focused station.
+- Add your own stations by URL: the + next to Favorites takes a direct stream or a .pls or .m3u
+  playlist link, tests it and fills in the station's name if it sends one. Your stations are saved in
+  your favorites, only on your computer, and can be edited or deleted from their details. Browse
+  offers the same when a search finds nothing.
 
 ### Changed
 

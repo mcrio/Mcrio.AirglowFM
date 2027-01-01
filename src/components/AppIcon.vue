@@ -31,6 +31,8 @@ defineProps<{
     | "trash"
     | "monitor"
     | "clock"
+    | "plus"
+    | "pencil"
     | "grip";
   size?: number;
   filled?: boolean;
@@ -131,5 +133,7 @@ defineProps<{
       <path d="M12 7v5l3 2" />
     </template>
     <path v-else-if="name === 'grip'" d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3" />
+    <path v-else-if="name === 'plus'" d="M12 5v14M5 12h14" />
+    <path v-else-if="name === 'pencil'" d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17zM14.5 7.5l3 3" />
   </svg>
 </template>

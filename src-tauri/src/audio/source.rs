@@ -2,36 +2,49 @@
 
 use std::io::Read;
 use std::sync::Mutex;
+use std::time::Instant;
 
 use icy_metadata::{IcyHeaders, IcyMetadataReader};
 use reqwest::blocking::{Client, Response};
-use reqwest::header::CONTENT_TYPE;
+use reqwest::header::{CONTENT_TYPE, HeaderMap};
 
 /// What we learn about a stream from its HTTP response.
 #[derive(Clone, Debug, Default)]
 pub struct StreamInfo {
     pub content_type: Option<String>,
     pub bitrate_kbps: Option<u32>,
+    /// The station's own name, if the server sends one.
+    pub name: Option<String>,
 }
 
 /// The stream body with ICY metadata blocks removed.
 /// Symphonia needs `Send + Sync`; the mutex provides `Sync` for the HTTP body.
-pub struct StreamReader(Mutex<Box<dyn Read + Send>>);
+pub struct StreamReader {
+    body: Mutex<Box<dyn Read + Send>>,
+    deadline: Option<Instant>,
+}
 
 impl Read for StreamReader {
     fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
-        self.0.get_mut().unwrap_or_else(|e| e.into_inner()).read(buf)
+        if self.deadline.is_some_and(|d| Instant::now() > d) {
+            return Err(std::io::ErrorKind::TimedOut.into());
+        }
+        self.body.get_mut().unwrap_or_else(|e| e.into_inner()).read(buf)
     }
 }
 
 /// Max playlist hops (a .pls pointing at an .m3u pointing at the stream).
 const MAX_PLAYLIST_DEPTH: usize = 3;
+/// Playlists are a few lines; this stops a "playlist" link that is really an endless stream.
+const MAX_PLAYLIST_BYTES: u64 = 256 * 1024;
 
 /// Connects to `url`, follows .pls/.m3u playlists, asks for ICY metadata and returns a reader
-/// of pure audio bytes. `on_title` is called with each new song title.
+/// of pure audio bytes, which fail once `deadline` has passed (None: read for as long as it plays).
+/// `on_title` is called with each new song title.
 pub fn open_stream(
     client: &Client,
     url: &str,
+    deadline: Option<Instant>,
     on_title: impl Fn(String) + Send + Sync + 'static,
 ) -> Result<(StreamReader, StreamInfo), String> {
     let mut url = url.to_string();
@@ -50,7 +63,12 @@ pub fn open_stream(
             .map(|s| s.split(';').next().unwrap_or("").trim().to_ascii_lowercase());
 
         if is_playlist(content_type.as_deref(), &url) {
-            let body = response.text().map_err(|e| format!("Can't read the playlist: {}", without_url(&e)))?;
+            let mut body = Vec::new();
+            response
+                .take(MAX_PLAYLIST_BYTES)
+                .read_to_end(&mut body)
+                .map_err(|e| format!("Can't read the playlist: {e}"))?;
+            let body = String::from_utf8_lossy(&body);
             if body.contains("#EXT-X-") {
                 return Err("This station uses HLS, which Airglow FM doesn't support yet".into());
             }
@@ -59,7 +77,7 @@ pub fn open_stream(
         }
 
         let icy = IcyHeaders::parse_from_headers(response.headers());
-        let info = StreamInfo { content_type, bitrate_kbps: icy.bitrate() };
+        let info = StreamInfo { content_type, bitrate_kbps: icy.bitrate(), name: station_name(response.headers()) };
         let reader = IcyMetadataReader::new(response, icy.metadata_interval(), move |meta| {
             if let Ok(meta) = meta {
                 if let Some(title) = meta.stream_title() {
@@ -70,9 +88,25 @@ pub fn open_stream(
                 }
             }
         });
-        return Ok((StreamReader(Mutex::new(Box::new(reader))), info));
+        return Ok((StreamReader { body: Mutex::new(Box::new(reader)), deadline }, info));
     }
     Err("The station's playlist points to too many other playlists".into())
+}
+
+/// The station's name from the ICY headers. Read from the raw bytes: names are often not ASCII, as
+/// UTF-8 or as Latin-1 from older servers. What servers send when nobody set a name doesn't count.
+fn station_name(headers: &HeaderMap) -> Option<String> {
+    const PLACEHOLDERS: &[&str] =
+        &["no name", "unspecified name", "default stream", "my station name", "this is my server name", "stream name"];
+    const MAX_CHARS: usize = 120;
+    let raw = headers.get("icy-name").or_else(|| headers.get("ice-name"))?.as_bytes();
+    let text = match std::str::from_utf8(raw) {
+        Ok(text) => text.to_string(),
+        Err(_) => raw.iter().map(|&b| b as char).collect(),
+    };
+    let name = text.split_whitespace().collect::<Vec<_>>().join(" ");
+    let real = name.chars().any(char::is_alphanumeric) && !PLACEHOLDERS.contains(&name.to_lowercase().as_str());
+    real.then(|| name.chars().take(MAX_CHARS).collect())
 }
 
 /// Error text without the request URL (reqwest includes it, and it's long and noisy in the UI).
@@ -154,6 +188,21 @@ mod tests {
         assert!(is_playlist(None, "http://x/listen.pls?sid=1"));
         assert!(!is_playlist(Some("audio/mpeg"), "http://x/listen.m3u"));
         assert!(!is_playlist(None, "http://x/stream"));
+    }
+
+    #[test]
+    fn reads_the_station_name() {
+        let name = |bytes: &[u8]| {
+            let mut headers = HeaderMap::new();
+            headers.insert("icy-name", reqwest::header::HeaderValue::from_bytes(bytes).unwrap());
+            station_name(&headers)
+        };
+        assert_eq!(name("  Radio  Čačak ".as_bytes()).as_deref(), Some("Radio Čačak"));
+        assert_eq!(name(b"Caf\xe9 del Mar").as_deref(), Some("Café del Mar"));
+        for nothing in ["", " - ", "no name", "Unspecified name"] {
+            assert_eq!(name(nothing.as_bytes()), None);
+        }
+        assert_eq!(station_name(&HeaderMap::new()), None);
     }
 
     #[test]
