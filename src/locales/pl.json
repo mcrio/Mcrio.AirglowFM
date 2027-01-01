@@ -153,6 +153,9 @@
     "playback": "Odtwarzanie",
     "normalizeVolume": "Normalizacja głośności",
     "normalizeVolumeHint": "Odtwarzaj głośne i ciche stacje z podobną głośnością",
+    "startup": "Uruchamianie",
+    "playOnStartup": "Odtwarzaj po uruchomieniu komputera",
+    "playOnStartupHint": "Otwiera Airglow FM po zalogowaniu i odtwarza ostatnią stację",
     "closeToTray": "Zamykaj do zasobnika",
     "closeToTrayHint": "Graj dalej w zasobniku po zamknięciu okna",
     "about": "O aplikacji Airglow FM"
@@ -164,6 +167,7 @@
   },
   "errors": {
     "radioBrowser": "Katalog stacji nie odpowiada",
+    "startup": "Nie można zmienić ustawienia uruchamiania",
     "noStreamAddress": "Ta stacja nie ma adresu strumienia, który da się odtworzyć",
     "connect": "Nie można połączyć się ze stacją",
     "playlistRead": "Nie można odczytać playlisty stacji",

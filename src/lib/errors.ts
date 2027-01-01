@@ -10,6 +10,7 @@ type ErrorKey = keyof MessageSchema["errors"];
 
 const PATTERNS: [string, ErrorKey][] = [
   ["Radio Browser request failed", "radioBrowser"],
+  ["Can't change the startup setting", "startup"],
   ["This station has no playable stream address", "noStreamAddress"],
   ["Can't connect to the station", "connect"],
   ["Can't read the playlist", "playlistRead"],
