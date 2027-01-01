@@ -64,6 +64,7 @@
     "stationsIn": "Станции: {within}",
     "allStations": "Все станции",
     "clearPicks": "Сбросить жанр, страну и язык",
+    "surpriseMe": "Удивите меня",
     "sort": "{order}",
     "searching": "Поиск",
     "noStations": "Станции не найдены.",
@@ -94,8 +95,7 @@
       "popular": "Популярные",
       "trending": "В тренде",
       "topVoted": "Лучшие по голосам",
-      "name": "Название",
-      "random": "Случайно"
+      "name": "Название"
     }
   },
   "equalizer": {

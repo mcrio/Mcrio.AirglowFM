@@ -64,6 +64,7 @@
     "stationsIn": "电台：{within}",
     "allStations": "全部电台",
     "clearPicks": "清除类型、国家/地区和语言",
+    "surpriseMe": "随便听听",
     "sort": "排序：{order}",
     "searching": "正在搜索",
     "noStations": "未找到电台。",
@@ -94,8 +95,7 @@
       "popular": "热门",
       "trending": "上升最快",
       "topVoted": "得票最多",
-      "name": "名称",
-      "random": "随机"
+      "name": "名称"
     }
   },
   "equalizer": {

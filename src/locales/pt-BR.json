@@ -64,6 +64,7 @@
     "stationsIn": "Rádios: {within}",
     "allStations": "Todas as rádios",
     "clearPicks": "Limpar gênero, país e idioma",
+    "surpriseMe": "Surpreenda-me",
     "sort": "Ordem: {order}",
     "searching": "Buscando",
     "noStations": "Nenhuma rádio encontrada.",
@@ -94,8 +95,7 @@
       "popular": "Populares",
       "trending": "Em alta",
       "topVoted": "Mais votadas",
-      "name": "Nome",
-      "random": "Aleatório"
+      "name": "Nome"
     }
   },
   "equalizer": {

@@ -64,6 +64,7 @@
     "stationsIn": "{within} stations",
     "allStations": "All stations",
     "clearPicks": "Clear genre, country and language",
+    "surpriseMe": "Surprise me",
     "sort": "Sort: {order}",
     "searching": "Searching",
     "noStations": "No stations found.",
@@ -94,8 +95,7 @@
       "popular": "Popular",
       "trending": "Trending",
       "topVoted": "Top voted",
-      "name": "Name",
-      "random": "Random"
+      "name": "Name"
     }
   },
   "equalizer": {

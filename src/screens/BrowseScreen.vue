@@ -9,6 +9,7 @@ import { api } from "../lib/api";
 import { useDragScroll } from "../lib/dragScroll";
 import { errorText } from "../lib/errors";
 import { countryName, languageName } from "../lib/names";
+import { pickSurprise } from "../lib/surprise";
 import { type SystemPlace, systemPlace } from "../lib/systemLocale";
 import type { Category, Station } from "../lib/types";
 import { type CategoryEntry, type CategoryTab, type Pick, useBrowseStore } from "../stores/browse";
@@ -216,6 +217,7 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 watch(
   () => browse.searchQuery,
   () => {
+    surpriseError.value = null;
     clearTimeout(timer);
     timer = setTimeout(() => void search(), 300);
   },
@@ -238,8 +240,39 @@ function searchNow() {
 const chipScroll = useDragScroll();
 
 // Stay on Browse so the user can sample several stations in a row.
+let plays = 0;
 function play(s: Station) {
+  plays++;
   void player.play(s);
+}
+
+/** "Surprise me": plays a random station from the current search, picks and filters. */
+const surprising = ref(false);
+const surpriseError = ref<string | null>(null);
+const surprised = new Set<string>();
+async function surprise() {
+  if (surprising.value) return;
+  surprising.value = true;
+  surpriseError.value = null;
+  const before = player.station?.stationuuid ?? null;
+  const playsBefore = plays;
+  try {
+    const page = await api.searchStations({ ...browse.searchQuery, order: "random", limit: PAGE });
+    // The user started a station meanwhile: theirs wins.
+    if (plays !== playsBefore || (player.station?.stationuuid ?? null) !== before) return;
+    const pick = pickSurprise(page, before, surprised);
+    if (!pick) {
+      surpriseError.value = t("browse.noStations");
+      return;
+    }
+    surprised.add(pick.stationuuid);
+    // The only match may be the station that is already playing.
+    if (pick.stationuuid !== before || !player.isActive) play(pick);
+  } catch (e) {
+    surpriseError.value = errorText(e);
+  } finally {
+    surprising.value = false;
+  }
 }
 
 onMounted(() => {
@@ -345,6 +378,17 @@ onActivated(() => {
         {{ c.text }}
       </button>
     </div>
+
+    <button
+      class="pill-button shrink-0 justify-center font-semibold disabled:opacity-50"
+      :disabled="!loading && !error && results.length === 0"
+      :aria-busy="surprising"
+      @click="surprise"
+    >
+      <AppIcon name="dice" :size="16" class="shrink-0 text-accent" />
+      {{ t("browse.surpriseMe") }}
+    </button>
+    <p v-if="surpriseError" class="m-0 shrink-0 px-1 text-[13px] text-favorite" role="alert">{{ surpriseError }}</p>
 
     <div class="flex h-6 shrink-0 items-center justify-between gap-2 px-1">
       <h2 class="m-0 flex min-w-0 items-center gap-1 text-[15px] font-bold">
