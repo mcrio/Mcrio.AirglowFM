@@ -22,8 +22,6 @@
   "player": {
     "browse": "Istraži",
     "searchStations": "Pretraži stanice",
-    "equalizerOn": "Ekvilajzer (uključen)",
-    "equalizerOff": "Ekvilajzer (isključen)",
     "stationDetails": "Detalji stanice",
     "pickStation": "Izaberi stanicu",
     "pickStationHint": "Istraži ili pretraži stanice i počni da slušaš",
@@ -102,6 +100,8 @@
   "equalizer": {
     "title": "Ekvilajzer",
     "onOff": "Uključi ili isključi ekvilajzer",
+    "stateOn": "Uključeno",
+    "stateOff": "Isključeno",
     "presets": "Šabloni",
     "bands": "Opsezi",
     "band": "Opseg {label}",

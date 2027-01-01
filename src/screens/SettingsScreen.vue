@@ -15,9 +15,9 @@ import { type ThemeMode, useThemeStore } from "../stores/theme";
 import { useTrayStore } from "../stores/tray";
 
 /** Settings, behind the gear on the player: theme (System, Light, Dark), volume normalization, the
- *  weekly schedule (opens its own screen), Startup, "Close to tray", favorites export and
+ *  equalizer and the weekly schedule (each opens its own screen), Startup, "Close to tray", favorites export and
  *  import, the UI language (opens the Language screen) and About. Every choice is saved by its store. */
-const emit = defineEmits<{ back: []; navigate: ["schedule" | "language" | "about" | "player"] }>();
+const emit = defineEmits<{ back: []; navigate: ["equalizer" | "schedule" | "language" | "about" | "player"] }>();
 
 const { t } = useI18n();
 const theme = useThemeStore();
@@ -92,6 +92,15 @@ const THEMES: { mode: ThemeMode; icon: "monitor" | "sun" | "moon"; label: string
           class="flex flex-col rounded-[20px] border px-4 py-1 text-[13px]"
           :style="{ background: 'var(--ag-surface)', borderColor: 'var(--ag-surface-border)' }"
         >
+          <button
+            class="flex h-12 items-center gap-3 border-b border-divider text-left text-fg"
+            @click="emit('navigate', 'equalizer')"
+          >
+            <AppIcon name="eq" :size="18" class="shrink-0 text-muted" />
+            <span class="grow truncate font-semibold">{{ t("equalizer.title") }}</span>
+            <span class="shrink-0 text-muted">{{ t(player.eq.enabled ? "equalizer.stateOn" : "equalizer.stateOff") }}</span>
+            <AppIcon name="chevronRight" :size="16" class="shrink-0 text-muted" />
+          </button>
           <button class="flex h-12 items-center gap-3 text-left text-fg" @click="emit('navigate', 'schedule')">
             <AppIcon name="clock" :size="18" class="shrink-0 text-muted" />
             <span class="grow truncate font-semibold">{{ t("schedule.title") }}</span>

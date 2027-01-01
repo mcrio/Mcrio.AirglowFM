@@ -22,8 +22,6 @@
   "player": {
     "browse": "Browse",
     "searchStations": "Search stations",
-    "equalizerOn": "Equalizer (on)",
-    "equalizerOff": "Equalizer (off)",
     "stationDetails": "Station details",
     "pickStation": "Pick a station",
     "pickStationHint": "Browse or search to start listening",
@@ -102,6 +100,8 @@
   "equalizer": {
     "title": "Equalizer",
     "onOff": "Equalizer on or off",
+    "stateOn": "On",
+    "stateOff": "Off",
     "presets": "Presets",
     "bands": "Bands",
     "band": "{label} band",

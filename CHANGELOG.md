@@ -40,6 +40,8 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 
 ### Changed
 
+- The equalizer moved from the player's top row to Settings, under Playback, where its row says
+  whether it is on.
 - The "Random" sort order in Filters is gone; "Surprise me" on Browse replaces it. If you had it
   selected, the list goes back to "Popular".
 - The dark theme is now the default. A theme you already picked in Settings is kept, and System

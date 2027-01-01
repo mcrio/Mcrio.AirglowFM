@@ -22,8 +22,6 @@
   "player": {
     "browse": "Обзор",
     "searchStations": "Поиск станций",
-    "equalizerOn": "Эквалайзер (вкл.)",
-    "equalizerOff": "Эквалайзер (выкл.)",
     "stationDetails": "О станции",
     "pickStation": "Выберите станцию",
     "pickStationHint": "Найдите станцию в обзоре или через поиск",
@@ -102,6 +100,8 @@
   "equalizer": {
     "title": "Эквалайзер",
     "onOff": "Включить или выключить эквалайзер",
+    "stateOn": "Вкл.",
+    "stateOff": "Выкл.",
     "presets": "Пресеты",
     "bands": "Полосы",
     "band": "Полоса {label}",

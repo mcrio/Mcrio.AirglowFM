@@ -22,8 +22,6 @@
   "player": {
     "browse": "Explorar",
     "searchStations": "Buscar rádios",
-    "equalizerOn": "Equalizador (ligado)",
-    "equalizerOff": "Equalizador (desligado)",
     "stationDetails": "Detalhes da rádio",
     "pickStation": "Escolha uma rádio",
     "pickStationHint": "Explore ou busque para começar a ouvir",
@@ -102,6 +100,8 @@
   "equalizer": {
     "title": "Equalizador",
     "onOff": "Ligar ou desligar o equalizador",
+    "stateOn": "Ligado",
+    "stateOff": "Desligado",
     "presets": "Predefinições",
     "bands": "Bandas",
     "band": "Banda de {label}",

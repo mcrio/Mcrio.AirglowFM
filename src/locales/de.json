@@ -22,8 +22,6 @@
   "player": {
     "browse": "Entdecken",
     "searchStations": "Sender suchen",
-    "equalizerOn": "Equalizer (an)",
-    "equalizerOff": "Equalizer (aus)",
     "stationDetails": "Senderdetails",
     "pickStation": "Wähle einen Sender",
     "pickStationHint": "Entdecke oder suche Sender, um loszuhören",
@@ -102,6 +100,8 @@
   "equalizer": {
     "title": "Equalizer",
     "onOff": "Equalizer an oder aus",
+    "stateOn": "Ein",
+    "stateOff": "Aus",
     "presets": "Voreinstellungen",
     "bands": "Bänder",
     "band": "Band {label}",
