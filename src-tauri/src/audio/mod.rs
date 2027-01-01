@@ -10,6 +10,7 @@
 //! - **cpal callback**: mixer (normalization gain, crossfade between stations), EQ, volume,
 //!   limiter, device output.
 
+pub mod check;
 pub mod decode;
 pub mod eq;
 pub mod limiter;
@@ -201,15 +202,19 @@ struct Active {
 /// was asleep: the connection and often the audio device are stale, so the station restarts.
 const WAKE_GAP: Duration = Duration::from_secs(8);
 
-fn control_loop(rx: Receiver<Command>, controls: Arc<SharedControls>, events: EventSink) {
-    let client = match reqwest::blocking::Client::builder()
+/// HTTP client for stations. Create and drop it outside async code (it is a blocking client).
+fn http_client() -> reqwest::Result<reqwest::blocking::Client> {
+    reqwest::blocking::Client::builder()
         .user_agent(USER_AGENT)
         .connect_timeout(Duration::from_secs(10))
         // Per read, not total: a live stream never "finishes". Short enough that a dead
         // connection (Wi-Fi dropped) is noticed soon after the buffer runs out.
         .timeout(Duration::from_secs(12))
         .build()
-    {
+}
+
+fn control_loop(rx: Receiver<Command>, controls: Arc<SharedControls>, events: EventSink) {
+    let client = match http_client() {
         Ok(c) => c,
         Err(e) => {
             log::error!("can't create HTTP client: {e}");

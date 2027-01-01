@@ -12,7 +12,8 @@
     "reconnecting": "Ponovno povezivanje…",
     "addToFavorites": "Dodaj u favorite",
     "removeFromFavorites": "Ukloni iz favorita",
-    "notListed": "Nije navedeno"
+    "notListed": "Nije navedeno",
+    "cancel": "Odustani"
   },
   "titleBar": {
     "minimize": "Minimiziraj",
@@ -126,7 +127,6 @@
     "clearTitle": "Obrisati povijest pjesama?",
     "clearText": "Sve spremljene pjesme bit će uklonjene. To se ne može poništiti.",
     "clearConfirm": "Obriši",
-    "cancel": "Odustani",
     "savedHint": "Sprema se samo na ovom računalu. Čuva zadnjih {n} pjesama.",
     "empty": "Još nema pjesama",
     "emptyHint": "Pjesme koje čuješ pojavit će se ovdje s postajom i vremenom. Neke postaje ne šalju naslove pjesama, pa se prikazuje samo postaja.",
@@ -156,6 +156,28 @@
     "linkCopied": "Poveznica na stream kopirana.",
     "copyFailed": "Poveznica se nije mogla kopirati: {error}",
     "openFailed": "Web-stranica se nije mogla otvoriti: {error}"
+  },
+  "customStation": {
+    "addTitle": "Dodaj postaju",
+    "editTitle": "Uredi postaju",
+    "link": "Poveznica streama",
+    "linkHint": "Izravan stream ili .pls ili .m3u popis. Web-stranica postaje neće raditi.",
+    "name": "Naziv",
+    "namePlaceholder": "Popunjava se ako ga postaja šalje",
+    "testing": "Provjera poveznice…",
+    "works": "Poveznica radi: {format}",
+    "invalidLink": "Upiši poveznicu koja počinje s http:// ili https://",
+    "duplicate": "Ova je poveznica već u favoritima: {name}",
+    "nameMissing": "Upiši naziv postaje",
+    "save": "Spremi",
+    "localHint": "Sprema se samo na ovom računalu, ne u javni imenik postaja.",
+    "addByUrl": "Dodaj postaju putem URL-a",
+    "browseHint": "Ako znaš poveznicu streama neke postaje, možeš je dodati ručno.",
+    "addedByYou": "Tvoja postaja",
+    "edit": "Uredi",
+    "delete": "Izbriši",
+    "deleteTitle": "Izbrisati {name}?",
+    "deleteText": "Postaja će biti uklonjena iz favorita. Da je vratiš, trebat ćeš ponovno upisati poveznicu."
   },
   "language": {
     "title": "Jezik",
@@ -228,6 +250,7 @@
     "outputStuck": "Izlaz zvuka ne odgovara",
     "ended": "Postaja je prekinula stream",
     "lost": "Veza s postajom je izgubljena",
+    "webPage": "Ova poveznica otvara web-stranicu, a ne stream",
     "unknownFormat": "Neprepoznat format streama",
     "noAudio": "Stream nema zvuka",
     "noAudioFormat": "Nedostaje format zvuka streama",

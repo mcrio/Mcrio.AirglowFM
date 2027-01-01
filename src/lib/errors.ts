@@ -25,6 +25,7 @@ const PATTERNS: [string, ErrorKey][] = [
   ["Audio output is not responding", "outputStuck"],
   ["The station ended the stream", "ended"],
   ["Lost the connection to the station", "lost"],
+  ["This link opens a web page", "webPage"],
   ["Unrecognised stream format", "unknownFormat"],
   ["The stream has no audio", "noAudio"],
   ["The stream's audio format is missing", "noAudioFormat"],

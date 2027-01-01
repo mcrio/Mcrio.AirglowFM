@@ -28,6 +28,10 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 - Export and import favorites (Settings, Favorites): save them to a file as a backup or to move them
   to another computer. Importing adds the file's stations below the favorites you already have and
   skips the ones already there.
+- Add your own stations by URL: the + next to Favorites takes a direct stream or a .pls or .m3u
+  playlist link, tests it and fills in the station's name if it sends one. Your stations are saved in
+  your favorites, only on your computer, and can be edited or deleted from their details. Browse
+  offers the same when a search finds nothing.
 
 ### Changed
 

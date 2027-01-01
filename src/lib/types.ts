@@ -1,4 +1,5 @@
-/** Radio Browser station, as passed through by the Rust backend (API field names). */
+/** Radio Browser station, as passed through by the Rust backend (API field names). Stations added by URL
+ *  have the same shape, mostly empty (`lib/customStation.ts`). */
 export interface Station {
   stationuuid: string;
   name: string;
@@ -20,6 +21,13 @@ export interface Station {
   lastchecktime_iso8601: string;
   clickcount: number;
   clicktrend: number;
+}
+
+/** Mirrors `audio::check::StreamCheck`: what a tested stream link turned out to be. */
+export interface StreamCheck {
+  name: string | null;
+  codec: string;
+  bitrateKbps: number | null;
 }
 
 /** Mirrors `favorites::FileDialogText`. */

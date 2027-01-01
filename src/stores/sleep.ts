@@ -30,12 +30,12 @@ export const useSleepStore = defineStore("sleep", () => {
       // and the startup retries, which go on only after an error, from starting it again.
       void player.stop();
     });
-    // However the radio was stopped, the timer is over (the backend drops its own on a stop). After
-    // an error it goes on, since the station may be tried again.
+    // However the radio was stopped, the timer is over. After an error it goes on, since the station
+    // may be tried again.
     watch(
       () => player.state,
       (state) => {
-        if (state === "stopped") show(null);
+        if (state === "stopped" && minutesLeft.value !== null) set(null);
       },
     );
   }

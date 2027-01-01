@@ -119,6 +119,15 @@
   .pill-button {
     @apply flex h-10 items-center gap-2 rounded-full border border-line bg-control px-4 text-[13px] text-fg;
   }
+  /* Single-line text box in a form (Add station). */
+  .text-field {
+    @apply h-11 w-full min-w-0 rounded-full border px-4 text-sm text-fg outline-none placeholder:text-muted;
+    background: var(--ag-surface);
+    border-color: var(--ag-surface-border);
+    &:focus {
+      border-color: var(--ag-accent);
+    }
+  }
   /* Choice chip (EQ presets, filter options, genres). Add .chip-on when picked. */
   .chip {
     @apply flex h-[34px] shrink-0 items-center rounded-full border border-line bg-control px-3.5 text-[13px] font-medium whitespace-nowrap text-fg transition-colors;

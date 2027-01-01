@@ -5,6 +5,7 @@ use std::time::Duration;
 use tauri::State;
 
 use crate::audio::Player;
+use crate::audio::check::{self, StreamCheck};
 use crate::audio::eq::EqSettings;
 use crate::error::{AppError, AppResult};
 use crate::favorites::{self, FileDialogText};
@@ -14,8 +15,12 @@ use crate::radio_browser::{CategoryKind, RadioBrowser};
 use crate::startup::{self, StartupState};
 use crate::tray::{self, TrayInfo, TrayState};
 
+/// Ids of stations the user added by URL start with this (made in `src/lib/customStation.ts`).
+const CUSTOM_ID_PREFIX: &str = "custom-";
+
 /// Starts a station: reports the click to Radio Browser (required by its usage rules), then
-/// plays the resolved stream URL. A failed click never blocks playback.
+/// plays the resolved stream URL. A failed click never blocks playback. Stations the user added by
+/// URL aren't in the directory, so they play right away.
 #[tauri::command]
 pub async fn play_station(
     player: State<'_, Player>,
@@ -23,12 +28,13 @@ pub async fn play_station(
     stationuuid: String,
     url: String,
 ) -> AppResult<()> {
-    let resolved = match rb.click(&stationuuid).await {
-        Ok(u) => u,
-        Err(e) => {
+    let resolved = if stationuuid.starts_with(CUSTOM_ID_PREFIX) {
+        None
+    } else {
+        rb.click(&stationuuid).await.unwrap_or_else(|e| {
             log::warn!("click report failed for {stationuuid}: {e}");
             None
-        }
+        })
     };
     let url = resolved.unwrap_or(url);
     if !(url.starts_with("http://") || url.starts_with("https://")) {
@@ -36,6 +42,16 @@ pub async fn play_station(
     }
     player.play(stationuuid, url);
     Ok(())
+}
+
+/// Connects to a stream or playlist link and decodes its first sound, without playing it. Returns
+/// the station's name and format.
+#[tauri::command]
+pub async fn check_stream(url: String) -> AppResult<StreamCheck> {
+    tauri::async_runtime::spawn_blocking(move || check::check(&url))
+        .await
+        .unwrap_or_else(|e| Err(e.to_string()))
+        .map_err(AppError::Audio)
 }
 
 #[tauri::command]

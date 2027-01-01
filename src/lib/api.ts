@@ -12,6 +12,7 @@ import type {
   PlayerEvent,
   SearchQuery,
   Station,
+  StreamCheck,
   TrayInfo,
 } from "./types";
 
@@ -21,6 +22,8 @@ export const api = {
       stationuuid: station.stationuuid,
       url: station.url_resolved || station.url,
     }),
+  /** Gets the first sound from a stream or playlist link without playing it; rejects if there is none. */
+  checkStream: (url: string) => invoke<StreamCheck>("check_stream", { url }),
   stop: () => invoke<void>("stop"),
   /** Null turns the sleep timer off. `sleepTimer` player events report the minutes left. */
   setSleepTimer: (minutes: number | null) => invoke<void>("set_sleep_timer", { minutes }),

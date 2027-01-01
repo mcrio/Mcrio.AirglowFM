@@ -12,7 +12,8 @@
     "reconnecting": "Reconectando…",
     "addToFavorites": "Adicionar aos favoritos",
     "removeFromFavorites": "Remover dos favoritos",
-    "notListed": "Não informado"
+    "notListed": "Não informado",
+    "cancel": "Cancelar"
   },
   "titleBar": {
     "minimize": "Minimizar",
@@ -126,7 +127,6 @@
     "clearTitle": "Limpar o histórico de músicas?",
     "clearText": "Todas as músicas salvas serão removidas. Não é possível desfazer.",
     "clearConfirm": "Limpar",
-    "cancel": "Cancelar",
     "savedHint": "Salvo somente neste computador. Mantém as últimas {n} músicas.",
     "empty": "Nenhuma música ainda",
     "emptyHint": "As músicas que você ouvir aparecerão aqui com a rádio e o horário. Algumas rádios não enviam os títulos; nesse caso, só a rádio é listada.",
@@ -156,6 +156,28 @@
     "linkCopied": "Link da transmissão copiado.",
     "copyFailed": "Não foi possível copiar o link: {error}",
     "openFailed": "Não foi possível abrir o site: {error}"
+  },
+  "customStation": {
+    "addTitle": "Adicionar rádio",
+    "editTitle": "Editar rádio",
+    "link": "Link da transmissão",
+    "linkHint": "Uma transmissão direta ou uma playlist .pls ou .m3u. A página da rádio na web não funciona.",
+    "name": "Nome",
+    "namePlaceholder": "Preenchido se a rádio enviar",
+    "testing": "Testando o link…",
+    "works": "O link funciona: {format}",
+    "invalidLink": "Digite um link que comece com http:// ou https://",
+    "duplicate": "Este link já está nos seus favoritos: {name}",
+    "nameMissing": "Digite um nome para a rádio",
+    "save": "Salvar",
+    "localHint": "Salva apenas neste computador, não no diretório público de rádios.",
+    "addByUrl": "Adicionar rádio por URL",
+    "browseHint": "Se você souber o link da transmissão de uma rádio, pode adicioná-la.",
+    "addedByYou": "Adicionada por você",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "deleteTitle": "Excluir {name}?",
+    "deleteText": "Ela será removida dos seus favoritos. Para tê-la de volta, você precisaria digitar o link novamente."
   },
   "language": {
     "title": "Idioma",
@@ -228,6 +250,7 @@
     "outputStuck": "A saída de áudio não está respondendo",
     "ended": "A rádio encerrou a transmissão",
     "lost": "A conexão com a rádio foi perdida",
+    "webPage": "Este link abre uma página da web, não uma transmissão",
     "unknownFormat": "Formato de transmissão não reconhecido",
     "noAudio": "A transmissão não tem áudio",
     "noAudioFormat": "O formato de áudio da transmissão está faltando",

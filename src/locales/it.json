@@ -12,7 +12,8 @@
     "reconnecting": "Riconnessione…",
     "addToFavorites": "Aggiungi ai preferiti",
     "removeFromFavorites": "Rimuovi dai preferiti",
-    "notListed": "Non indicato"
+    "notListed": "Non indicato",
+    "cancel": "Annulla"
   },
   "titleBar": {
     "minimize": "Riduci a icona",
@@ -126,7 +127,6 @@
     "clearTitle": "Cancellare la cronologia dei brani?",
     "clearText": "Tutti i brani salvati verranno rimossi. L’operazione non può essere annullata.",
     "clearConfirm": "Cancella",
-    "cancel": "Annulla",
     "savedHint": "Salvata solo su questo computer. Conserva gli ultimi {n} brani.",
     "empty": "Ancora nessun brano",
     "emptyHint": "I brani che ascolti appariranno qui con la stazione e l’ora. Alcune stazioni non inviano i titoli: in quel caso è indicata solo la stazione.",
@@ -156,6 +156,28 @@
     "linkCopied": "Link del flusso copiato.",
     "copyFailed": "Impossibile copiare il link: {error}",
     "openFailed": "Impossibile aprire il sito web: {error}"
+  },
+  "customStation": {
+    "addTitle": "Aggiungi stazione",
+    "editTitle": "Modifica stazione",
+    "link": "Link del flusso",
+    "linkHint": "Un flusso diretto o una playlist .pls o .m3u. La pagina web di una stazione non funziona.",
+    "name": "Nome",
+    "namePlaceholder": "Compilato se la stazione lo invia",
+    "testing": "Verifica del link…",
+    "works": "Il link funziona: {format}",
+    "invalidLink": "Inserisci un link che inizi con http:// o https://",
+    "duplicate": "Questo link è già nei tuoi preferiti: {name}",
+    "nameMissing": "Scrivi un nome per la stazione",
+    "save": "Salva",
+    "localHint": "Salvata solo su questo computer, non nell’elenco pubblico delle stazioni.",
+    "addByUrl": "Aggiungi stazione tramite URL",
+    "browseHint": "Se conosci il link del flusso di una stazione, puoi aggiungerla tu.",
+    "addedByYou": "Aggiunta da te",
+    "edit": "Modifica",
+    "delete": "Elimina",
+    "deleteTitle": "Eliminare {name}?",
+    "deleteText": "Verrà rimossa dai tuoi preferiti. Per riaverla dovresti inserire di nuovo il link."
   },
   "language": {
     "title": "Lingua",
@@ -228,6 +250,7 @@
     "outputStuck": "L’uscita audio non risponde",
     "ended": "La stazione ha terminato il flusso",
     "lost": "Connessione alla stazione persa",
+    "webPage": "Questo link apre una pagina web, non un flusso",
     "unknownFormat": "Formato del flusso non riconosciuto",
     "noAudio": "Il flusso non contiene audio",
     "noAudioFormat": "Manca il formato audio del flusso",

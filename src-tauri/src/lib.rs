@@ -95,6 +95,7 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             commands::play_station,
+            commands::check_stream,
             commands::stop,
             commands::set_sleep_timer,
             commands::set_volume,
