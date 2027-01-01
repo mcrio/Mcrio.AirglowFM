@@ -6,6 +6,7 @@ import CategoryPicker from "../components/CategoryPicker.vue";
 import NowPlayingBar from "../components/NowPlayingBar.vue";
 import StationRow from "../components/StationRow.vue";
 import { api } from "../lib/api";
+import { looksLikeLink } from "../lib/customStation";
 import { useDragScroll } from "../lib/dragScroll";
 import { errorText } from "../lib/errors";
 import { countryName, languageName } from "../lib/names";
@@ -18,7 +19,7 @@ import { usePlayerStore } from "../stores/player";
 /** Search by name plus browse by genre (tag), country and language. Picks in the three tabs combine,
  *  e.g. Jazz + France, and so do the Filters screen's options. */
 defineOptions({ name: "BrowseScreen" });
-const emit = defineEmits<{ navigate: ["player" | "filters"]; open: [Station] }>();
+const emit = defineEmits<{ navigate: ["player" | "filters"]; open: [Station]; add: [link?: string] }>();
 const player = usePlayerStore();
 const browse = useBrowseStore();
 const { t } = useI18n();
@@ -232,6 +233,11 @@ watch(
   },
 );
 
+/** A link typed into the search box goes along to Add station. */
+function addByUrl() {
+  emit("add", looksLikeLink(browse.query) ? browse.query.trim() : undefined);
+}
+
 function searchNow() {
   clearTimeout(timer);
   void search();
@@ -421,9 +427,14 @@ onActivated(() => {
         <p v-else-if="loading && results.length === 0" class="px-1 text-[13px] text-muted">
           {{ t("common.loading") }}
         </p>
-        <p v-else-if="!loading && results.length === 0" class="px-1 text-[13px] text-muted">
-          {{ t("browse.noStations") }}
-        </p>
+        <div v-else-if="!loading && results.length === 0" class="flex flex-col items-start gap-3 px-1 pt-2">
+          <p class="m-0 text-[13px] leading-normal text-muted">
+            {{ t("browse.noStations") }} {{ t("customStation.browseHint") }}
+          </p>
+          <button class="pill-button" @click="addByUrl">
+            <AppIcon name="plus" :size="16" />{{ t("customStation.addByUrl") }}
+          </button>
+        </div>
         <StationRow
           v-for="s in results"
           :key="s.stationuuid"

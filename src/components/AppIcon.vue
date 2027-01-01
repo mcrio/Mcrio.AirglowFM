@@ -31,7 +31,9 @@ defineProps<{
     | "history"
     | "trash"
     | "monitor"
-    | "clock";
+    | "clock"
+    | "plus"
+    | "pencil";
   size?: number;
   filled?: boolean;
 }>();
@@ -134,5 +136,7 @@ defineProps<{
       <circle cx="12" cy="12" r="9" />
       <path d="M12 7v5l3 2" />
     </template>
+    <path v-else-if="name === 'plus'" d="M12 5v14M5 12h14" />
+    <path v-else-if="name === 'pencil'" d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17zM14.5 7.5l3 3" />
   </svg>
 </template>

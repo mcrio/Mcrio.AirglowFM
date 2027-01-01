@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
 import AboutScreen from "./screens/AboutScreen.vue";
+import AddStationScreen from "./screens/AddStationScreen.vue";
 import BrowseScreen from "./screens/BrowseScreen.vue";
 import EqualizerScreen from "./screens/EqualizerScreen.vue";
 import FiltersScreen from "./screens/FiltersScreen.vue";
@@ -23,7 +24,7 @@ import { useScheduleStore } from "./stores/schedule";
 import { useStartupStore } from "./stores/startup";
 import { useTrayStore } from "./stores/tray";
 
-/** The design's five screens plus Song history, Settings, Weekly schedule, Language, About and Licenses, in a 400-wide window: a plain
+/** The design's five screens plus Add station, Song history, Settings, Weekly schedule, Language, About and Licenses, in a 400-wide window: a plain
  *  switch, no router. Browse is kept alive so its results and scroll position survive a trip to
  *  Filters or Station details. */
 type Screen =
@@ -32,6 +33,7 @@ type Screen =
   | "filters"
   | "equalizer"
   | "station"
+  | "addStation"
   | "history"
   | "settings"
   | "schedule"
@@ -44,6 +46,8 @@ const customTitleBar = ref(false);
 /** Station shown in Station details, and the screen its back button returns to. */
 const detail = ref<Station | null>(null);
 const detailFrom = ref<Screen>("player");
+/** What Add station opens with: a station to edit, a link from the search box, or nothing. */
+const adding = ref<{ station?: Station; link?: string; from: Screen }>({ from: "player" });
 
 const library = useLibraryStore();
 const player = usePlayerStore();
@@ -74,6 +78,26 @@ function openStation(s: Station) {
   if (screen.value !== "station") detailFrom.value = screen.value;
   screen.value = "station";
 }
+
+function addStation(link?: string) {
+  adding.value = { link, from: screen.value };
+  screen.value = "addStation";
+}
+
+function editStation(s: Station) {
+  adding.value = { station: s, from: "station" };
+  screen.value = "addStation";
+}
+
+/** A new station shows up in the player's favorites; an edited one in its details. */
+function stationSaved(s: Station) {
+  if (adding.value.station) {
+    detail.value = s;
+    screen.value = "station";
+  } else {
+    screen.value = "player";
+  }
+}
 </script>
 
 <template>
@@ -88,7 +112,7 @@ function openStation(s: Station) {
     <TitleBar v-if="customTitleBar" />
     <div class="min-h-0 grow">
       <KeepAlive include="BrowseScreen">
-        <BrowseScreen v-if="screen === 'browse'" @navigate="navigate" @open="openStation" />
+        <BrowseScreen v-if="screen === 'browse'" @navigate="navigate" @open="openStation" @add="addStation" />
         <FiltersScreen v-else-if="screen === 'filters'" @navigate="navigate" />
         <EqualizerScreen v-else-if="screen === 'equalizer'" @navigate="navigate" />
         <HistoryScreen v-else-if="screen === 'history'" @back="screen = 'player'" @navigate="navigate" />
@@ -101,10 +125,19 @@ function openStation(s: Station) {
           :station="detail"
           @back="screen = detailFrom"
           @navigate="navigate"
+          @edit="editStation"
+        />
+        <AddStationScreen
+          v-else-if="screen === 'addStation'"
+          :station="adding.station"
+          :link="adding.link"
+          @back="screen = adding.from"
+          @navigate="navigate"
+          @saved="stationSaved"
         />
         <AboutScreen v-else-if="screen === 'about'" @back="screen = 'settings'" @navigate="navigate" />
         <LicensesScreen v-else-if="screen === 'licenses'" @back="screen = 'about'" />
-        <PlayerScreen v-else @navigate="navigate" @open="openStation" />
+        <PlayerScreen v-else @navigate="navigate" @open="openStation" @add="addStation()" />
       </KeepAlive>
     </div>
   </div>

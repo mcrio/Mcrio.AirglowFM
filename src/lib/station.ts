@@ -1,4 +1,5 @@
 import { i18n } from "../i18n";
+import { isCustom } from "./customStation";
 import type { Station } from "./types";
 
 /** Up to three initials for the logo fallback tile, e.g. "Radio Paradise" → "RP". */
@@ -35,6 +36,7 @@ export function tileGradient(seed: string): string {
 
 /** "US · eclectic" style subtitle. */
 export function stationMeta(s: Station): string {
+  if (isCustom(s)) return i18n.global.t("customStation.addedByYou");
   const place = s.countrycode || s.country;
   const tags = s.tags
     .split(",")

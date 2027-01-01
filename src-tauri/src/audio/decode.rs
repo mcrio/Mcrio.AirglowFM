@@ -7,11 +7,11 @@ use std::time::{Duration, Instant};
 
 use reqwest::blocking::Client;
 use rtrb::Producer;
-use symphonia::core::codecs::audio::AudioDecoderOptions;
+use symphonia::core::codecs::audio::{AudioDecoder, AudioDecoderOptions};
 use symphonia::core::codecs::registry::CodecRegistry;
 use symphonia::core::errors::Error as SymError;
 use symphonia::core::formats::probe::Hint;
-use symphonia::core::formats::{FormatOptions, TrackType};
+use symphonia::core::formats::{FormatOptions, FormatReader, TrackType};
 use symphonia::core::io::{MediaSourceStream, ReadOnlySource};
 use symphonia::core::meta::MetadataOptions;
 
@@ -134,29 +134,53 @@ fn run_inner(s: &mut Session) {
     }
 }
 
-fn play_once(s: &mut Session, played: &mut bool) -> Result<Outcome, String> {
-    let events = s.events.clone();
-    let station_id = s.station_id.clone();
-    let (reader, info) = source::open_stream(&s.client, &s.url, move |title| {
-        events.emit(PlayerEvent::title(&station_id, title));
-    })?;
+/// A connected stream with its decoder set up.
+pub(super) struct OpenStream {
+    pub format: Box<dyn FormatReader>,
+    pub track_id: u32,
+    pub decoder: Box<dyn AudioDecoder>,
+    pub codec_name: String,
+    pub info: StreamInfo,
+}
+
+/// Connects and finds the audio track. See `source::open_stream` for `deadline` and `on_title`.
+pub(super) fn open(
+    client: &Client,
+    url: &str,
+    deadline: Option<Instant>,
+    on_title: impl Fn(String) + Send + Sync + 'static,
+) -> Result<OpenStream, String> {
+    let (reader, info) = source::open_stream(client, url, deadline, on_title)?;
 
     let mut hint = Hint::new();
     if let Some(ext) = source::hint_extension(info.content_type.as_deref()) {
         hint.with_extension(ext);
     }
     let mss = MediaSourceStream::new(Box::new(ReadOnlySource::new(reader)), Default::default());
-    let mut format = symphonia::default::get_probe()
+    let format = symphonia::default::get_probe()
         .probe(&hint, mss, FormatOptions::default(), MetadataOptions::default())
-        .map_err(|e| format!("Unrecognised stream format: {e}"))?;
+        .map_err(|e| match info.content_type.as_deref() {
+            Some("text/html" | "application/xhtml+xml") => "This link opens a web page, not a stream".to_string(),
+            _ => format!("Unrecognised stream format: {e}"),
+        })?;
 
     let track = format.default_track(TrackType::Audio).ok_or("The stream has no audio")?;
     let track_id = track.id;
     let params = track.codec_params.as_ref().and_then(|p| p.audio()).ok_or("The stream's audio format is missing")?;
-    let mut decoder = codecs()
+    let decoder = codecs()
         .make_audio_decoder(params, &AudioDecoderOptions::default())
         .map_err(|e| format!("Unsupported audio codec: {e}"))?;
     let codec_name = codec_label(&info, decoder.codec_info().short_name);
+    Ok(OpenStream { format, track_id, decoder, codec_name, info })
+}
+
+fn play_once(s: &mut Session, played: &mut bool) -> Result<Outcome, String> {
+    let events = s.events.clone();
+    let station_id = s.station_id.clone();
+    let OpenStream { mut format, track_id, mut decoder, codec_name, info } =
+        open(&s.client, &s.url, None, move |title| {
+            events.emit(PlayerEvent::title(&station_id, title));
+        })?;
 
     let mut interleaved: Vec<f32> = Vec::new();
     let mut stereo: Vec<f32> = Vec::new();
@@ -262,7 +286,7 @@ fn codec_label(info: &StreamInfo, short_name: &str) -> String {
 }
 
 #[cfg(test)]
-mod tests {
+pub(super) mod tests {
     use super::*;
 
     #[test]
@@ -281,7 +305,7 @@ mod tests {
 
     /// Serves `body` over HTTP like an Icecast server: ICY metadata every `METAINT` bytes,
     /// with a song title in the first block.
-    fn serve_icy(body: Vec<u8>, content_type: &'static str, title: &'static str) -> String {
+    pub fn serve_icy(body: Vec<u8>, content_type: &'static str, title: &'static str) -> String {
         use std::io::{BufRead, BufReader, Write};
         const METAINT: usize = 4096;
         let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
@@ -295,7 +319,7 @@ mod tests {
                     line.clear();
                 }
                 let head = format!(
-                    "HTTP/1.1 200 OK\r\nContent-Type: {content_type}\r\nicy-metaint: {METAINT}\r\nicy-br: 32\r\nConnection: close\r\n\r\n"
+                    "HTTP/1.1 200 OK\r\nContent-Type: {content_type}\r\nicy-metaint: {METAINT}\r\nicy-name: Test FM\r\nicy-br: 32\r\nConnection: close\r\n\r\n"
                 );
                 let mut out = head.into_bytes();
                 for (i, chunk) in body.chunks(METAINT).enumerate() {

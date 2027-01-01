@@ -198,7 +198,7 @@ function clear() {
           class="h-11 min-w-0 flex-1 truncate rounded-full border border-line bg-control px-3 text-[13px] font-semibold text-fg"
           @click="confirmDialog?.close()"
         >
-          {{ t("history.cancel") }}
+          {{ t("common.cancel") }}
         </button>
         <button
           class="h-11 min-w-0 flex-1 truncate rounded-full bg-danger px-3 text-[13px] font-semibold text-danger-fg"

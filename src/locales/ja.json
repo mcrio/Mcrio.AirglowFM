@@ -12,7 +12,8 @@
     "reconnecting": "再接続中…",
     "addToFavorites": "お気に入りに追加",
     "removeFromFavorites": "お気に入りから削除",
-    "notListed": "記載なし"
+    "notListed": "記載なし",
+    "cancel": "キャンセル"
   },
   "titleBar": {
     "minimize": "最小化",
@@ -126,7 +127,6 @@
     "clearTitle": "曲の履歴を消去しますか？",
     "clearText": "保存された曲がすべて削除されます。元に戻すことはできません。",
     "clearConfirm": "消去",
-    "cancel": "キャンセル",
     "savedHint": "このコンピューターにのみ保存されます。直近の{n}曲を保持します。",
     "empty": "まだ曲がありません",
     "emptyHint": "聴いた曲が、局名と時刻とともにここに表示されます。曲名を送信しない局は、局名だけが表示されます。",
@@ -156,6 +156,28 @@
     "linkCopied": "ストリームのリンクをコピーしました。",
     "copyFailed": "リンクをコピーできませんでした：{error}",
     "openFailed": "ホームページを開けませんでした：{error}"
+  },
+  "customStation": {
+    "addTitle": "局を追加",
+    "editTitle": "局を編集",
+    "link": "ストリームのリンク",
+    "linkHint": "直接のストリーム、または .pls / .m3u プレイリスト。局のウェブページは使えません。",
+    "name": "名前",
+    "namePlaceholder": "局から送られてくれば自動で入ります",
+    "testing": "リンクを確認中…",
+    "works": "リンクは有効です：{format}",
+    "invalidLink": "http:// または https:// で始まるリンクを入力してください",
+    "duplicate": "このリンクはすでにお気に入りにあります：{name}",
+    "nameMissing": "局の名前を入力してください",
+    "save": "保存",
+    "localHint": "このコンピューターにのみ保存され、公開の局一覧には追加されません。",
+    "addByUrl": "URL で局を追加",
+    "browseHint": "局のストリームのリンクがわかれば、自分で追加できます。",
+    "addedByYou": "自分で追加した局",
+    "edit": "編集",
+    "delete": "削除",
+    "deleteTitle": "{name} を削除しますか？",
+    "deleteText": "お気に入りから削除されます。元に戻すには、リンクをもう一度入力する必要があります。"
   },
   "language": {
     "title": "言語",
@@ -223,6 +245,7 @@
     "outputStuck": "音声出力が応答しません",
     "ended": "局がストリームを終了しました",
     "lost": "局との接続が切れました",
+    "webPage": "このリンクはストリームではなくウェブページです",
     "unknownFormat": "ストリームの形式を認識できません",
     "noAudio": "ストリームに音声がありません",
     "noAudioFormat": "ストリームの音声形式がありません",

@@ -7,9 +7,11 @@ const votedIds = new Set<string>();
 import { computed, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import AppIcon from "../components/AppIcon.vue";
+import DeleteStationDialog from "../components/DeleteStationDialog.vue";
 import NowPlayingBar from "../components/NowPlayingBar.vue";
 import StationTile from "../components/StationTile.vue";
 import { api } from "../lib/api";
+import { isCustom } from "../lib/customStation";
 import { errorText } from "../lib/errors";
 import { countryName, stationLanguages } from "../lib/names";
 import type { Station } from "../lib/types";
@@ -17,9 +19,10 @@ import { useBrowseStore } from "../stores/browse";
 import { useLibraryStore } from "../stores/library";
 import { usePlayerStore } from "../stores/player";
 
-/** Station details: homepage, language, stream, last check, tags, vote and copy stream link. */
+/** Station details: homepage, language, stream, last check, tags, vote and copy stream link. A station
+ *  added by URL has only its stream and link, which can be edited or deleted. */
 const props = defineProps<{ station: Station }>();
-const emit = defineEmits<{ back: []; navigate: ["player" | "browse"] }>();
+const emit = defineEmits<{ back: []; navigate: ["player" | "browse"]; edit: [Station] }>();
 
 const library = useLibraryStore();
 const player = usePlayerStore();
@@ -28,7 +31,10 @@ const { t, locale } = useI18n();
 
 // Favorites and recents are saved copies, so fetch the current record (votes, last check) on open.
 const station = ref<Station>(props.station);
+const custom = isCustom(props.station);
+const deleteDialog = ref<InstanceType<typeof DeleteStationDialog> | null>(null);
 onMounted(async () => {
+  if (custom) return;
   try {
     const [fresh] = await api.stationsByUuid([props.station.stationuuid]);
     if (!fresh) return;
@@ -157,7 +163,9 @@ function showGenre(tag: string) {
         <AppIcon name="back" />
       </button>
       <span class="grow text-center text-[17px] font-bold">{{ t("station.title") }}</span>
+      <span v-if="custom" class="size-11 shrink-0" aria-hidden="true" />
       <button
+        v-else
         class="icon-button"
         :class="isFavorite ? 'text-favorite!' : 'text-muted!'"
         :aria-label="isFavorite ? t('common.removeFromFavorites') : t('common.addToFavorites')"
@@ -180,7 +188,8 @@ function showGenre(tag: string) {
           />
         </div>
         <h1 class="m-0 line-clamp-2 text-2xl font-bold">{{ station.name }}</h1>
-        <span v-if="place" class="text-[13px] text-muted">{{ place }}</span>
+        <span v-if="custom" class="text-[13px] text-muted">{{ t("customStation.addedByYou") }}</span>
+        <span v-else-if="place" class="text-[13px] text-muted">{{ place }}</span>
       </div>
 
       <div v-if="tags.length" class="flex flex-wrap justify-center gap-1.5" role="group" :aria-label="t('station.tags')">
@@ -200,7 +209,7 @@ function showGenre(tag: string) {
         :style="{ background: 'var(--ag-surface)', borderColor: 'var(--ag-surface-border)' }"
         :aria-label="t('station.details')"
       >
-        <div class="flex h-[42px] items-center justify-between gap-4 border-b border-divider">
+        <div v-if="!custom" class="flex h-[42px] items-center justify-between gap-4 border-b border-divider">
           <span class="shrink-0 text-muted">{{ t("station.homepage") }}</span>
           <button
             v-if="homepage"
@@ -212,13 +221,17 @@ function showGenre(tag: string) {
           </button>
           <span v-else class="text-muted">{{ t("common.notListed") }}</span>
         </div>
-        <div class="flex h-[42px] items-center justify-between gap-4 border-b border-divider">
+        <div v-if="!custom" class="flex h-[42px] items-center justify-between gap-4 border-b border-divider">
           <span class="shrink-0 text-muted">{{ t("station.language") }}</span><span class="min-w-0 truncate">{{ language }}</span>
         </div>
         <div class="flex h-[42px] items-center justify-between gap-4 border-b border-divider">
           <span class="shrink-0 text-muted">{{ t("station.stream") }}</span><span class="min-w-0 truncate">{{ stream }}</span>
         </div>
-        <div class="flex h-[42px] items-center justify-between gap-4">
+        <div v-if="custom" class="flex h-[42px] items-center justify-between gap-4">
+          <span class="shrink-0 text-muted">{{ t("customStation.link") }}</span>
+          <span class="min-w-0 truncate" :title="streamUrl">{{ streamUrl }}</span>
+        </div>
+        <div v-else class="flex h-[42px] items-center justify-between gap-4">
           <span class="shrink-0 text-muted">{{ t("station.lastCheck") }}</span>
           <span class="min-w-0 truncate font-semibold" :class="lastCheck.tone" :title="lastCheckWhen">
             {{ lastCheck.text }}
@@ -237,6 +250,15 @@ function showGenre(tag: string) {
 
       <div class="flex shrink-0 gap-2">
         <button
+          v-if="custom"
+          class="flex h-11 flex-1 items-center justify-center gap-2 rounded-full border border-line bg-control text-[13px] font-semibold text-fg"
+          @click="emit('edit', station)"
+        >
+          <AppIcon name="pencil" :size="16" />
+          {{ t("customStation.edit") }}
+        </button>
+        <button
+          v-else
           class="flex h-11 flex-1 items-center justify-center gap-2 rounded-full border text-[13px] font-semibold transition-colors"
           :class="voted ? 'border-fg bg-fg text-bg' : 'border-line bg-control text-fg'"
           :aria-pressed="voted"
@@ -256,6 +278,14 @@ function showGenre(tag: string) {
           {{ t("station.copyLink") }}
         </button>
       </div>
+      <button
+        v-if="custom"
+        class="flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-line bg-control text-[13px] font-semibold text-danger"
+        @click="deleteDialog?.open()"
+      >
+        <AppIcon name="trash" :size="16" />
+        {{ t("customStation.delete") }}
+      </button>
 
       <p
         class="m-0 min-h-4 px-1 text-center text-xs"
@@ -267,5 +297,6 @@ function showGenre(tag: string) {
     </div>
 
     <NowPlayingBar @open="emit('navigate', 'player')" />
+    <DeleteStationDialog v-if="custom" ref="deleteDialog" :station="station" @deleted="emit('back')" />
   </main>
 </template>

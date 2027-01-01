@@ -12,7 +12,8 @@
     "reconnecting": "Ponowne łączenie…",
     "addToFavorites": "Dodaj do ulubionych",
     "removeFromFavorites": "Usuń z ulubionych",
-    "notListed": "Nie podano"
+    "notListed": "Nie podano",
+    "cancel": "Anuluj"
   },
   "titleBar": {
     "minimize": "Minimalizuj",
@@ -126,7 +127,6 @@
     "clearTitle": "Wyczyścić historię utworów?",
     "clearText": "Wszystkie zapisane utwory zostaną usunięte. Tego nie można cofnąć.",
     "clearConfirm": "Wyczyść",
-    "cancel": "Anuluj",
     "savedHint": "Zapisywana tylko na tym komputerze. Limit utworów: {n}.",
     "empty": "Nie ma jeszcze utworów",
     "emptyHint": "Usłyszane utwory pojawią się tutaj ze stacją i godziną. Niektóre stacje nie podają tytułów, wtedy widać tylko stację.",
@@ -156,6 +156,28 @@
     "linkCopied": "Skopiowano link do strumienia.",
     "copyFailed": "Nie udało się skopiować linku: {error}",
     "openFailed": "Nie udało się otworzyć strony: {error}"
+  },
+  "customStation": {
+    "addTitle": "Dodaj stację",
+    "editTitle": "Edytuj stację",
+    "link": "Link do strumienia",
+    "linkHint": "Bezpośredni strumień albo playlista .pls lub .m3u. Strona internetowa stacji nie zadziała.",
+    "name": "Nazwa",
+    "namePlaceholder": "Uzupełni się, jeśli stacja ją wysyła",
+    "testing": "Sprawdzanie linku…",
+    "works": "Link działa: {format}",
+    "invalidLink": "Wpisz link zaczynający się od http:// lub https://",
+    "duplicate": "Ten link jest już w ulubionych: {name}",
+    "nameMissing": "Wpisz nazwę stacji",
+    "save": "Zapisz",
+    "localHint": "Zapisywana tylko na tym komputerze, a nie w publicznym katalogu stacji.",
+    "addByUrl": "Dodaj stację przez URL",
+    "browseHint": "Jeśli znasz link do strumienia stacji, możesz dodać ją samodzielnie.",
+    "addedByYou": "Dodana przez ciebie",
+    "edit": "Edytuj",
+    "delete": "Usuń",
+    "deleteTitle": "Usunąć {name}?",
+    "deleteText": "Stacja zniknie z ulubionych. Aby ją przywrócić, trzeba będzie ponownie wpisać link."
   },
   "language": {
     "title": "Język",
@@ -223,6 +245,7 @@
     "outputStuck": "Wyjście audio nie odpowiada",
     "ended": "Stacja zakończyła strumień",
     "lost": "Utracono połączenie ze stacją",
+    "webPage": "Ten link otwiera stronę internetową, a nie strumień",
     "unknownFormat": "Nierozpoznany format strumienia",
     "noAudio": "Strumień nie zawiera dźwięku",
     "noAudioFormat": "Brak formatu audio strumienia",

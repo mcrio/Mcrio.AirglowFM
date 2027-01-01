@@ -12,7 +12,8 @@
     "reconnecting": "Reconectando…",
     "addToFavorites": "Añadir a favoritos",
     "removeFromFavorites": "Quitar de favoritos",
-    "notListed": "No indicado"
+    "notListed": "No indicado",
+    "cancel": "Cancelar"
   },
   "titleBar": {
     "minimize": "Minimizar",
@@ -126,7 +127,6 @@
     "clearTitle": "¿Borrar el historial de canciones?",
     "clearText": "Se eliminarán todas las canciones guardadas. No se puede deshacer.",
     "clearConfirm": "Borrar",
-    "cancel": "Cancelar",
     "savedHint": "Se guarda solo en este ordenador. Conserva las últimas {n} canciones.",
     "empty": "Aún no hay canciones",
     "emptyHint": "Las canciones que escuches aparecerán aquí con la emisora y la hora. Algunas emisoras no envían los títulos; en ese caso solo se muestra la emisora.",
@@ -156,6 +156,28 @@
     "linkCopied": "Enlace de la emisión copiado.",
     "copyFailed": "No se pudo copiar el enlace: {error}",
     "openFailed": "No se pudo abrir el sitio web: {error}"
+  },
+  "customStation": {
+    "addTitle": "Añadir emisora",
+    "editTitle": "Editar emisora",
+    "link": "Enlace de la emisión",
+    "linkHint": "Una emisión directa o una lista .pls o .m3u. La página web de una emisora no sirve.",
+    "name": "Nombre",
+    "namePlaceholder": "Se rellena si la emisora lo envía",
+    "testing": "Probando el enlace…",
+    "works": "El enlace funciona: {format}",
+    "invalidLink": "Introduce un enlace que empiece por http:// o https://",
+    "duplicate": "Este enlace ya está en tus favoritos: {name}",
+    "nameMissing": "Escribe un nombre para la emisora",
+    "save": "Guardar",
+    "localHint": "Se guarda solo en este ordenador, no en el directorio público de emisoras.",
+    "addByUrl": "Añadir emisora por URL",
+    "browseHint": "Si conoces el enlace de emisión de una emisora, puedes añadirla tú.",
+    "addedByYou": "Añadida por ti",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "deleteTitle": "¿Eliminar {name}?",
+    "deleteText": "Se quitará de tus favoritos. Para recuperarla, tendrías que volver a introducir su enlace."
   },
   "language": {
     "title": "Idioma",
@@ -223,6 +245,7 @@
     "outputStuck": "La salida de audio no responde",
     "ended": "La emisora finalizó la emisión",
     "lost": "Se perdió la conexión con la emisora",
+    "webPage": "Este enlace abre una página web, no una emisión",
     "unknownFormat": "Formato de emisión no reconocido",
     "noAudio": "La emisión no tiene audio",
     "noAudioFormat": "Falta el formato de audio de la emisión",
