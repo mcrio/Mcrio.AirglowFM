@@ -208,6 +208,11 @@
     "favoritesImported": "已添加：{added}，已在收藏中：{existing}",
     "about": "关于 Airglow FM"
   },
+  "sleepTimer": {
+    "title": "睡眠定时器",
+    "running": "睡眠定时器：剩余 {time}",
+    "off": "关闭"
+  },
   "schedule": {
     "title": "每周计划",
     "on": "开",

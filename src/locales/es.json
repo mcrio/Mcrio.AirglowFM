@@ -208,6 +208,11 @@
     "favoritesImported": "Añadidas: {added}. Ya estaban en tus favoritos: {existing}.",
     "about": "Acerca de Airglow FM"
   },
+  "sleepTimer": {
+    "title": "Temporizador de apagado",
+    "running": "Temporizador de apagado: {time}",
+    "off": "Desactivado"
+  },
   "schedule": {
     "title": "Horario semanal",
     "on": "Activado",

@@ -1,5 +1,7 @@
 //! Everything the UI can call. Keep these thin: logic lives in `audio` and `radio_browser`.
 
+use std::time::Duration;
+
 use tauri::State;
 
 use crate::audio::Player;
@@ -55,6 +57,12 @@ pub async fn check_stream(url: String) -> AppResult<StreamCheck> {
 #[tauri::command]
 pub fn stop(player: State<'_, Player>) {
     player.stop();
+}
+
+/// Stops the radio after this many minutes, fading it out; `None` turns the sleep timer off.
+#[tauri::command]
+pub fn set_sleep_timer(player: State<'_, Player>, minutes: Option<u32>) {
+    player.set_sleep_timer(minutes.map(|m| Duration::from_secs(u64::from(m) * 60)));
 }
 
 /// `volume` is the slider position, 0.0..=1.0.

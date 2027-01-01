@@ -21,6 +21,7 @@ import { useLibraryStore } from "./stores/library";
 import { usePlayerStore } from "./stores/player";
 import { useMediaControlsStore } from "./stores/mediaControls";
 import { useScheduleStore } from "./stores/schedule";
+import { useSleepStore } from "./stores/sleep";
 import { useStartupStore } from "./stores/startup";
 import { useTrayStore } from "./stores/tray";
 
@@ -57,7 +58,7 @@ onMounted(async () => {
   customTitleBar.value = !(await getCurrentWindow().isDecorated());
   await Promise.all([library.load(), browse.load(), useHistoryStore().init()]);
   await player.init();
-  await Promise.all([useTrayStore().init(), useMediaControlsStore().init()]);
+  await Promise.all([useTrayStore().init(), useMediaControlsStore().init(), useSleepStore().init()]);
   // The schedule first: while it is on, it decides whether a launch at startup plays.
   await useScheduleStore().init();
   await useStartupStore().init();
