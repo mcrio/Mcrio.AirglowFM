@@ -55,6 +55,8 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
   open. Left-clicking the tray icon (Windows, macOS) hides the window only if it was in front.
 - Adding or removing a favorite on the player animates the list: the row slides in or out and the
   others make room, instead of jumping. It stays still if your system is set to reduce motion.
+- Play fades the sound in and Stop fades it out, over three quarters of a second each. Before, Play
+  started at full volume and the fade on Stop was too short to notice.
 
 ### Fixed
 

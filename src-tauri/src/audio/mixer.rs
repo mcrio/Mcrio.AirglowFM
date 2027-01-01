@@ -10,6 +10,8 @@
 //!    (equal-power curve, so the loudness stays even through the middle).
 //! 3. `current` is retired; `next` becomes `current`.
 //!
+//! Starting from silence and stopping use a shorter fade of their own (`START_STOP_FADE_SECS`).
+//!
 //! If `next` fails before it ever plays (its decoder gives up), `current` fades out too,
 //! so the user never keeps hearing a station the UI no longer shows.
 
@@ -22,8 +24,10 @@ use super::loudness::{GainGlide, StationGain};
 
 /// How long a crossfade between two stations takes.
 pub const CROSSFADE_SECS: f32 = 1.0;
-/// Fade-out on stop, and fade-in of the first station (avoids clicks).
-pub const SHORT_FADE_SECS: f32 = 0.25;
+/// Fade-in when a station starts from silence, and fade-out on stop.
+pub const START_STOP_FADE_SECS: f32 = 0.75;
+/// How long switching normalization on or off takes.
+const NORMALIZE_FADE_SECS: f32 = 0.25;
 /// Station gains are recomputed once per this many frames (the steps are far too small to hear).
 const GAIN_BLOCK_FRAMES: u32 = 32;
 
@@ -62,6 +66,17 @@ impl Source {
     fn fade_to(&mut self, target: f32, frames: f32) {
         self.target = target;
         self.step = 1.0 / frames.max(1.0);
+    }
+
+    /// Fades to silence, sooner if less than `frames` is buffered: after a stop the decoder is
+    /// gone, and the buffer running dry mid-fade would be a hard cut.
+    fn fade_out(&mut self, frames: f32) {
+        self.fade_to(0.0, frames.min((self.consumer.slots() / 2) as f32));
+    }
+
+    /// Heard right now, or only interrupted by an underrun.
+    fn audible(&self) -> bool {
+        self.ever_started && self.level > 0.0 && !self.finished()
     }
 
     fn faded_out(&self) -> bool {
@@ -106,7 +121,10 @@ impl Source {
             (0.0, 0.0)
         };
         if self.level < self.target {
-            self.level = (self.level + self.step).min(self.target);
+            // Only with sound to fade in: otherwise the fade would be over before buffering is.
+            if self.started {
+                self.level = (self.level + self.step).min(self.target);
+            }
         } else if self.level > self.target {
             self.level = (self.level - self.step).max(self.target);
         }
@@ -124,7 +142,7 @@ pub enum MixerMsg {
 pub struct Mixer {
     prefill: usize,
     crossfade_frames: f32,
-    short_fade_frames: f32,
+    start_stop_frames: f32,
     current: Option<Source>,
     next: Option<Source>,
     inbox: Consumer<MixerMsg>,
@@ -142,7 +160,7 @@ impl Mixer {
         Self {
             prefill: (rate * prefill_secs) as usize * 2,
             crossfade_frames: rate * CROSSFADE_SECS,
-            short_fade_frames: rate * SHORT_FADE_SECS,
+            start_stop_frames: rate * START_STOP_FADE_SECS,
             current: None,
             next: None,
             inbox,
@@ -168,7 +186,7 @@ impl Mixer {
     }
 
     fn update_gains(&mut self) {
-        let step = self.gain_block_secs / SHORT_FADE_SECS;
+        let step = self.gain_block_secs / NORMALIZE_FADE_SECS;
         let target = if self.normalize { 1.0 } else { 0.0 };
         self.normalize_mix += (target - self.normalize_mix).clamp(-step, step);
         for s in [self.current.as_mut(), self.next.as_mut()].into_iter().flatten() {
@@ -182,11 +200,12 @@ impl Mixer {
             match msg {
                 MixerMsg::Play(source) => self.queue(source),
                 MixerMsg::Stop => {
-                    if let Some(n) = self.next.take() {
+                    if let Some(n) = self.next.take_if(|n| !n.audible()) {
                         self.retire(n);
                     }
-                    if let Some(c) = self.current.as_mut() {
-                        c.fade_to(0.0, self.short_fade_frames);
+                    // Both, when stopped in the middle of a crossfade.
+                    for s in [self.current.as_mut(), self.next.as_mut()].into_iter().flatten() {
+                        s.fade_out(self.start_stop_frames);
                     }
                 }
             }
@@ -199,10 +218,14 @@ impl Mixer {
         let was_started = n.ever_started;
         n.update_buffering(self.prefill);
         if n.ever_started && !was_started {
-            // The new station is ready: crossfade.
-            n.fade_to(1.0, self.crossfade_frames);
-            if let Some(c) = self.current.as_mut() {
-                c.fade_to(0.0, self.crossfade_frames);
+            match self.current.as_mut().filter(|c| c.target > 0.0) {
+                // The new station is ready: crossfade.
+                Some(c) => {
+                    n.fade_to(1.0, self.crossfade_frames);
+                    c.fade_to(0.0, self.crossfade_frames);
+                }
+                // Started again during or after a stop's fade-out, which keeps its own pace.
+                None => n.fade_to(1.0, self.start_stop_frames),
             }
         } else if !n.ever_started && n.consumer.is_abandoned() {
             // The new station failed before playing: drop it and fade out the old one.
@@ -210,7 +233,9 @@ impl Mixer {
                 self.retire(n);
             }
             if let Some(c) = self.current.as_mut() {
-                c.fade_to(0.0, self.short_fade_frames);
+                if c.target > 0.0 {
+                    c.fade_out(self.start_stop_frames);
+                }
             }
         }
     }
@@ -247,14 +272,13 @@ impl Mixer {
             // Switched again before the previous pick was ready: skip it.
             self.retire(old);
         }
-        let current_audible = self.current.as_ref().is_some_and(|c| c.target > 0.0 && !c.finished());
-        if current_audible {
+        if self.current.as_ref().is_some_and(Source::audible) {
             self.next = Some(source);
         } else {
             if let Some(c) = self.current.take() {
                 self.retire(c);
             }
-            source.fade_to(1.0, self.short_fade_frames);
+            source.fade_to(1.0, self.start_stop_frames);
             self.current = Some(source);
         }
     }
@@ -334,7 +358,7 @@ mod tests {
         let (a, mut fa) = source(10_000);
         fill(&mut fa, 1.0, 9_000);
         let _ = tx.push(MixerMsg::Play(a));
-        render(&mut m, 500);
+        render(&mut m, 1_000);
 
         let (b, mut fb) = source(10_000);
         fill(&mut fb, -1.0, 9_000);
@@ -358,11 +382,11 @@ mod tests {
         let (a, mut fa) = source(10_000);
         fill(&mut fa, 1.0, 9_000);
         let _ = tx.push(MixerMsg::Play(a));
-        render(&mut m, 500);
+        render(&mut m, 1_000);
 
         let (b, _fb) = source(10_000); // nothing buffered yet
         let _ = tx.push(MixerMsg::Play(b));
-        let out = render(&mut m, 500);
+        let out = render(&mut m, 1_000);
         assert!(out.iter().all(|s| (s - 1.0).abs() < 1e-4));
         assert!(m.is_buffering());
     }
@@ -373,13 +397,13 @@ mod tests {
         let (a, mut fa) = source(10_000);
         fill(&mut fa, 1.0, 9_000);
         let _ = tx.push(MixerMsg::Play(a));
-        render(&mut m, 500);
+        render(&mut m, 1_000);
 
         let (b, fb) = source(10_000);
         let _ = tx.push(MixerMsg::Play(b));
         render(&mut m, 100);
         drop(fb); // decoder gave up before producing anything
-        let out = render(&mut m, 500);
+        let out = render(&mut m, 1_000);
         assert_eq!(*out.last().unwrap(), 0.0);
         assert!(fa.cancel.load(Ordering::Relaxed));
     }
@@ -426,12 +450,82 @@ mod tests {
         let (a, mut fa) = source(10_000);
         fill(&mut fa, 1.0, 9_000);
         let _ = tx.push(MixerMsg::Play(a));
-        render(&mut m, 500);
+        render(&mut m, 1_000);
         let _ = tx.push(MixerMsg::Stop);
-        let out = render(&mut m, 500);
+        let out = render(&mut m, 1_000);
         assert!(out[0] > 0.9, "no hard cut: {}", out[0]);
         assert_eq!(*out.last().unwrap(), 0.0);
         assert!(fa.cancel.load(Ordering::Relaxed));
+    }
+
+    #[test]
+    fn first_station_fades_in_after_buffering_not_during_it() {
+        let (mut m, mut tx, _dead) = mixer();
+        let (a, mut fa) = source(5_000);
+        let _ = tx.push(MixerMsg::Play(a));
+        render(&mut m, 2_000); // connecting takes longer than the fade
+        fill(&mut fa, 1.0, 3_000);
+        let out = render(&mut m, 1_000);
+        assert!(out[0] < 0.05, "starts quiet: {}", out[0]);
+        assert!((0.6..0.8).contains(&out[375]), "halfway: {}", out[375]);
+        assert!((out[999] - 1.0).abs() < 1e-4);
+    }
+
+    /// The largest step between two neighbouring samples; a hard cut shows up as a big one.
+    fn largest_jump(out: &[f32]) -> f32 {
+        out.windows(2).map(|w| (w[1] - w[0]).abs()).fold(0.0, f32::max)
+    }
+
+    #[test]
+    fn stop_during_a_crossfade_fades_both_stations() {
+        let (mut m, mut tx, dead) = mixer();
+        let (a, mut fa) = source(10_000);
+        fill(&mut fa, 1.0, 9_000);
+        let _ = tx.push(MixerMsg::Play(a));
+        render(&mut m, 1_000);
+        let (b, mut fb) = source(10_000);
+        fill(&mut fb, 1.0, 9_000);
+        let _ = tx.push(MixerMsg::Play(b));
+        let mut out = render(&mut m, 500);
+        let _ = tx.push(MixerMsg::Stop);
+        out.extend(render(&mut m, 1_000));
+        assert!(largest_jump(&out) < 0.02, "no hard cut: {}", largest_jump(&out));
+        assert_eq!(*out.last().unwrap(), 0.0);
+        assert_eq!(dead.slots(), 2);
+    }
+
+    #[test]
+    fn stop_with_little_buffered_still_fades_to_silence() {
+        let (mut m, mut tx, _dead) = mixer();
+        let (a, mut fa) = source(10_000);
+        fill(&mut fa, 1.0, 1_200);
+        let _ = tx.push(MixerMsg::Play(a));
+        let mut out = render(&mut m, 1_000);
+        let _ = tx.push(MixerMsg::Stop);
+        drop(fa); // the decoder exits, 200 frames are left
+        out.extend(render(&mut m, 500));
+        assert!(largest_jump(&out) < 0.02, "no hard cut: {}", largest_jump(&out));
+        assert_eq!(*out.last().unwrap(), 0.0);
+    }
+
+    #[test]
+    fn play_during_the_stop_fade_lets_it_finish() {
+        let (mut m, mut tx, _dead) = mixer();
+        let (a, mut fa) = source(10_000);
+        fill(&mut fa, 1.0, 9_000);
+        let _ = tx.push(MixerMsg::Play(a));
+        let mut out = render(&mut m, 1_000);
+        let _ = tx.push(MixerMsg::Stop);
+        out.extend(render(&mut m, 200));
+        let (b, mut fb) = source(10_000);
+        let _ = tx.push(MixerMsg::Play(b));
+        out.extend(render(&mut m, 1_000));
+        assert_eq!(*out.last().unwrap(), 0.0, "the old station is gone");
+        assert!(m.is_buffering());
+        fill(&mut fb, 1.0, 9_000);
+        out.extend(render(&mut m, 1_000));
+        assert!(largest_jump(&out) < 0.02, "no hard cut: {}", largest_jump(&out));
+        assert!((out.last().unwrap() - 1.0).abs() < 1e-4);
     }
 
     #[test]
@@ -440,7 +534,7 @@ mod tests {
         let (a, mut fa) = source(10_000);
         fill(&mut fa, 1.0, 9_000);
         let _ = tx.push(MixerMsg::Play(a));
-        render(&mut m, 500);
+        render(&mut m, 1_000);
         let (b, fb) = source(10_000);
         let _ = tx.push(MixerMsg::Play(b));
         render(&mut m, 10);
