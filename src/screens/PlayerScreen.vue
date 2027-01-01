@@ -3,6 +3,7 @@ import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import AppIcon from "../components/AppIcon.vue";
 import DeleteStationDialog from "../components/DeleteStationDialog.vue";
+import SleepTimer from "../components/SleepTimer.vue";
 import StationRow from "../components/StationRow.vue";
 import StationTile from "../components/StationTile.vue";
 import WaveBars from "../components/WaveBars.vue";
@@ -102,16 +103,19 @@ function toggleFavorite(s: Station) {
             </span>
           </span>
         </button>
-        <button
-          v-if="player.station"
-          class="flex size-11 shrink-0 items-center justify-center rounded-full"
-          :class="isFavorite ? 'text-favorite' : 'text-muted'"
-          :aria-label="isFavorite ? t('common.removeFromFavorites') : t('common.addToFavorites')"
-          :aria-pressed="isFavorite"
-          @click="toggleFavorite(player.station)"
-        >
-          <AppIcon name="heart" :size="22" :filled="isFavorite" />
-        </button>
+        <!-- Narrower than the usual 44 px, so the two icons sit close together. -->
+        <div v-if="player.station" class="-mx-1.5 flex shrink-0">
+          <SleepTimer />
+          <button
+            class="flex h-11 w-[34px] items-center justify-center rounded-full"
+            :class="isFavorite ? 'text-favorite' : 'text-muted'"
+            :aria-label="isFavorite ? t('common.removeFromFavorites') : t('common.addToFavorites')"
+            :aria-pressed="isFavorite"
+            @click="toggleFavorite(player.station)"
+          >
+            <AppIcon name="heart" :size="22" :filled="isFavorite" />
+          </button>
+        </div>
       </div>
 
       <div class="relative">
