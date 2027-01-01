@@ -30,13 +30,14 @@ Tauri 2 + Rust backend, Vue 3 + TypeScript + Tailwind CSS 4 + Pinia frontend, bu
 
 ```
 src/                      Vue UI
-  App.vue                 screen switch (no router; 5 design screens + Settings, Language, About, Licenses; Browse kept alive)
-  screens/                one component per design screen, plus Settings (gear on the player: theme, schedule, language,
+  App.vue                 screen switch (no router; 5 design screens + Song history, Settings, Language, About, Licenses; Browse kept alive)
+  screens/                one component per design screen, Song history (clock on the player), plus Settings (gear on the player: theme, schedule, language,
                           About), Schedule (from Settings), Language and About (from Settings) and Licenses (from About)
   components/             StationTile (logo + initials fallback), StationRow, NowPlayingBar, ToggleSwitch,
                           CategoryPicker (Browse "All countries/…" list),
                           WaveBars, EqSlider, TimeField, AppIcon, LanguagePicker (self-contained list, used by the Language screen)
   stores/                 Pinia: player (playback + volume + EQ), library (favorites, recents), theme,
+                          history (songs heard, watches the player store),
                           browse (search, genre/country/language picks, Filters options), language,
                           schedule (weekly start/stop times),
                           startup ("Play when the computer starts"),
@@ -48,7 +49,8 @@ src/                      Vue UI
   lib/errors.ts           maps the Rust side's English error sentences to translated ones (keep in step)
   lib/api.ts              typed wrappers for every Rust command + the player event
   lib/types.ts            TS mirrors of the Rust types (keep in sync)
-  lib/persist.ts          tauri-plugin-store files: settings.json, library.json
+  lib/persist.ts          tauri-plugin-store files: settings.json, library.json, history.json
+  lib/history.ts          song history rules, pure; tested by tests/history.test.mjs
   lib/schedule.ts         weekly schedule date logic, pure; tested by tests/schedule.test.mjs
   lib/about.ts            publisher, website, support email (keep in step with the Flatpak metainfo)
   generated/licenses.json every shipped crate/npm package + license texts; from scripts/gen-licenses.mjs
@@ -139,7 +141,7 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
 - Accessibility as in the design: real `<button>`s, `aria-label` on icon-only buttons,
   44 px touch targets.
 - Persist user data only through `lib/persist.ts`. Saved settings: theme, language, volume, muted, normalizeVolume,
-  equalizer, filters, lastStation, recentPicks, closeToTray, schedule, playOnStartup (settings.json); favorites, recents (library.json). The store plugin
+  equalizer, filters, lastStation, recentPicks, closeToTray, schedule, playOnStartup (settings.json); favorites, recents (library.json); songs (history.json). The store plugin
   saves 300 ms after a change and again on exit.
 
 ## Translations
@@ -204,6 +206,12 @@ Linux the tray image is written to the app cache folder so the host can read it 
 the Flatpak builds libayatana-appindicator from `flatpak/modules/` (copied from Flathub's
 shared-modules) and talks to `org.kde.StatusNotifierWatcher`. On macOS a Dock click reopens the
 window.
+
+Song history: `stores/history.ts` logs each new title line with station and time, newest first, 500 at
+most, only on the computer. Lines without letters or digits, or equal to the station name, don't count
+as songs. A station that plays 30 s without a title gets one entry with `line: null` ("No song info from
+this station"), replaced if titles arrive after all. The same line on the same station within 15 minutes,
+or in the same listen (reconnects), is logged once. "Search online" opens a Google search in the browser.
 
 Weekly schedule: off by default; start and stop times per day, 24-hour, local time. `stores/schedule.ts`
 acts only when a start or stop time passes (also one missed during sleep), so a manual Play or Stop

@@ -115,6 +115,24 @@
       "classical": "Clásica"
     }
   },
+  "history": {
+    "title": "Historial de canciones",
+    "now": "Ahora",
+    "noSongInfo": "Esta emisora no envía datos de canciones",
+    "copy": "Copiar título",
+    "copied": "Copiado",
+    "search": "Buscar en línea",
+    "clear": "Borrar el historial de canciones",
+    "clearTitle": "¿Borrar el historial de canciones?",
+    "clearText": "Se eliminarán todas las canciones guardadas. No se puede deshacer.",
+    "clearConfirm": "Borrar",
+    "cancel": "Cancelar",
+    "savedHint": "Se guarda solo en este ordenador. Conserva las últimas {n} canciones.",
+    "empty": "Aún no hay canciones",
+    "emptyHint": "Las canciones que escuches aparecerán aquí con la emisora y la hora. Algunas emisoras no envían los títulos; en ese caso solo se muestra la emisora.",
+    "copyFailed": "No se pudo copiar el título: {error}",
+    "searchFailed": "No se pudo abrir la búsqueda: {error}"
+  },
   "station": {
     "title": "Emisora",
     "tags": "Etiquetas",

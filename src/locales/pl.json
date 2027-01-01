@@ -115,6 +115,24 @@
       "classical": "Klasyka"
     }
   },
+  "history": {
+    "title": "Historia utworów",
+    "now": "Teraz",
+    "noSongInfo": "Ta stacja nie podaje informacji o utworach",
+    "copy": "Kopiuj tytuł",
+    "copied": "Skopiowano",
+    "search": "Szukaj w sieci",
+    "clear": "Wyczyść historię utworów",
+    "clearTitle": "Wyczyścić historię utworów?",
+    "clearText": "Wszystkie zapisane utwory zostaną usunięte. Tego nie można cofnąć.",
+    "clearConfirm": "Wyczyść",
+    "cancel": "Anuluj",
+    "savedHint": "Zapisywana tylko na tym komputerze. Limit utworów: {n}.",
+    "empty": "Nie ma jeszcze utworów",
+    "emptyHint": "Usłyszane utwory pojawią się tutaj ze stacją i godziną. Niektóre stacje nie podają tytułów, wtedy widać tylko stację.",
+    "copyFailed": "Nie udało się skopiować tytułu: {error}",
+    "searchFailed": "Nie udało się otworzyć wyszukiwania: {error}"
+  },
   "station": {
     "title": "Stacja",
     "tags": "Tagi",

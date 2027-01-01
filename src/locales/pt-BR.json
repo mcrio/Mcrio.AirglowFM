@@ -115,6 +115,24 @@
       "classical": "Clássica"
     }
   },
+  "history": {
+    "title": "Histórico de músicas",
+    "now": "Agora",
+    "noSongInfo": "Esta rádio não envia dados das músicas",
+    "copy": "Copiar título",
+    "copied": "Copiado",
+    "search": "Buscar na internet",
+    "clear": "Limpar o histórico de músicas",
+    "clearTitle": "Limpar o histórico de músicas?",
+    "clearText": "Todas as músicas salvas serão removidas. Não é possível desfazer.",
+    "clearConfirm": "Limpar",
+    "cancel": "Cancelar",
+    "savedHint": "Salvo somente neste computador. Mantém as últimas {n} músicas.",
+    "empty": "Nenhuma música ainda",
+    "emptyHint": "As músicas que você ouvir aparecerão aqui com a rádio e o horário. Algumas rádios não enviam os títulos; nesse caso, só a rádio é listada.",
+    "copyFailed": "Não foi possível copiar o título: {error}",
+    "searchFailed": "Não foi possível abrir a busca: {error}"
+  },
   "station": {
     "title": "Rádio",
     "tags": "Tags",
