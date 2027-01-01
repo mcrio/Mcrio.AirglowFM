@@ -15,9 +15,8 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 - Weekly schedule (Settings, Playback): starts the last station and stops it at the times you set
   for each day of the week. Off by default. It works while the app is running, in its window or in
   the tray. Opening the app during the scheduled hours starts the station.
-- Volume normalization: stations play at a similar loudness, so you don't have to reach for the
-  volume when you switch. On by default, which makes most stations a little quieter than before;
-  the switch is in Settings under Playback.
+- Volume normalization in Settings, off by default: stations play at a similar loudness, so you
+  don't have to reach for the volume when you switch. It makes most stations a little quieter.
 - "Play when the computer starts" in Settings, off by default: Airglow FM opens when you sign in
   and plays the last station. If the network isn't up yet, it keeps trying for five minutes.
   Opening the app by hand doesn't start the radio, except during the weekly schedule's hours.

@@ -103,7 +103,7 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
 - Events to the UI: `player://event`, `{kind: "state" | "title", stationId, ...}`; states are connecting, reconnecting, playing,
   stopped, error. The UI
   ignores events for a station it has switched away from.
-- Volume normalization (on by default, `audio/loudness.rs`): each decoder thread measures its station
+- Volume normalization (off by default, a deliberate choice; `audio/loudness.rs`): each decoder thread measures its station
   (BS.1770 / EBU R128 gated loudness over the last 3 minutes) and publishes a gain towards -17 LUFS
   (+10 to -15 dB, boosts limited to 1 dB per second heard); the mixer glides to it (3 dB/s down,
   1 dB/s up). It levels stations, not the dynamics within one. Loudness per station is remembered
