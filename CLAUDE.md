@@ -33,7 +33,7 @@ src/                      Vue UI
   App.vue                 screen switch (no router; 5 design screens + Add station, Song history, Settings, Language, About, Licenses; Browse kept alive)
   screens/                one component per design screen, Add station (+ next to Favorites; also edits), Song history (clock on the player), plus Settings (gear on the player: theme, schedule, language,
                           About), Schedule (from Settings), Language and About (from Settings) and Licenses (from About)
-  components/             StationTile (logo + initials fallback), StationRow, NowPlayingBar, ToggleSwitch,
+  components/             StationTile (logo + initials fallback), StationRow, FavoritesList (player list: add/remove animation, drag to sort), NowPlayingBar, ToggleSwitch,
                           DeleteStationDialog (asks before deleting a station added by URL),
                           CategoryPicker (Browse "All countries/…" list),
                           SleepTimer (moon button + menu on the player), WaveBars, EqSlider, TimeField, AppIcon, LanguagePicker (self-contained list, used by the Language screen)
@@ -54,6 +54,7 @@ src/                      Vue UI
   lib/persist.ts          tauri-plugin-store files: settings.json, library.json, history.json
   lib/history.ts          song history rules, pure; tested by tests/history.test.mjs
   lib/customStation.ts    stations added by URL: ids, link checks, pure; tested by tests/customStation.test.mjs
+  lib/reorder.ts          drag-to-sort rules, pure; tested by tests/reorder.test.mjs
   lib/schedule.ts         weekly schedule date logic, pure; tested by tests/schedule.test.mjs
   lib/surprise.ts         "Surprise me" pick, pure; tested by tests/surprise.test.mjs
   lib/about.ts            publisher, website, support email (keep in step with the Flatpak metainfo)
@@ -246,7 +247,7 @@ station, song, state text, logo URL, playing/paused/stopped) in MPRIS (Linux), S
 to the main window's HWND) and Now Playing (macOS), and sends Play, Pause, Toggle and Stop back as
 `media://command`; Pause stops (a live stream can't pause). A picked station that isn't playing is
 reported as paused, so the Play key resumes it. Next, previous and seeking are off. No keyboard
-shortcuts in the app (a deliberate choice): media keys come only through these system controls. The MPRIS
+shortcuts in the app (a deliberate choice; Alt + Up/Down on a focused favorite only sorts the list): media keys come only through these system controls. The MPRIS
 name is `org.mpris.MediaPlayer2.<FLATPAK_ID>` in Flatpak (owned without extra finish-args) and
 `org.mpris.MediaPlayer2.airglow_fm` elsewhere. Windows and macOS work on the main thread only.
 
@@ -257,6 +258,11 @@ may not be up), never one by hand. With the weekly schedule on it stays silent o
 launch agent (macOS). In Flatpak the Background portal writes it (no finish-args); it can't be queried, so
 there the saved `playOnStartup` is shown, elsewhere the real entry. Release builds rewrite an existing entry
 at launch, so it follows a renamed AppImage.
+
+Sorting favorites: `FavoritesList.vue` uses pointer events, not HTML5 drag and drop, and starts after 5 px, so
+clicks still work. During a drag it only sets transforms on the row elements; the order changes once, on the drop.
+The grip icon shows only on the row being dragged (a deliberate choice), and new favorites still go to the top.
+Touch scrolls the list and doesn't sort.
 
 Favorites file: Settings exports and imports `{format: "airglow-fm-favorites", version: 1, stations}`. Import
 only adds (new stations go below the current favorites, duplicates are skipped). `favorites.rs` checks ids

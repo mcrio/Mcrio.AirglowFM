@@ -3,8 +3,8 @@ import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import AppIcon from "../components/AppIcon.vue";
 import DeleteStationDialog from "../components/DeleteStationDialog.vue";
+import FavoritesList from "../components/FavoritesList.vue";
 import SleepTimer from "../components/SleepTimer.vue";
-import StationRow from "../components/StationRow.vue";
 import StationTile from "../components/StationTile.vue";
 import WaveBars from "../components/WaveBars.vue";
 import { isCustom } from "../lib/customStation";
@@ -46,8 +46,11 @@ const volumeLabel = computed(() =>
 const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid));
 
 const deleteDialog = ref<InstanceType<typeof DeleteStationDialog> | null>(null);
+/** Only the heart animates the favorites list; the saved list appears at once when the app opens. */
+const animateFavorites = ref(false);
 /** A station added by URL exists only in the favorites, so taking its heart away deletes it: ask first. */
 function toggleFavorite(s: Station) {
+  animateFavorites.value = true;
   if (isCustom(s) && isFavorite.value) deleteDialog.value?.open();
   else library.toggleFavorite(s);
 }
@@ -183,19 +186,7 @@ function toggleFavorite(s: Station) {
       </button>
     </div>
 
-    <div class="-mt-1.5 flex min-h-0 grow flex-col gap-1 scroll-list">
-      <StationRow
-        v-for="s in library.favorites"
-        :key="s.stationuuid"
-        :station="s"
-        :playing="player.station?.stationuuid === s.stationuuid && player.isActive"
-        @play="player.play"
-        @open="emit('open', $event)"
-      />
-      <p v-if="library.favorites.length === 0" class="px-1 text-[13px] text-muted">
-        {{ t("player.favoritesEmpty") }}
-      </p>
-    </div>
+    <FavoritesList class="-mt-1.5 min-h-0 grow" :animate="animateFavorites" @open="emit('open', $event)" />
 
     <DeleteStationDialog v-if="player.station" ref="deleteDialog" :station="player.station" />
   </main>

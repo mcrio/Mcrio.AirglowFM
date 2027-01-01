@@ -30,6 +30,9 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 - Export and import favorites (Settings, Favorites): save them to a file as a backup or to move them
   to another computer. Importing adds the file's stations below the favorites you already have and
   skips the ones already there.
+- Sort your favorites: press a station in the player's list and drag it up or down. The list scrolls
+  by itself near its edges, Esc puts the station back, and the new order is saved right away. With
+  the keyboard, Alt + Up/Down moves the focused station.
 - Add your own stations by URL: the + next to Favorites takes a direct stream or a .pls or .m3u
   playlist link, tests it and fills in the station's name if it sends one. Your stations are saved in
   your favorites, only on your computer, and can be edited or deleted from their details. Browse
@@ -47,6 +50,8 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 - The tray menu always offers "Show window", which brings the window to the front even when it is
   open but buried behind other windows; "Hide window" is listed next to it while the window is
   open. Left-clicking the tray icon (Windows, macOS) hides the window only if it was in front.
+- Adding or removing a favorite on the player animates the list: the row slides in or out and the
+  others make room, instead of jumping. It stays still if your system is set to reduce motion.
 
 ## [1.1.0] - 2026-12-11
 
