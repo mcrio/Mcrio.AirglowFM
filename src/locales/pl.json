@@ -156,6 +156,7 @@
     "startup": "Uruchamianie",
     "playOnStartup": "Odtwarzaj po uruchomieniu komputera",
     "playOnStartupHint": "Otwiera Airglow FM po zalogowaniu i odtwarza ostatnią stację",
+    "playOnStartupScheduled": "Harmonogram tygodniowy jest włączony, więc gra tylko w zaplanowanych godzinach",
     "closeToTray": "Zamykaj do zasobnika",
     "closeToTrayHint": "Graj dalej w zasobniku po zamknięciu okna",
     "about": "O aplikacji Airglow FM"

@@ -156,6 +156,7 @@
     "startup": "Avvio",
     "playOnStartup": "Riproduci all'avvio del computer",
     "playOnStartupHint": "Apre Airglow FM quando accedi e riproduce l'ultima stazione",
+    "playOnStartupScheduled": "Il programma settimanale è attivo, quindi riproduce solo negli orari previsti",
     "closeToTray": "Chiudi nell'area di notifica",
     "closeToTrayHint": "Continua a suonare nell'area di notifica quando la finestra è chiusa",
     "about": "Informazioni su Airglow FM"

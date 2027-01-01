@@ -41,6 +41,11 @@ export const useScheduleStore = defineStore("schedule", () => {
     if (schedule.value.enabled && isOn(schedule.value, checkedAt.value)) start();
   }
 
+  /** False while the schedule is on and outside its hours: a launch at startup then stays silent. */
+  function allowsStartup(): boolean {
+    return !schedule.value.enabled || isOn(schedule.value, new Date());
+  }
+
   function start() {
     const player = usePlayerStore();
     if (!player.station || player.isActive) return;
@@ -87,5 +92,5 @@ export const useScheduleStore = defineStore("schedule", () => {
     save({ ...schedule.value, days: schedule.value.days.map((d) => ({ ...d, start, stop })) });
   }
 
-  return { schedule, next, init, setEnabled, setDay, setAllTimes };
+  return { schedule, next, init, allowsStartup, setEnabled, setDay, setAllTimes };
 });

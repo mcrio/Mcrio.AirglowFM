@@ -156,6 +156,7 @@
     "startup": "起動",
     "playOnStartup": "コンピューターの起動時に再生",
     "playOnStartupHint": "サインイン時に Airglow FM を開き、最後の放送局を再生します",
+    "playOnStartupScheduled": "週間スケジュールがオンのため、予定の時間帯にのみ再生します",
     "closeToTray": "閉じるとトレイに格納",
     "closeToTrayHint": "ウィンドウを閉じてもトレイで再生を続けます",
     "about": "Airglow FM について"

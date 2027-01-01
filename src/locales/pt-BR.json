@@ -156,6 +156,7 @@
     "startup": "Inicialização",
     "playOnStartup": "Tocar ao ligar o computador",
     "playOnStartupHint": "Abre o Airglow FM quando você entra no sistema e toca a última estação",
+    "playOnStartupScheduled": "A programação semanal está ativada, então só toca nos horários programados",
     "closeToTray": "Fechar para a bandeja",
     "closeToTrayHint": "Continuar tocando na bandeja quando a janela for fechada",
     "about": "Sobre o Airglow FM"

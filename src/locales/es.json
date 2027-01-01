@@ -156,6 +156,7 @@
     "startup": "Inicio",
     "playOnStartup": "Reproducir al iniciar el ordenador",
     "playOnStartupHint": "Abre Airglow FM al iniciar sesión y reproduce la última emisora",
+    "playOnStartupScheduled": "El horario semanal está activado, así que solo suena en las horas programadas",
     "closeToTray": "Cerrar a la bandeja",
     "closeToTrayHint": "Seguir sonando en la bandeja al cerrar la ventana",
     "about": "Acerca de Airglow FM"

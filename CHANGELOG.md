@@ -17,6 +17,7 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 - "Play when the computer starts" in Settings, off by default: Airglow FM opens when you sign in
   and plays the last station. If the network isn't up yet, it keeps trying for five minutes.
   Opening the app by hand doesn't start the radio, except during the weekly schedule's hours.
+  While the schedule is on, signing in outside its hours opens the app without playing.
 
 ### Changed
 

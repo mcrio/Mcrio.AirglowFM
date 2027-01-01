@@ -156,6 +156,7 @@
     "startup": "Başlangıç",
     "playOnStartup": "Bilgisayar açılınca çal",
     "playOnStartupHint": "Oturum açtığınızda Airglow FM'i açar ve son istasyonu çalar",
+    "playOnStartupScheduled": "Haftalık program açık, bu yüzden yalnızca programlanan saatlerde çalar",
     "closeToTray": "Kapatınca tepsiye küçült",
     "closeToTrayHint": "Pencere kapatıldığında tepside çalmaya devam et",
     "about": "Airglow FM hakkında"

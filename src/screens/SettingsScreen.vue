@@ -111,6 +111,9 @@ const THEMES: { mode: ThemeMode; icon: "monitor" | "sun" | "moon"; label: string
           <span class="flex min-w-0 grow flex-col gap-0.5 py-2">
             <span class="font-semibold text-fg">{{ t("settings.playOnStartup") }}</span>
             <span class="text-xs text-muted">{{ t("settings.playOnStartupHint") }}</span>
+            <span v-if="startup.enabled && schedule.schedule.enabled" class="text-xs text-accent">
+              {{ t("settings.playOnStartupScheduled") }}
+            </span>
             <span v-if="startup.error" class="text-xs text-fg" role="alert">{{ errorText(startup.error) }}</span>
           </span>
           <ToggleSwitch

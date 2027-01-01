@@ -156,6 +156,7 @@
     "startup": "启动",
     "playOnStartup": "电脑启动时播放",
     "playOnStartupHint": "登录时打开 Airglow FM 并播放上次的电台",
+    "playOnStartupScheduled": "每周计划已开启，因此仅在计划时段内播放",
     "closeToTray": "关闭时最小化到托盘",
     "closeToTrayHint": "关闭窗口后在托盘中继续播放",
     "about": "关于 Airglow FM"

@@ -156,6 +156,7 @@
     "startup": "Pokretanje",
     "playOnStartup": "Sviraj kad se računar pokrene",
     "playOnStartupHint": "Otvara Airglow FM kad se prijaviš i pušta poslednju stanicu",
+    "playOnStartupScheduled": "Nedeljni raspored je uključen, pa svira samo u zakazano vreme",
     "closeToTray": "Zatvaranje u sistemsku traku",
     "closeToTrayHint": "Nastavi da sviraš u sistemskoj traci kad se prozor zatvori",
     "about": "O aplikaciji Airglow FM"

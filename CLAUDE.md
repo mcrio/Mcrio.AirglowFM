@@ -222,7 +222,7 @@ name is `org.mpris.MediaPlayer2.<FLATPAK_ID>` in Flatpak (owned without extra fi
 
 Play on startup: `startup/` registers the app to open at sign-in with `--autostart`; only such a launch
 plays the last station (`stores/startup.ts`, retried every 10 s for up to 5 minutes because the network
-may not be up), never one by hand. The window opens as usual. The entry is `~/.config/autostart/airglow-fm.desktop`
+may not be up), never one by hand. With the weekly schedule on it stays silent outside the scheduled hours. The window opens as usual. The entry is `~/.config/autostart/airglow-fm.desktop`
 (Linux), the user's `Run` key (Windows, named after the product so the NSIS uninstaller removes it) or a
 launch agent (macOS). In Flatpak the Background portal writes it (no finish-args); it can't be queried, so
 there the saved `playOnStartup` is shown, elsewhere the real entry. Release builds rewrite an existing entry

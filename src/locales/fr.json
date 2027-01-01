@@ -156,6 +156,7 @@
     "startup": "Démarrage",
     "playOnStartup": "Lire au démarrage de l’ordinateur",
     "playOnStartupHint": "Ouvre Airglow FM à l’ouverture de session et lit la dernière station",
+    "playOnStartupScheduled": "Le programme hebdomadaire est activé : la lecture n’a lieu qu’aux heures prévues",
     "closeToTray": "Fermer dans la zone de notification",
     "closeToTrayHint": "Continuer la lecture dans la zone de notification quand la fenêtre est fermée",
     "about": "À propos d’Airglow FM"

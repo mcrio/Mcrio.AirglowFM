@@ -156,6 +156,7 @@
     "startup": "Systemstart",
     "playOnStartup": "Beim Start des Computers abspielen",
     "playOnStartupHint": "Öffnet Airglow FM bei der Anmeldung und spielt den letzten Sender",
+    "playOnStartupScheduled": "Der Wochenplan ist aktiv, daher wird nur zu den geplanten Zeiten abgespielt",
     "closeToTray": "In den Infobereich schließen",
     "closeToTrayHint": "Beim Schließen des Fensters im Infobereich weiterspielen",
     "about": "Über Airglow FM"

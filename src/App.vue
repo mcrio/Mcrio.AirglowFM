@@ -51,8 +51,9 @@ onMounted(async () => {
   await Promise.all([library.load(), browse.load()]);
   await player.init();
   await Promise.all([useTrayStore().init(), useMediaControlsStore().init()]);
-  await useStartupStore().init();
+  // The schedule first: while it is on, it decides whether a launch at startup plays.
   await useScheduleStore().init();
+  await useStartupStore().init();
 });
 
 function navigate(to: Screen) {
