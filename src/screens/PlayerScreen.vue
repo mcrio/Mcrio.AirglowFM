@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import AppIcon from "../components/AppIcon.vue";
 import StationRow from "../components/StationRow.vue";
@@ -37,6 +37,13 @@ const volumeLabel = computed(() =>
     : (player.volume / 100).toLocaleString(locale.value, { style: "percent" }),
 );
 const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid));
+
+/** Only the heart animates the favorites list; the saved list appears at once when the app opens. */
+const animateFavorites = ref(false);
+function toggleFavorite(station: Station) {
+  animateFavorites.value = true;
+  library.toggleFavorite(station);
+}
 </script>
 
 <template>
@@ -95,7 +102,7 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
           :class="isFavorite ? 'text-favorite' : 'text-muted'"
           :aria-label="isFavorite ? t('common.removeFromFavorites') : t('common.addToFavorites')"
           :aria-pressed="isFavorite"
-          @click="library.toggleFavorite(player.station)"
+          @click="toggleFavorite(player.station)"
         >
           <AppIcon name="heart" :size="22" :filled="isFavorite" />
         </button>
@@ -157,18 +164,76 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
       <h2 class="m-0 text-[17px] font-bold">{{ t("player.favorites") }}</h2>
     </div>
 
-    <div class="-mt-1.5 flex min-h-0 grow flex-col gap-1 scroll-list">
+    <TransitionGroup
+      tag="div"
+      name="favorite"
+      :css="animateFavorites"
+      class="relative -mt-1.5 flex min-h-0 grow flex-col gap-1 scroll-list"
+    >
       <StationRow
         v-for="s in library.favorites"
         :key="s.stationuuid"
+        class="favorite-row"
         :station="s"
         :playing="player.station?.stationuuid === s.stationuuid && player.isActive"
         @play="player.play"
         @open="emit('open', $event)"
       />
-      <p v-if="library.favorites.length === 0" class="px-1 text-[13px] text-muted">
+      <p v-if="library.favorites.length === 0" key="empty" class="favorites-empty px-1 text-[13px] text-muted">
         {{ t("player.favoritesEmpty") }}
       </p>
-    </div>
+    </TransitionGroup>
   </main>
 </template>
+
+<style scoped>
+/* A new favorite opens its space and then fades in; a removed one fades out as its space closes. */
+.favorite-row.favorite-enter-active,
+.favorite-row.favorite-leave-active {
+  overflow: hidden;
+  pointer-events: none;
+}
+.favorite-row.favorite-enter-active {
+  transition:
+    height 280ms cubic-bezier(0.2, 0, 0, 1),
+    margin-top 280ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 220ms ease-out 80ms,
+    transform 280ms cubic-bezier(0.2, 0, 0, 1) 40ms;
+}
+.favorite-row.favorite-leave-active {
+  transition:
+    height 240ms cubic-bezier(0.2, 0, 0, 1) 60ms,
+    margin-top 240ms cubic-bezier(0.2, 0, 0, 1) 60ms,
+    opacity 160ms ease-out,
+    transform 200ms ease-in;
+}
+.favorite-row.favorite-enter-from,
+.favorite-row.favorite-leave-to {
+  height: 0;
+  /* Cancels the list's 4 px gap and the row's 1 px border, which height: 0 keeps. */
+  margin-top: -5px;
+  opacity: 0;
+  transform: translateX(-12px);
+}
+
+.favorites-empty.favorite-enter-active {
+  transition: opacity 200ms ease-out 140ms;
+}
+/* Out of the flow, so the first favorite opens in its place rather than above it. */
+.favorites-empty.favorite-leave-active {
+  position: absolute;
+  inset-inline: 0;
+  transition: opacity 100ms ease-out;
+}
+.favorites-empty.favorite-enter-from,
+.favorites-empty.favorite-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favorite-row,
+  .favorites-empty {
+    transition: none !important;
+  }
+}
+</style>

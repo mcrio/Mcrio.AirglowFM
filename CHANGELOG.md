@@ -35,6 +35,8 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 - The tray menu always offers "Show window", which brings the window to the front even when it is
   open but buried behind other windows; "Hide window" is listed next to it while the window is
   open. Left-clicking the tray icon (Windows, macOS) hides the window only if it was in front.
+- Adding or removing a favorite on the player animates the list: the row slides in or out and the
+  others make room, instead of jumping. It stays still if your system is set to reduce motion.
 
 ## [1.1.0] - 2026-12-11
 
