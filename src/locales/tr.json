@@ -12,7 +12,8 @@
     "reconnecting": "Yeniden bağlanıyor…",
     "addToFavorites": "Favorilere ekle",
     "removeFromFavorites": "Favorilerden çıkar",
-    "notListed": "Belirtilmemiş"
+    "notListed": "Belirtilmemiş",
+    "cancel": "İptal"
   },
   "titleBar": {
     "minimize": "Simge durumuna küçült",
@@ -126,7 +127,6 @@
     "clearTitle": "Şarkı geçmişi temizlensin mi?",
     "clearText": "Kayıtlı tüm şarkılar kaldırılacak. Bu işlem geri alınamaz.",
     "clearConfirm": "Temizle",
-    "cancel": "İptal",
     "savedHint": "Yalnızca bu bilgisayarda saklanır. Son {n} şarkı tutulur.",
     "empty": "Henüz şarkı yok",
     "emptyHint": "Dinlediğiniz şarkılar burada istasyon ve saatle birlikte görünür. Bazı istasyonlar şarkı adı göndermez; bu durumda yalnızca istasyon listelenir.",
@@ -156,6 +156,28 @@
     "linkCopied": "Yayın bağlantısı kopyalandı.",
     "copyFailed": "Bağlantı kopyalanamadı: {error}",
     "openFailed": "Web sitesi açılamadı: {error}"
+  },
+  "customStation": {
+    "addTitle": "İstasyon ekle",
+    "editTitle": "İstasyonu düzenle",
+    "link": "Yayın bağlantısı",
+    "linkHint": "Doğrudan yayın ya da .pls veya .m3u çalma listesi. İstasyonun web sayfası çalışmaz.",
+    "name": "Ad",
+    "namePlaceholder": "İstasyon gönderirse doldurulur",
+    "testing": "Bağlantı deneniyor…",
+    "works": "Bağlantı çalışıyor: {format}",
+    "invalidLink": "http:// veya https:// ile başlayan bir bağlantı girin",
+    "duplicate": "Bu bağlantı zaten favorilerinizde: {name}",
+    "nameMissing": "İstasyon için bir ad yazın",
+    "save": "Kaydet",
+    "localHint": "Yalnızca bu bilgisayara kaydedilir, herkese açık istasyon dizinine eklenmez.",
+    "addByUrl": "URL ile istasyon ekle",
+    "browseHint": "Bir istasyonun yayın bağlantısını biliyorsanız kendiniz ekleyebilirsiniz.",
+    "addedByYou": "Sizin eklediğiniz",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "deleteTitle": "{name} silinsin mi?",
+    "deleteText": "Favorilerinizden kaldırılacak. Geri getirmek için bağlantısını yeniden girmeniz gerekir."
   },
   "language": {
     "title": "Dil",
@@ -223,6 +245,7 @@
     "outputStuck": "Ses çıkışı yanıt vermiyor",
     "ended": "İstasyon yayını sonlandırdı",
     "lost": "İstasyonla bağlantı kesildi",
+    "webPage": "Bu bağlantı bir yayın değil, web sayfası açıyor",
     "unknownFormat": "Tanınmayan yayın biçimi",
     "noAudio": "Yayında ses yok",
     "noAudioFormat": "Yayının ses biçimi eksik",

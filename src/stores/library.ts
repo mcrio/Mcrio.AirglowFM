@@ -49,7 +49,16 @@ export const useLibraryStore = defineStore("library", () => {
     void libraryFile.set("recents", recents.value);
   }
 
-  /** Swaps in a fresher copy of a saved station (from Station details), keeping list order. */
+  /** Deletes a station added by URL from both lists. */
+  function remove(id: string) {
+    favorites.value = favorites.value.filter((s) => s.stationuuid !== id);
+    recents.value = recents.value.filter((s) => s.stationuuid !== id);
+    void libraryFile.set("favorites", favorites.value);
+    void libraryFile.set("recents", recents.value);
+  }
+
+  /** Swaps in a fresher copy of a saved station (from Station details, or edited by the user), keeping
+   *  list order. */
   function refresh(station: Station) {
     const swap = (list: Station[]) =>
       list.some((s) => s.stationuuid === station.stationuuid)
@@ -67,5 +76,5 @@ export const useLibraryStore = defineStore("library", () => {
     }
   }
 
-  return { favorites, recents, load, isFavorite, toggleFavorite, addFavorites, addRecent, refresh };
+  return { favorites, recents, load, isFavorite, toggleFavorite, addFavorites, addRecent, remove, refresh };
 });
