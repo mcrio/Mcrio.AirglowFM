@@ -5,15 +5,17 @@ import NowPlayingBar from "../components/NowPlayingBar.vue";
 import ToggleSwitch from "../components/ToggleSwitch.vue";
 import { endonym } from "../i18n";
 import { about } from "../lib/about";
+import { errorText } from "../lib/errors";
 import { useLanguageStore } from "../stores/language";
 import { usePlayerStore } from "../stores/player";
 import { useScheduleStore } from "../stores/schedule";
+import { useStartupStore } from "../stores/startup";
 import { type ThemeMode, useThemeStore } from "../stores/theme";
 import { useTrayStore } from "../stores/tray";
 
 /** Settings, behind the gear on the player: theme (System, Light, Dark), volume normalization, the
- *  weekly schedule (opens its own screen), "Close to tray", the UI language (opens the Language screen)
- *  and About. Every choice is saved by its store. */
+ *  weekly schedule (opens its own screen), Startup, "Close to tray", the UI language (opens the
+ *  Language screen) and About. Every choice is saved by its store. */
 const emit = defineEmits<{ back: []; navigate: ["schedule" | "language" | "about" | "player"] }>();
 
 const { t } = useI18n();
@@ -22,6 +24,7 @@ const language = useLanguageStore();
 const tray = useTrayStore();
 const schedule = useScheduleStore();
 const player = usePlayerStore();
+const startup = useStartupStore();
 
 const THEMES: { mode: ThemeMode; icon: "monitor" | "sun" | "moon"; label: string }[] = [
   { mode: "system", icon: "monitor", label: "settings.system" },
@@ -94,6 +97,27 @@ const THEMES: { mode: ThemeMode; icon: "monitor" | "sun" | "moon"; label: string
             <span class="shrink-0 text-muted">{{ t(schedule.schedule.enabled ? "schedule.on" : "schedule.off") }}</span>
             <AppIcon name="chevronRight" :size="16" class="shrink-0 text-muted" />
           </button>
+        </div>
+      </section>
+
+      <section class="flex shrink-0 flex-col gap-2.5" aria-labelledby="settings-startup">
+        <h2 id="settings-startup" class="m-0 text-[13px] font-semibold tracking-[0.04em] text-muted uppercase">
+          {{ t("settings.startup") }}
+        </h2>
+        <div
+          class="flex items-center gap-3 rounded-[20px] border py-1 pr-3 pl-4 text-[13px]"
+          :style="{ background: 'var(--ag-surface)', borderColor: 'var(--ag-surface-border)' }"
+        >
+          <span class="flex min-w-0 grow flex-col gap-0.5 py-2">
+            <span class="font-semibold text-fg">{{ t("settings.playOnStartup") }}</span>
+            <span class="text-xs text-muted">{{ t("settings.playOnStartupHint") }}</span>
+            <span v-if="startup.error" class="text-xs text-fg" role="alert">{{ errorText(startup.error) }}</span>
+          </span>
+          <ToggleSwitch
+            :checked="startup.enabled"
+            :label="t('settings.playOnStartup')"
+            @toggle="startup.set(!startup.enabled)"
+          />
         </div>
       </section>
 

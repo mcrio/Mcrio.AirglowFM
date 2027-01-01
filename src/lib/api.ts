@@ -45,6 +45,12 @@ export const api = {
   setCloseToTray: (on: boolean) => invoke<void>("set_close_to_tray", { on }),
   /** Turns the schedule's once-a-minute tick on or off (see `onScheduleTick`). */
   setScheduleClock: (on: boolean) => invoke<void>("set_schedule_clock", { on }),
+  /** Whether the system opens the app at sign-in; null where it can't be asked (Flatpak). */
+  startupEnabled: () => invoke<boolean | null>("startup_enabled"),
+  /** `reason` is shown by desktops that ask the user first. */
+  setStartupEnabled: (on: boolean, reason: string) => invoke<void>("set_startup_enabled", { on, reason }),
+  /** True once if the system opened the app at sign-in. */
+  takeStartupLaunch: () => invoke<boolean>("take_startup_launch"),
 };
 
 /** A new minute started; sent only while the schedule clock is on. */
@@ -55,6 +61,11 @@ export function onScheduleTick(handler: () => void): Promise<UnlistenFn> {
 /** Play/Stop picked in the tray menu. */
 export function onTrayTogglePlay(handler: () => void): Promise<UnlistenFn> {
   return listen("tray://toggle-play", () => handler());
+}
+
+/** The system opened the app at sign-in while it was already running. */
+export function onStartupLaunch(handler: () => void): Promise<UnlistenFn> {
+  return listen("startup://play", () => handler());
 }
 
 /** A media key or the system media controls asked for play, pause, play/pause or stop. */

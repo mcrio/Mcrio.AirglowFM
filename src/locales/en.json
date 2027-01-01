@@ -153,6 +153,9 @@
     "playback": "Playback",
     "normalizeVolume": "Volume normalization",
     "normalizeVolumeHint": "Play loud and quiet stations at a similar volume",
+    "startup": "Startup",
+    "playOnStartup": "Play when the computer starts",
+    "playOnStartupHint": "Opens Airglow FM when you sign in and plays the last station",
     "closeToTray": "Close to tray",
     "closeToTrayHint": "Keep playing in the tray when the window is closed",
     "about": "About Airglow FM"
@@ -179,6 +182,7 @@
   },
   "errors": {
     "radioBrowser": "The station directory didn't respond",
+    "startup": "Can't change the startup setting",
     "noStreamAddress": "This station has no playable stream address",
     "connect": "Can't connect to the station",
     "playlistRead": "Can't read the station's playlist",

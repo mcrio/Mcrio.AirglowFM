@@ -153,6 +153,9 @@
     "playback": "Reprodução",
     "normalizeVolume": "Normalização de volume",
     "normalizeVolumeHint": "Tocar estações altas e baixas em um volume parecido",
+    "startup": "Inicialização",
+    "playOnStartup": "Tocar ao ligar o computador",
+    "playOnStartupHint": "Abre o Airglow FM quando você entra no sistema e toca a última estação",
     "closeToTray": "Fechar para a bandeja",
     "closeToTrayHint": "Continuar tocando na bandeja quando a janela for fechada",
     "about": "Sobre o Airglow FM"
@@ -179,6 +182,7 @@
   },
   "errors": {
     "radioBrowser": "O diretório de rádios não respondeu",
+    "startup": "Não foi possível alterar a configuração de inicialização",
     "noStreamAddress": "Esta rádio não tem um endereço de transmissão reproduzível",
     "connect": "Não foi possível conectar à rádio",
     "playlistRead": "Não foi possível ler a playlist da rádio",

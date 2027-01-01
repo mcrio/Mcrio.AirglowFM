@@ -8,6 +8,7 @@ mod locale;
 mod media_controls;
 mod radio_browser;
 mod schedule_clock;
+mod startup;
 mod tray;
 
 use tauri::{Emitter, LogicalSize, Manager, WebviewWindow, WindowEvent};
@@ -23,8 +24,14 @@ pub const PLAYER_EVENT: &str = "player://event";
 pub fn run() {
     // Registered first: a second launch only brings the running window back. That matters most where
     // the tray icon can be hidden (GNOME without an extension) and the window was closed to the tray.
-    let single_instance =
-        tauri_plugin_single_instance::Builder::new().callback(|app, _args, _cwd| tray::show_window(app));
+    // A launch at sign-in, when the desktop has already restored the app, starts the radio instead.
+    let single_instance = tauri_plugin_single_instance::Builder::new().callback(|app, args, _cwd| {
+        if startup::is_startup_launch(&args) {
+            startup::relaunched(app);
+        } else {
+            tray::show_window(app);
+        }
+    });
     // Inside Flatpak the sandbox may only own D-Bus names under the app id.
     #[cfg(target_os = "linux")]
     let single_instance = match std::env::var("FLATPAK_ID") {
@@ -48,6 +55,9 @@ pub fn run() {
             app.manage(RadioBrowser::new()?);
             app.manage(tray::TrayState::new());
             app.manage(schedule_clock::ScheduleClock::default());
+            app.manage(startup::StartupState::new());
+            #[cfg(not(debug_assertions))]
+            std::thread::spawn(startup::refresh);
             // Without a tray (GNOME without an extension, or no StatusNotifier host) the app still
             // works; "close to tray" then just hides the window, and a second launch shows it.
             if let Err(e) = tray::create(app.handle()) {
@@ -99,6 +109,9 @@ pub fn run() {
             commands::close_to_tray,
             commands::set_close_to_tray,
             commands::set_schedule_clock,
+            commands::startup_enabled,
+            commands::set_startup_enabled,
+            commands::take_startup_launch,
         ])
         .build(tauri::generate_context!())
         .expect("error while building Airglow FM");
