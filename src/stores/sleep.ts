@@ -11,13 +11,19 @@ export const useSleepStore = defineStore("sleep", () => {
   /** The time picked for the running timer, in minutes. */
   const picked = ref<number | null>(null);
 
+  /** The last half minute, while the music fades out. */
+  const fading = ref(false);
+
   async function init() {
     const player = usePlayerStore();
     await onPlayerEvent((e) => {
       if (e.kind !== "sleepTimer") return;
       if (e.minutesLeft > 0) {
         // Late news from a timer that was just turned off doesn't count.
-        if (minutesLeft.value !== null) minutesLeft.value = e.minutesLeft;
+        if (minutesLeft.value !== null) {
+          minutesLeft.value = e.minutesLeft;
+          fading.value = e.fading;
+        }
         return;
       }
       // The backend has stopped the station. Stopping the player as well keeps the weekly schedule
@@ -29,16 +35,21 @@ export const useSleepStore = defineStore("sleep", () => {
     watch(
       () => player.state,
       (state) => {
-        if (state === "stopped") minutesLeft.value = picked.value = null;
+        if (state === "stopped") show(null);
       },
     );
   }
 
+  function show(minutes: number | null) {
+    minutesLeft.value = picked.value = minutes;
+    fading.value = false;
+  }
+
   /** Null turns it off. */
   function set(minutes: number | null) {
-    minutesLeft.value = picked.value = minutes;
+    show(minutes);
     void api.setSleepTimer(minutes);
   }
 
-  return { minutesLeft, picked, init, set };
+  return { minutesLeft, picked, fading, init, set };
 });

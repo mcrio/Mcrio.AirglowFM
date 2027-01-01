@@ -90,10 +90,11 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
             </span>
           </span>
         </button>
-        <div v-if="player.station" class="-mr-2 -ml-1.5 flex shrink-0">
+        <!-- Narrower than the usual 44 px, so the two icons sit close together. -->
+        <div v-if="player.station" class="-mx-1.5 flex shrink-0">
           <SleepTimer />
           <button
-            class="flex size-11 items-center justify-center rounded-full"
+            class="flex h-11 w-[34px] items-center justify-center rounded-full"
             :class="isFavorite ? 'text-favorite' : 'text-muted'"
             :aria-label="isFavorite ? t('common.removeFromFavorites') : t('common.addToFavorites')"
             :aria-pressed="isFavorite"

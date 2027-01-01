@@ -14,7 +14,7 @@ pub struct SleepTimer {
     length: Duration,
     started: Instant,
     started_wall: SystemTime,
-    reported: Option<u32>,
+    reported: Option<(u32, bool)>,
 }
 
 impl SleepTimer {
@@ -29,12 +29,13 @@ impl SleepTimer {
         self.length.saturating_sub(passed)
     }
 
-    /// Minutes left, rounded up, when that changed since the last call (so the UI hears of it once).
-    pub fn minutes_to_report(&mut self, remaining: Duration) -> Option<u32> {
-        let minutes = remaining.as_millis().div_ceil(60_000) as u32;
-        (self.reported != Some(minutes)).then(|| {
-            self.reported = Some(minutes);
-            minutes
+    /// Minutes left, rounded up, and whether the music is fading out; only when that changed since
+    /// the last call (so the UI hears of it once).
+    pub fn report(&mut self, remaining: Duration) -> Option<(u32, bool)> {
+        let report = (remaining.as_millis().div_ceil(60_000) as u32, remaining <= FADE);
+        (self.reported != Some(report)).then(|| {
+            self.reported = Some(report);
+            report
         })
     }
 }
@@ -55,15 +56,15 @@ mod tests {
     }
 
     #[test]
-    fn counts_down_and_reports_each_minute_once() {
+    fn counts_down_and_reports_each_change_once() {
         let (now, wall) = (Instant::now(), SystemTime::now());
         let mut timer = SleepTimer::new(secs(120), now, wall);
         let mut heard = Vec::new();
         for s in 0..=130 {
             let left = timer.remaining(now + secs(s), wall + secs(s));
-            heard.extend(timer.minutes_to_report(left).map(|m| (s, m)));
+            heard.extend(timer.report(left).map(|r| (s, r)));
         }
-        assert_eq!(heard, [(0, 2), (60, 1), (120, 0)]);
+        assert_eq!(heard, [(0, (2, false)), (60, (1, false)), (90, (1, true)), (120, (0, true))]);
     }
 
     #[test]

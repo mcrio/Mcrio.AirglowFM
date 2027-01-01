@@ -5,8 +5,8 @@ import { usePlayerStore } from "../stores/player";
 import { useSleepStore } from "../stores/sleep";
 import AppIcon from "./AppIcon.vue";
 
-/** The moon button on the player card and its menu. While the timer runs, the button is tinted and
- *  shows the minutes left. */
+/** The moon button on the player card and its menu. While the timer runs, the moon glows and the
+ *  minutes left slide out to its left, so the moon and the heart next to it stay in place. */
 const CHOICES = [15, 30, 45, 60, 90];
 
 const sleep = useSleepStore();
@@ -50,21 +50,19 @@ function pick(minutes: number | null) {
   <!-- Nothing to stop while the radio is off. After an error a running timer can still be turned off. -->
   <button
     ref="button"
-    class="flex size-11 items-center justify-center gap-0.5 rounded-full border disabled:cursor-default disabled:opacity-40"
-    :class="
-      running
-        ? 'border-accent/30 bg-accent/15 text-fg dark:border-accent/40 dark:bg-accent/25'
-        : 'border-transparent text-muted'
-    "
+    class="flex h-11 items-center rounded-full px-[7px] disabled:cursor-default disabled:opacity-40"
+    :class="running ? 'text-accent' : 'text-muted'"
     :disabled="!player.isActive && !running"
     :aria-label="label"
     aria-haspopup="dialog"
     @click="openMenu"
   >
-    <AppIcon name="moon" :size="running ? 13 : 20" />
-    <span v-if="sleep.minutesLeft !== null" class="text-xs font-semibold tabular-nums">
-      {{ number.format(sleep.minutesLeft) }}
-    </span>
+    <Transition name="countdown">
+      <span v-if="sleep.minutesLeft !== null" class="countdown text-[13px] font-semibold tabular-nums">
+        {{ number.format(sleep.minutesLeft) }}
+      </span>
+    </Transition>
+    <AppIcon name="moon" :size="20" :filled="running" class="moon" :class="{ glow: running, fading: sleep.fading }" />
   </button>
   <!-- A native modal: keeps focus inside, closes on Escape. The dialog itself has no padding, so a
        click that lands on it came from outside the menu. -->
@@ -98,3 +96,53 @@ function pick(minutes: number | null) {
     </div>
   </dialog>
 </template>
+
+<style scoped>
+/* Wide enough for two digits; the content is right-aligned, so it slides out from behind the moon. */
+.countdown {
+  display: flex;
+  justify-content: flex-end;
+  width: 24px;
+  padding-right: 5px;
+  overflow: hidden;
+}
+.countdown-enter-active,
+.countdown-leave-active {
+  transition:
+    width 0.25s ease-out,
+    padding 0.25s ease-out,
+    opacity 0.25s ease-out;
+}
+.countdown-enter-from,
+.countdown-leave-to {
+  width: 0;
+  padding-right: 0;
+  opacity: 0;
+}
+.moon {
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 0 transparent) drop-shadow(0 0 0 transparent);
+  transition:
+    color 0.25s ease-out,
+    fill 0.25s ease-out,
+    filter 0.25s ease-out,
+    opacity 0.25s ease-out;
+}
+.glow {
+  filter: drop-shadow(0 0 4px var(--ag-accent)) drop-shadow(0 0 9px var(--ag-accent));
+}
+/* Dims along with the music, over the same 30 s as the backend's fade (audio/sleep.rs). */
+.fading {
+  filter: drop-shadow(0 0 0 transparent) drop-shadow(0 0 0 transparent);
+  opacity: 0.4;
+  transition-duration: 30s;
+  transition-timing-function: linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .countdown-enter-active,
+  .countdown-leave-active,
+  .moon:not(.fading) {
+    transition: none;
+  }
+}
+</style>

@@ -61,10 +61,10 @@ pub enum PlayerEvent {
     },
     #[serde(rename_all = "camelCase")]
     Title { station_id: String, title: String },
-    /// Sent when the sleep timer is set and whenever its minutes change; 0 means it has just
-    /// stopped the radio.
+    /// Sent when the sleep timer is set, whenever its minutes change and when the music starts to
+    /// fade out; 0 minutes means it has just stopped the radio.
     #[serde(rename_all = "camelCase")]
-    SleepTimer { minutes_left: u32 },
+    SleepTimer { minutes_left: u32, fading: bool },
 }
 
 impl PlayerEvent {
@@ -243,13 +243,13 @@ fn control_loop(rx: Receiver<Command>, controls: Arc<SharedControls>, events: Ev
         if let Some(timer) = sleep.as_mut() {
             let remaining = timer.remaining(Instant::now(), now);
             controls.set_sleep_fade(sleep::fade_level(remaining));
-            let minutes_left = timer.minutes_to_report(remaining);
+            let report = timer.report(remaining);
             if remaining.is_zero() {
                 sleep = None;
                 stop(&mut output, &mut active, &events);
             }
-            if let Some(minutes_left) = minutes_left {
-                events.emit(PlayerEvent::SleepTimer { minutes_left });
+            if let Some((minutes_left, fading)) = report {
+                events.emit(PlayerEvent::SleepTimer { minutes_left, fading });
             }
         }
         match cmd {
@@ -360,7 +360,7 @@ mod tests {
     fn sleep_timer_reports_its_minutes_then_its_end_and_a_stop_cancels_it() {
         let (tx, rx) = mpsc::channel();
         let events = EventSink::new(move |e| {
-            if let PlayerEvent::SleepTimer { minutes_left } = e {
+            if let PlayerEvent::SleepTimer { minutes_left, .. } = e {
                 let _ = tx.send(minutes_left);
             }
         });
