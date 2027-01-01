@@ -39,10 +39,17 @@ function openMenu() {
   menu.value?.showModal();
 }
 
-function pick(minutes: number | null) {
+/** The dialog gives the focus back to the button, and the webview then outlines it. After a mouse click
+ *  that only distracts, so the focus goes; keyboard users (detail is 0) keep their place. */
+function close(e: MouseEvent) {
+  menu.value?.close();
+  if (e.detail > 0) button.value?.blur();
+}
+
+function pick(minutes: number | null, e: MouseEvent) {
   // The radio may have stopped while the menu was open.
   if (minutes === null || player.isActive) sleep.set(minutes);
-  menu.value?.close();
+  close(e);
 }
 </script>
 
@@ -76,7 +83,7 @@ function pick(minutes: number | null) {
       boxShadow: 'var(--ag-dialog-shadow)',
     }"
     aria-labelledby="sleep-timer-title"
-    @click.self="menu?.close()"
+    @click.self="close"
   >
     <div class="flex flex-col p-1.5">
       <h2 id="sleep-timer-title" class="m-0 px-3 pt-1.5 pb-1 text-xs font-semibold text-muted">
@@ -88,7 +95,7 @@ function pick(minutes: number | null) {
         class="flex h-11 items-center gap-3 rounded-xl px-3 text-left text-[14px] text-fg transition-colors hover:bg-control"
         :class="sleep.picked === i.minutes ? 'font-semibold' : ''"
         :aria-pressed="sleep.picked === i.minutes"
-        @click="pick(i.minutes)"
+        @click="pick(i.minutes, $event)"
       >
         <span class="grow">{{ i.text }}</span>
         <AppIcon v-if="sleep.picked === i.minutes" name="check" :size="16" class="text-accent" />
