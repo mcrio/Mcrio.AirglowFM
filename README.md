@@ -26,6 +26,7 @@ bar. Station names are sample data.
 - Plays MP3, AAC and HE-AAC, Ogg Vorbis and FLAC streams
 - Reconnects by itself after network drops and sleep
 - Tray icon with playback controls; optionally keeps playing when the window is closed
+- Can start with your computer and play the last station
 - Media keys, and the station and song in your desktop's media controls and lock screen
 - 14 languages
 

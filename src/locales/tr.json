@@ -153,6 +153,9 @@
     "playback": "Oynatma",
     "normalizeVolume": "Ses düzeyi eşitleme",
     "normalizeVolumeHint": "Yüksek ve kısık sesli istasyonları benzer düzeyde çal",
+    "startup": "Başlangıç",
+    "playOnStartup": "Bilgisayar açılınca çal",
+    "playOnStartupHint": "Oturum açtığınızda Airglow FM'i açar ve son istasyonu çalar",
     "closeToTray": "Kapatınca tepsiye küçült",
     "closeToTrayHint": "Pencere kapatıldığında tepside çalmaya devam et",
     "exportFavorites": "Favorileri dışa aktar",
@@ -171,6 +174,7 @@
   },
   "errors": {
     "radioBrowser": "İstasyon dizini yanıt vermiyor",
+    "startup": "Başlangıç ayarı değiştirilemiyor",
     "noStreamAddress": "Bu istasyonun çalınabilir bir yayın adresi yok",
     "connect": "İstasyona bağlanılamıyor",
     "playlistRead": "İstasyonun çalma listesi okunamıyor",

@@ -153,6 +153,9 @@
     "playback": "Wiedergabe",
     "normalizeVolume": "Lautstärkeanpassung",
     "normalizeVolumeHint": "Laute und leise Sender ähnlich laut abspielen",
+    "startup": "Systemstart",
+    "playOnStartup": "Beim Start des Computers abspielen",
+    "playOnStartupHint": "Öffnet Airglow FM bei der Anmeldung und spielt den letzten Sender",
     "closeToTray": "In den Infobereich schließen",
     "closeToTrayHint": "Beim Schließen des Fensters im Infobereich weiterspielen",
     "exportFavorites": "Favoriten exportieren",
@@ -171,6 +174,7 @@
   },
   "errors": {
     "radioBrowser": "Das Senderverzeichnis antwortet nicht",
+    "startup": "Die Autostart-Einstellung kann nicht geändert werden",
     "noStreamAddress": "Dieser Sender hat keine abspielbare Stream-Adresse",
     "connect": "Keine Verbindung zum Sender",
     "playlistRead": "Die Playlist des Senders kann nicht gelesen werden",

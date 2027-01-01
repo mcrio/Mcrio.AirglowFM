@@ -153,6 +153,9 @@
     "playback": "播放",
     "normalizeVolume": "音量均衡",
     "normalizeVolumeHint": "让声音大小不同的电台以相近的音量播放",
+    "startup": "启动",
+    "playOnStartup": "电脑启动时播放",
+    "playOnStartupHint": "登录时打开 Airglow FM 并播放上次的电台",
     "closeToTray": "关闭时最小化到托盘",
     "closeToTrayHint": "关闭窗口后在托盘中继续播放",
     "exportFavorites": "导出收藏",
@@ -171,6 +174,7 @@
   },
   "errors": {
     "radioBrowser": "电台目录没有响应",
+    "startup": "无法更改启动设置",
     "noStreamAddress": "此电台没有可播放的音频流地址",
     "connect": "无法连接到电台",
     "playlistRead": "无法读取电台的播放列表",
