@@ -22,6 +22,13 @@ export interface Station {
   clicktrend: number;
 }
 
+/** Mirrors `favorites::FileDialogText`. */
+export interface FileDialogText {
+  title: string;
+  /** Name of the file type in the dialog's filter. */
+  fileType: string;
+}
+
 export interface Category {
   name: string;
   code?: string;

@@ -177,6 +177,13 @@
     "playOnStartupScheduled": "The weekly schedule is on, so it plays only during the scheduled hours",
     "closeToTray": "Close to tray",
     "closeToTrayHint": "Keep playing in the tray when the window is closed",
+    "exportFavorites": "Export favorites",
+    "exportFavoritesHint": "Save them to a file, as a backup or for another computer",
+    "importFavorites": "Import favorites",
+    "importFavoritesHint": "Add the stations from an exported file to your favorites",
+    "favoritesFile": "Airglow FM favorites",
+    "favoritesExported": "Exported stations: {n}.",
+    "favoritesImported": "Added: {added}. Already in your favorites: {existing}.",
     "about": "About Airglow FM"
   },
   "schedule": {
@@ -221,6 +228,10 @@
     "noAudioFormat": "The stream's audio format is missing",
     "codec": "Unsupported audio codec",
     "stream": "Stream error",
+    "favoritesSave": "Can't save the favorites file",
+    "favoritesRead": "Can't read the favorites file",
+    "favoritesFormat": "This is not an Airglow FM favorites file",
+    "favoritesNewer": "This favorites file is from a newer version of Airglow FM. Update the app to import it.",
     "decode": "Can't decode the stream",
     "decodeStart": "Can't start decoding",
     "resample": "Can't set up resampling"

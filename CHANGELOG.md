@@ -22,6 +22,9 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
   and plays the last station. If the network isn't up yet, it keeps trying for five minutes.
   Opening the app by hand doesn't start the radio, except during the weekly schedule's hours.
   While the schedule is on, signing in outside its hours opens the app without playing.
+- Export and import favorites (Settings, Favorites): save them to a file as a backup or to move them
+  to another computer. Importing adds the file's stations below the favorites you already have and
+  skips the ones already there.
 
 ### Changed
 

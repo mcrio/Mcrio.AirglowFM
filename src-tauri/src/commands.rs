@@ -5,6 +5,7 @@ use tauri::State;
 use crate::audio::Player;
 use crate::audio::eq::EqSettings;
 use crate::error::{AppError, AppResult};
+use crate::favorites::{self, FileDialogText};
 use crate::media_controls::{self, MediaInfo};
 use crate::radio_browser::models::{Category, SearchQuery, Station, VoteResult};
 use crate::radio_browser::{CategoryKind, RadioBrowser};
@@ -155,4 +156,22 @@ pub async fn set_startup_enabled(on: bool, reason: String) -> AppResult<()> {
 #[tauri::command]
 pub fn take_startup_launch(state: State<'_, StartupState>) -> bool {
     state.take()
+}
+
+/// Asks where to save the favorites file and writes it. `false` means the user cancelled.
+#[tauri::command]
+pub async fn export_favorites(
+    window: tauri::WebviewWindow,
+    stations: Vec<Station>,
+    file_name: String,
+    text: FileDialogText,
+) -> AppResult<bool> {
+    favorites::export(window, stations, file_name, text).await
+}
+
+/// Asks for a favorites file and returns its stations; `None` means the user cancelled. The UI adds
+/// them to the favorites.
+#[tauri::command]
+pub async fn import_favorites(window: tauri::WebviewWindow, text: FileDialogText) -> AppResult<Option<Vec<Station>>> {
+    favorites::import(window, text).await
 }

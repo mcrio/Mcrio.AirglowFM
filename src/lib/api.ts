@@ -6,6 +6,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import type {
   Category,
   EqSettings,
+  FileDialogText,
   MediaCommand,
   MediaInfo,
   PlayerEvent,
@@ -51,6 +52,11 @@ export const api = {
   setStartupEnabled: (on: boolean, reason: string) => invoke<void>("set_startup_enabled", { on, reason }),
   /** True once if the system opened the app at sign-in. */
   takeStartupLaunch: () => invoke<boolean>("take_startup_launch"),
+  /** Asks where to save the stations; false if the user cancelled. */
+  exportFavorites: (stations: Station[], fileName: string, text: FileDialogText) =>
+    invoke<boolean>("export_favorites", { stations, fileName, text }),
+  /** Asks for a favorites file and returns its stations; null if the user cancelled. */
+  importFavorites: (text: FileDialogText) => invoke<Station[] | null>("import_favorites", { text }),
 };
 
 /** A new minute started; sent only while the schedule clock is on. */

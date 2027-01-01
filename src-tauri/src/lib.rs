@@ -4,6 +4,7 @@
 mod audio;
 mod commands;
 mod error;
+mod favorites;
 mod locale;
 mod media_controls;
 mod radio_browser;
@@ -43,6 +44,7 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_store::Builder::new().build())
         .plugin(tauri_plugin_clipboard_manager::init())
+        .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
             let handle = app.handle().clone();
             let events = EventSink::new(move |event| {
@@ -112,6 +114,8 @@ pub fn run() {
             commands::startup_enabled,
             commands::set_startup_enabled,
             commands::take_startup_launch,
+            commands::export_favorites,
+            commands::import_favorites,
         ])
         .build(tauri::generate_context!())
         .expect("error while building Airglow FM");

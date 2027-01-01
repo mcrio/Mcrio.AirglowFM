@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import AppIcon from "../components/AppIcon.vue";
+import FavoritesFile from "../components/FavoritesFile.vue";
 import NowPlayingBar from "../components/NowPlayingBar.vue";
 import ToggleSwitch from "../components/ToggleSwitch.vue";
 import { endonym } from "../i18n";
@@ -14,8 +15,8 @@ import { type ThemeMode, useThemeStore } from "../stores/theme";
 import { useTrayStore } from "../stores/tray";
 
 /** Settings, behind the gear on the player: theme (System, Light, Dark), volume normalization, the
- *  weekly schedule (opens its own screen), Startup, "Close to tray", the UI language (opens the
- *  Language screen) and About. Every choice is saved by its store. */
+ *  weekly schedule (opens its own screen), Startup, "Close to tray", favorites export and
+ *  import, the UI language (opens the Language screen) and About. Every choice is saved by its store. */
 const emit = defineEmits<{ back: []; navigate: ["schedule" | "language" | "about" | "player"] }>();
 
 const { t } = useI18n();
@@ -138,6 +139,8 @@ const THEMES: { mode: ThemeMode; icon: "monitor" | "sun" | "moon"; label: string
           @toggle="tray.setCloseToTray(!tray.closeToTray)"
         />
       </section>
+
+      <FavoritesFile />
 
       <section
         class="flex shrink-0 flex-col rounded-[20px] border px-4 py-1 text-[13px]"

@@ -177,6 +177,13 @@
     "playOnStartupScheduled": "Nedeljni raspored je uključen, pa svira samo u zakazano vreme",
     "closeToTray": "Zatvaranje u sistemsku traku",
     "closeToTrayHint": "Nastavi da sviraš u sistemskoj traci kad se prozor zatvori",
+    "exportFavorites": "Izvezi omiljene",
+    "exportFavoritesHint": "Sačuvaj ih u datoteku, kao rezervnu kopiju ili za drugi računar",
+    "importFavorites": "Uvezi omiljene",
+    "importFavoritesHint": "Dodaj stanice iz izvezene datoteke u omiljene",
+    "favoritesFile": "Omiljene stanice za Airglow FM",
+    "favoritesExported": "Izvezeno stanica: {n}.",
+    "favoritesImported": "Dodato: {added}. Već u omiljenim: {existing}.",
     "about": "O aplikaciji Airglow FM"
   },
   "schedule": {
@@ -221,6 +228,10 @@
     "noAudioFormat": "Nedostaje audio-format strima",
     "codec": "Nepodržan audio-kodek",
     "stream": "Greška strima",
+    "favoritesSave": "Datoteka sa omiljenim stanicama ne može da se sačuva",
+    "favoritesRead": "Datoteka sa omiljenim stanicama ne može da se pročita",
+    "favoritesFormat": "Ovo nije datoteka sa omiljenim stanicama za Airglow FM",
+    "favoritesNewer": "Ova datoteka je iz novije verzije aplikacije Airglow FM. Ažuriraj aplikaciju da je uvezeš.",
     "decode": "Strim ne može da se dekodira",
     "decodeStart": "Dekodiranje ne može da se pokrene",
     "resample": "Promena frekvencije uzorkovanja ne može da se podesi"

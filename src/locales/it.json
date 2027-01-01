@@ -177,6 +177,13 @@
     "playOnStartupScheduled": "Il programma settimanale è attivo, quindi riproduce solo negli orari previsti",
     "closeToTray": "Chiudi nell'area di notifica",
     "closeToTrayHint": "Continua a suonare nell'area di notifica quando la finestra è chiusa",
+    "exportFavorites": "Esporta i preferiti",
+    "exportFavoritesHint": "Salvali in un file, come backup o per un altro computer",
+    "importFavorites": "Importa preferiti",
+    "importFavoritesHint": "Aggiungi ai tuoi preferiti le stazioni di un file esportato",
+    "favoritesFile": "Preferiti di Airglow FM",
+    "favoritesExported": "Stazioni esportate: {n}.",
+    "favoritesImported": "Aggiunte: {added}. Già nei tuoi preferiti: {existing}.",
     "about": "Informazioni su Airglow FM"
   },
   "schedule": {
@@ -221,6 +228,10 @@
     "noAudioFormat": "Manca il formato audio del flusso",
     "codec": "Codec audio non supportato",
     "stream": "Errore del flusso",
+    "favoritesSave": "Impossibile salvare il file dei preferiti",
+    "favoritesRead": "Impossibile leggere il file dei preferiti",
+    "favoritesFormat": "Questo non è un file dei preferiti di Airglow FM",
+    "favoritesNewer": "Questo file dei preferiti proviene da una versione più recente di Airglow FM. Aggiorna l'app per importarlo.",
     "decode": "Impossibile decodificare il flusso",
     "decodeStart": "Impossibile avviare la decodifica",
     "resample": "Impossibile configurare il ricampionamento"

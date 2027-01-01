@@ -10,6 +10,9 @@ pub enum AppError {
     Startup(String),
     #[error("{0}")]
     Audio(String),
+    /// Exporting or importing favorites; the message is already a full sentence.
+    #[error("{0}")]
+    Favorites(String),
 }
 
 fn detail(text: &str) -> String {

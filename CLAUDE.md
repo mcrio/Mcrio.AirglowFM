@@ -58,6 +58,7 @@ src/                      Vue UI
 src-tauri/src/
   lib.rs                  app setup, plugins, managed state
   commands.rs             the whole invoke surface; keep commands thin
+  favorites.rs            favorites export/import: file dialogs (tauri-plugin-dialog, from Rust only), file format, checks
   tray.rs                 tray icon + menu (station, song, Play/Stop, Show window, Hide window while open, Quit), "close to tray"
   schedule_clock.rs       once-a-minute tick for the weekly schedule, only while it is on
   startup/                "Play when the computer starts": login entry per system (linux.rs, windows.rs, macos.rs)
@@ -235,6 +236,13 @@ may not be up), never one by hand. With the weekly schedule on it stays silent o
 launch agent (macOS). In Flatpak the Background portal writes it (no finish-args); it can't be queried, so
 there the saved `playOnStartup` is shown, elsewhere the real entry. Release builds rewrite an existing entry
 at launch, so it follows a renamed AppImage.
+
+Favorites file: Settings exports and imports `{format: "airglow-fm-favorites", version: 1, stations}`. Import
+only adds (new stations go below the current favorites, duplicates are skipped). `favorites.rs` checks ids
+and links, since the file may come from someone else. Keep tauri-plugin-dialog on its default `gtk3` feature:
+GTK's native chooser uses the portal in a Flatpak (no finish-args needed), while `xdg-portal` would switch
+zbus to tokio for MPRIS too. Write the picked file directly, not via a temp file and rename (the portal grants only
+that file).
 
 Linux builds need `libasound2-dev` plus the Tauri WebKitGTK packages (see README).
 Building on Windows/macOS needs a C++ toolchain for FDK AAC.
