@@ -14,6 +14,7 @@ import type { Station } from "../lib/types";
 import { useBrowseStore } from "../stores/browse";
 import { useLibraryStore } from "../stores/library";
 import { usePlayerStore } from "../stores/player";
+import { useSleepStore } from "../stores/sleep";
 
 const emit = defineEmits<{
   navigate: ["browse" | "equalizer" | "history" | "station" | "settings"];
@@ -22,6 +23,7 @@ const emit = defineEmits<{
 }>();
 
 const player = usePlayerStore();
+const sleep = useSleepStore();
 const library = useLibraryStore();
 const browse = useBrowseStore();
 
@@ -98,16 +100,20 @@ function toggleFavorite(s: Station) {
           />
           <span class="flex min-w-0 grow flex-col gap-[3px]">
             <h1 class="m-0 truncate text-[22px] font-bold">{{ player.station?.name ?? t("player.pickStation") }}</h1>
-            <span class="truncate text-[13px] text-muted">
+            <!-- Makes room for the sleep timer's countdown, which slides out over the end of this line. -->
+            <span
+              class="truncate text-[13px] text-muted transition-[padding] duration-250 ease-out motion-reduce:transition-none"
+              :class="sleep.minutesLeft !== null ? 'pr-6' : ''"
+            >
               {{ player.station ? stationMeta(player.station) : t("player.pickStationHint") }}
             </span>
           </span>
         </button>
-        <!-- Narrower than the usual 44 px, so the two icons sit close together. -->
-        <div v-if="player.station" class="-mx-1.5 flex shrink-0">
-          <SleepTimer />
+        <!-- Heart level with the name, moon with the line below it. As tall as the logo together, so each
+             is lower than the usual 44 px. The countdown grows out of the column to the left. -->
+        <div v-if="player.station" class="relative -mr-[11px] -ml-3.5 flex w-11 shrink-0 flex-col items-end">
           <button
-            class="flex h-11 w-[34px] items-center justify-center rounded-full"
+            class="flex h-[35px] w-11 items-center justify-center rounded-full pt-1.5"
             :class="isFavorite ? 'text-favorite' : 'text-muted'"
             :aria-label="isFavorite ? t('common.removeFromFavorites') : t('common.addToFavorites')"
             :aria-pressed="isFavorite"
@@ -115,6 +121,7 @@ function toggleFavorite(s: Station) {
           >
             <AppIcon name="heart" :size="22" :filled="isFavorite" />
           </button>
+          <SleepTimer />
         </div>
       </div>
 

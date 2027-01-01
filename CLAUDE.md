@@ -239,7 +239,8 @@ and by the wall clock too, so one that ran out while the computer slept stops th
 letting the wake-up restart it. The fade-out (last 30 s) is a gain of its own in the output callback. Never saved; any stop
 cancels it, switching stations or an error doesn't. When it ends, `stores/sleep.ts` also stops the player
 store, so the schedule's and the startup's retries (only after an error) don't start the radio again.
-The moon and the heart are 34 px wide (44 px tall) so they sit close together, a deliberate exception to the 44 px rule.
+The moon sits below the heart, the two together as tall as the logo, so the name keeps its room: a deliberate exception to the
+44 px rule (35 and 29 px tall, 44 px wide).
 
 Media keys and system media controls: `media_controls/` shows what the UI sends (`set_media_info`:
 station, song, state text, logo URL, playing/paused/stopped) in MPRIS (Linux), SMTC (Windows, tied
