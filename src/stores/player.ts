@@ -16,6 +16,8 @@ export const usePlayerStore = defineStore("player", () => {
   /** Slider position, 0..100. */
   const volume = ref(60);
   const muted = ref(false);
+  /** Volume normalization: play every station at a similar loudness. */
+  const normalizeVolume = ref(true);
   const eq = ref<EqSettings>({ ...DEFAULT_EQ, gainsDb: [...DEFAULT_EQ.gainsDb] });
 
   const isActive = computed(
@@ -25,9 +27,15 @@ export const usePlayerStore = defineStore("player", () => {
   async function init() {
     volume.value = (await settingsFile.get<number>("volume")) ?? 60;
     muted.value = (await settingsFile.get<boolean>("muted")) ?? false;
+    normalizeVolume.value = (await settingsFile.get<boolean>("normalizeVolume")) ?? true;
     eq.value = normalizeEq(await settingsFile.get<EqSettings>("equalizer"));
     station.value = (await settingsFile.get<Station>("lastStation")) ?? null;
-    await Promise.all([api.setVolume(volume.value / 100), api.setMuted(muted.value), api.setEqualizer(eq.value)]);
+    await Promise.all([
+      api.setVolume(volume.value / 100),
+      api.setMuted(muted.value),
+      api.setNormalizeVolume(normalizeVolume.value),
+      api.setEqualizer(eq.value),
+    ]);
 
     await onPlayerEvent((e) => {
       // Ignore late events from a station we've already switched away from.
@@ -87,6 +95,12 @@ export const usePlayerStore = defineStore("player", () => {
     void settingsFile.set("muted", m);
   }
 
+  function setNormalizeVolume(on: boolean) {
+    normalizeVolume.value = on;
+    void api.setNormalizeVolume(on);
+    void settingsFile.set("normalizeVolume", on);
+  }
+
   /** Applies at once (the engine ramps to it without clicks) and saves (debounced by the store). */
   function setEqualizer(settings: EqSettings) {
     eq.value = { enabled: settings.enabled, gainsDb: [...settings.gainsDb] as EqGains };
@@ -111,6 +125,7 @@ export const usePlayerStore = defineStore("player", () => {
     error,
     volume,
     muted,
+    normalizeVolume,
     eq,
     isActive,
     init,
@@ -118,6 +133,7 @@ export const usePlayerStore = defineStore("player", () => {
     togglePlay,
     setVolume,
     setMuted,
+    setNormalizeVolume,
     setEqualizer,
     setEqBand,
   };

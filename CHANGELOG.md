@@ -8,6 +8,9 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 
 ### Added
 
+- Volume normalization: stations play at a similar loudness, so you don't have to reach for the
+  volume when you switch. On by default, which makes most stations a little quieter than before;
+  the switch is in Settings under Playback.
 - Export and import favorites (Settings, Favorites): save them to a file as a backup or to move them
   to another computer. Importing adds the file's stations below the favorites you already have and
   skips the ones already there.

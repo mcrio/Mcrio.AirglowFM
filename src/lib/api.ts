@@ -24,6 +24,7 @@ export const api = {
   stop: () => invoke<void>("stop"),
   setVolume: (volume: number) => invoke<void>("set_volume", { volume }),
   setMuted: (muted: boolean) => invoke<void>("set_muted", { muted }),
+  setNormalizeVolume: (on: boolean) => invoke<void>("set_normalize_volume", { on }),
   setEqualizer: (settings: EqSettings) => invoke<void>("set_equalizer", { settings }),
   searchStations: (query: SearchQuery) =>
     invoke<Station[]>("search_stations", { query: { hideBroken: true, ...query } }),

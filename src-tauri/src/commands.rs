@@ -51,6 +51,12 @@ pub fn set_muted(player: State<'_, Player>, muted: bool) {
     player.set_muted(muted);
 }
 
+/// Volume normalization between stations, on or off.
+#[tauri::command]
+pub fn set_normalize_volume(player: State<'_, Player>, on: bool) {
+    player.set_normalize(on);
+}
+
 #[tauri::command]
 pub fn set_equalizer(player: State<'_, Player>, settings: EqSettings) {
     player.set_eq(settings);
