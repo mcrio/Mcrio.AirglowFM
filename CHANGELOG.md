@@ -6,6 +6,12 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 
 ## [Unreleased]
 
+### Added
+
+- Volume normalization: stations play at a similar loudness, so you don't have to reach for the
+  volume when you switch. On by default, which makes most stations a little quieter than before;
+  the switch is in Settings under Playback.
+
 ### Changed
 
 - The dark theme is now the default. A theme you already picked in Settings is kept, and System

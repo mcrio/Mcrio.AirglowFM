@@ -150,6 +150,9 @@
     "system": "Sistema",
     "light": "Claro",
     "dark": "Escuro",
+    "playback": "Reprodução",
+    "normalizeVolume": "Normalização de volume",
+    "normalizeVolumeHint": "Tocar estações altas e baixas em um volume parecido",
     "closeToTray": "Fechar para a bandeja",
     "closeToTrayHint": "Continuar tocando na bandeja quando a janela for fechada",
     "about": "Sobre o Airglow FM"

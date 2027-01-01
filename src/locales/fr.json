@@ -150,6 +150,9 @@
     "system": "Système",
     "light": "Clair",
     "dark": "Sombre",
+    "playback": "Lecture",
+    "normalizeVolume": "Normalisation du volume",
+    "normalizeVolumeHint": "Écouter les stations fortes et faibles à un volume similaire",
     "closeToTray": "Fermer dans la zone de notification",
     "closeToTrayHint": "Continuer la lecture dans la zone de notification quand la fenêtre est fermée",
     "about": "À propos d’Airglow FM"

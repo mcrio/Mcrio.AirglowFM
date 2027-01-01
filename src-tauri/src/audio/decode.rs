@@ -1,4 +1,4 @@
-//! The decoder thread: HTTP stream → Symphonia → stereo f32 → resampler → ring buffer.
+//! The decoder thread: HTTP stream → Symphonia → stereo f32 → resampler → loudness measurement → ring buffer.
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, OnceLock};
@@ -15,6 +15,7 @@ use symphonia::core::formats::{FormatOptions, TrackType};
 use symphonia::core::io::{MediaSourceStream, ReadOnlySource};
 use symphonia::core::meta::MetadataOptions;
 
+use super::loudness::Leveler;
 use super::resample::StereoResampler;
 use super::source::{self, StreamInfo};
 use super::{EventSink, PlayerEvent, PlayerState};
@@ -59,6 +60,9 @@ pub struct Session {
     pub cancel: Arc<AtomicBool>,
     /// Set when `run` returns, whether cancelled or given up.
     pub finished: Arc<AtomicBool>,
+    /// Measures the station for volume normalization (also while that is off, so switching it on
+    /// works at once). Kept across reconnects.
+    pub leveler: Leveler,
     /// Start in the "reconnecting" state (the control thread is restarting a station that was
     /// already playing, e.g. after sleep), so the retry window applies from the start.
     pub resume: bool,
@@ -209,6 +213,7 @@ fn play_once(s: &mut Session, played: &mut bool) -> Result<Outcome, String> {
             r.process(&stereo, &mut resampled)?;
         }
 
+        s.leveler.process(&resampled);
         if !push_all(&mut s.producer, &resampled, &s.cancel) {
             return Ok(Outcome::Cancelled);
         }
@@ -328,6 +333,7 @@ mod tests {
             producer,
             cancel: cancel.clone(),
             finished: Arc::new(AtomicBool::new(false)),
+            leveler: Leveler::new(48_000, "test", Default::default(), Default::default()),
             resume: false,
             client: Client::builder().no_proxy().build().unwrap(),
             events: EventSink::new(move |e| sink_events.lock().unwrap().push(e)),
@@ -399,6 +405,7 @@ mod tests {
             producer,
             cancel: cancel.clone(),
             finished: finished.clone(),
+            leveler: Leveler::new(48_000, "test", Default::default(), Default::default()),
             resume: false,
             client: Client::builder().no_proxy().build().unwrap(),
             events: EventSink::new(move |e| sink_events.lock().unwrap().push(e)),

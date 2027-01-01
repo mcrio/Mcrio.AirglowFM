@@ -150,6 +150,9 @@
     "system": "Systemowy",
     "light": "Jasny",
     "dark": "Ciemny",
+    "playback": "Odtwarzanie",
+    "normalizeVolume": "Normalizacja głośności",
+    "normalizeVolumeHint": "Odtwarzaj głośne i ciche stacje z podobną głośnością",
     "closeToTray": "Zamykaj do zasobnika",
     "closeToTrayHint": "Graj dalej w zasobniku po zamknięciu okna",
     "about": "O aplikacji Airglow FM"
