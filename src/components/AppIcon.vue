@@ -27,6 +27,8 @@ defineProps<{
     | "gear"
     | "export"
     | "import"
+    | "history"
+    | "trash"
     | "monitor"
     | "clock";
   size?: number;
@@ -111,6 +113,14 @@ defineProps<{
     </template>
     <path v-else-if="name === 'export'" d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" />
     <path v-else-if="name === 'import'" d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" />
+    <template v-else-if="name === 'history'">
+      <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.4" />
+      <path d="M3.5 3.8v4.6h4.6M12 7.5V12l3 2" />
+    </template>
+    <path
+      v-else-if="name === 'trash'"
+      d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10.2 11v5M13.8 11v5"
+    />
     <template v-else-if="name === 'monitor'">
       <rect x="3" y="4" width="18" height="12" rx="2" />
       <path d="M8 20h8M12 16v4" />

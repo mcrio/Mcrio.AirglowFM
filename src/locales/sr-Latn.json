@@ -115,6 +115,24 @@
       "classical": "Klasika"
     }
   },
+  "history": {
+    "title": "Istorija pesama",
+    "now": "Sada",
+    "noSongInfo": "Ova stanica ne šalje podatke o pesmama",
+    "copy": "Kopiraj naslov",
+    "copied": "Kopirano",
+    "search": "Traži na internetu",
+    "clear": "Obriši istoriju pesama",
+    "clearTitle": "Obrisati istoriju pesama?",
+    "clearText": "Sve sačuvane pesme biće uklonjene. To ne može da se opozove.",
+    "clearConfirm": "Obriši",
+    "cancel": "Otkaži",
+    "savedHint": "Čuva se samo na ovom računaru. Pamti poslednjih {n} pesama.",
+    "empty": "Još nema pesama",
+    "emptyHint": "Pesme koje čuješ pojaviće se ovde sa stanicom i vremenom. Neke stanice ne šalju naslove pesama, pa se prikazuje samo stanica.",
+    "copyFailed": "Naslov ne može da se kopira: {error}",
+    "searchFailed": "Pretraga ne može da se otvori: {error}"
+  },
   "station": {
     "title": "Stanica",
     "tags": "Oznake",

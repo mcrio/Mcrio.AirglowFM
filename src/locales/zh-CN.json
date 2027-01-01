@@ -115,6 +115,24 @@
       "classical": "古典"
     }
   },
+  "history": {
+    "title": "歌曲历史",
+    "now": "正在播放",
+    "noSongInfo": "此电台不提供歌曲信息",
+    "copy": "复制歌名",
+    "copied": "已复制",
+    "search": "在线搜索",
+    "clear": "清除歌曲历史",
+    "clearTitle": "清除歌曲历史？",
+    "clearText": "所有已保存的歌曲都将被删除，且无法恢复。",
+    "clearConfirm": "清除",
+    "cancel": "取消",
+    "savedHint": "仅保存在这台电脑上，保留最近 {n} 首歌曲。",
+    "empty": "还没有歌曲",
+    "emptyHint": "您听过的歌曲会显示在这里，并附上电台和时间。有些电台不发送歌名，此时只列出电台。",
+    "copyFailed": "无法复制歌名：{error}",
+    "searchFailed": "无法打开搜索：{error}"
+  },
   "station": {
     "title": "电台",
     "tags": "标签",

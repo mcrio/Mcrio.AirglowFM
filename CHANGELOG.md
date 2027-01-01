@@ -8,6 +8,10 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 
 ### Added
 
+- Song history: the clock button on the player lists the songs you heard by day, with the artist,
+  station and time. Click a song to copy its title or search for it online. A station that sends no
+  song titles gets one line saying so. The last 500 songs are saved, only on your computer, and the
+  trash button clears them.
 - Weekly schedule (Settings, Playback): starts the last station and stops it at the times you set
   for each day of the week. Off by default. It works while the app is running, in its window or in
   the tray. Opening the app during the scheduled hours starts the station.
