@@ -168,16 +168,14 @@ function toggleFavorite(s: Station) {
 
     <div class="flex shrink-0 items-center justify-between px-1">
       <h2 class="m-0 text-[17px] font-bold">{{ t("player.favorites") }}</h2>
-      <!-- 36 px circle in line with the play buttons below, inside a 44 px hit area. -->
+      <!-- Just a quiet plus, centered over the play buttons below; the hit area is still 44 px. -->
       <button
-        class="-my-2.5 -mr-1 flex size-11 shrink-0 items-center justify-center rounded-full text-fg"
+        class="-my-2.5 -mr-1 flex size-11 shrink-0 items-center justify-center rounded-full text-muted"
         :aria-label="t('customStation.addByUrl')"
         :title="t('customStation.addByUrl')"
         @click="emit('add')"
       >
-        <span class="flex size-9 items-center justify-center rounded-full border border-line bg-control">
-          <AppIcon name="plus" :size="16" />
-        </span>
+        <AppIcon name="plus" :size="20" />
       </button>
     </div>
 
