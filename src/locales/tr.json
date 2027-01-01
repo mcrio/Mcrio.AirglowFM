@@ -174,9 +174,25 @@
     "startup": "Başlangıç",
     "playOnStartup": "Bilgisayar açılınca çal",
     "playOnStartupHint": "Oturum açtığınızda Airglow FM'i açar ve son istasyonu çalar",
+    "playOnStartupScheduled": "Haftalık program açık, bu yüzden yalnızca programlanan saatlerde çalar",
     "closeToTray": "Kapatınca tepsiye küçült",
     "closeToTrayHint": "Pencere kapatıldığında tepside çalmaya devam et",
     "about": "Airglow FM hakkında"
+  },
+  "schedule": {
+    "title": "Haftalık program",
+    "on": "Açık",
+    "off": "Kapalı",
+    "enable": "Programa göre çal",
+    "enableHint": "Son dinlediğin istasyonu aşağıdaki saatlerde başlatır ve durdurur",
+    "nextStart": "Sonraki başlatma: {time}",
+    "nextStop": "Sonraki durdurma: {time}",
+    "noStation": "Çalacak bir şey olması için önce bir istasyon seç.",
+    "startTime": "{day}: başlama saati",
+    "stopTime": "{day}: durma saati",
+    "nextDay": "Ertesi gün durur",
+    "everyDay": "Her gün {start}–{stop} kullan",
+    "whileRunning": "Program yalnızca bilgisayar uyku modunda değilken ve Airglow FM penceresinde veya tepside çalışırken işler."
   },
   "tray": {
     "show": "Pencereyi göster",

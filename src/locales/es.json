@@ -174,9 +174,25 @@
     "startup": "Inicio",
     "playOnStartup": "Reproducir al iniciar el ordenador",
     "playOnStartupHint": "Abre Airglow FM al iniciar sesión y reproduce la última emisora",
+    "playOnStartupScheduled": "El horario semanal está activado, así que solo suena en las horas programadas",
     "closeToTray": "Cerrar a la bandeja",
     "closeToTrayHint": "Seguir sonando en la bandeja al cerrar la ventana",
     "about": "Acerca de Airglow FM"
+  },
+  "schedule": {
+    "title": "Horario semanal",
+    "on": "Activado",
+    "off": "Desactivado",
+    "enable": "Reproducir según un horario",
+    "enableHint": "Inicia y detiene la última emisora que escuchaste a las horas de abajo",
+    "nextStart": "Próximo inicio: {time}",
+    "nextStop": "Próxima parada: {time}",
+    "noStation": "Elige primero una emisora para que haya algo que reproducir.",
+    "startTime": "{day}: hora de inicio",
+    "stopTime": "{day}: hora de parada",
+    "nextDay": "Se detiene al día siguiente",
+    "everyDay": "Usar {start}–{stop} todos los días",
+    "whileRunning": "El horario solo funciona con el equipo encendido y sin suspender y con Airglow FM abierto, en su ventana o en la bandeja."
   },
   "tray": {
     "show": "Mostrar ventana",
