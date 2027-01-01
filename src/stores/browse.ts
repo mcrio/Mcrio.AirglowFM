@@ -5,9 +5,12 @@ import type { SearchQuery, SortOrder } from "../lib/types";
 
 export type CategoryTab = "tags" | "countries" | "languages";
 
+/** Sort orders offered for the list; "random" is only for "Surprise me". */
+export type ListOrder = Exclude<SortOrder, "random">;
+
 /** Filters screen options, saved in settings.json. */
 export interface Filters {
-  order: SortOrder;
+  order: ListOrder;
   /** API codec name ("MP3", "AAC", ...), or null for any. */
   codec: string | null;
   /** kbps, 0 for any. */
@@ -18,7 +21,7 @@ export interface Filters {
 export const DEFAULT_FILTERS: Filters = { order: "popular", codec: null, bitrateMin: 0, hideBroken: true };
 
 /** Labels are `filters.order.<value>`. */
-export const SORT_OPTIONS: SortOrder[] = ["popular", "trending", "topVoted", "name", "random"];
+export const SORT_OPTIONS: ListOrder[] = ["popular", "trending", "topVoted", "name"];
 export const CODEC_OPTIONS = ["MP3", "AAC", "OGG", "FLAC"];
 export const BITRATE_OPTIONS = [64, 128, 192, 320];
 

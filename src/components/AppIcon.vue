@@ -24,6 +24,7 @@ defineProps<{
     | "external"
     | "chevronRight"
     | "list"
+    | "dice"
     | "gear"
     | "export"
     | "import"
@@ -107,6 +108,10 @@ defineProps<{
     <path v-else-if="name === 'external'" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
     <path v-else-if="name === 'chevronRight'" d="m9 6 6 6-6 6" />
     <path v-else-if="name === 'list'" d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />
+    <template v-else-if="name === 'dice'">
+      <rect x="4" y="4" width="16" height="16" rx="4" />
+      <path d="M8.7 8.7h.01M15.3 8.7h.01M12 12h.01M8.7 15.3h.01M15.3 15.3h.01" stroke-width="2.8" />
+    </template>
     <template v-else-if="name === 'gear'">
       <circle cx="12" cy="12" r="3" />
       <path

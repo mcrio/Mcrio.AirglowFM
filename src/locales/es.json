@@ -63,6 +63,7 @@
     "stationsIn": "Emisoras: {within}",
     "allStations": "Todas las emisoras",
     "clearPicks": "Quitar género, país e idioma",
+    "surpriseMe": "Sorpréndeme",
     "sort": "Orden: {order}",
     "searching": "Buscando",
     "noStations": "No se encontraron emisoras.",
@@ -93,8 +94,7 @@
       "popular": "Populares",
       "trending": "Tendencia",
       "topVoted": "Más votadas",
-      "name": "Nombre",
-      "random": "Aleatorio"
+      "name": "Nombre"
     }
   },
   "equalizer": {

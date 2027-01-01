@@ -63,6 +63,7 @@
     "stationsIn": "İstasyonlar: {within}",
     "allStations": "Tüm istasyonlar",
     "clearPicks": "Tür, ülke ve dili temizle",
+    "surpriseMe": "Beni şaşırtın",
     "sort": "Sıralama: {order}",
     "searching": "Aranıyor",
     "noStations": "İstasyon bulunamadı.",
@@ -93,8 +94,7 @@
       "popular": "Popüler",
       "trending": "Yükselenler",
       "topVoted": "En çok oy alan",
-      "name": "Ad",
-      "random": "Rastgele"
+      "name": "Ad"
     }
   },
   "equalizer": {
