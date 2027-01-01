@@ -41,7 +41,7 @@ impl SharedControls {
         Self {
             volume: AtomicU32::new(volume.clamp(0.0, 1.0).to_bits()),
             muted: AtomicBool::new(false),
-            normalize: AtomicBool::new(true),
+            normalize: AtomicBool::new(false),
             eq: Mutex::new(eq.sanitized()),
             eq_version: AtomicU64::new(1),
             buffering: AtomicBool::new(false),

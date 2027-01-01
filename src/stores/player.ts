@@ -16,8 +16,8 @@ export const usePlayerStore = defineStore("player", () => {
   /** Slider position, 0..100. */
   const volume = ref(60);
   const muted = ref(false);
-  /** Volume normalization: play every station at a similar loudness. */
-  const normalizeVolume = ref(true);
+  /** Volume normalization: play every station at a similar loudness. Off until the user turns it on. */
+  const normalizeVolume = ref(false);
   const eq = ref<EqSettings>({ ...DEFAULT_EQ, gainsDb: [...DEFAULT_EQ.gainsDb] });
 
   const isActive = computed(
@@ -27,7 +27,7 @@ export const usePlayerStore = defineStore("player", () => {
   async function init() {
     volume.value = (await settingsFile.get<number>("volume")) ?? 60;
     muted.value = (await settingsFile.get<boolean>("muted")) ?? false;
-    normalizeVolume.value = (await settingsFile.get<boolean>("normalizeVolume")) ?? true;
+    normalizeVolume.value = (await settingsFile.get<boolean>("normalizeVolume")) ?? false;
     eq.value = normalizeEq(await settingsFile.get<EqSettings>("equalizer"));
     station.value = (await settingsFile.get<Station>("lastStation")) ?? null;
     await Promise.all([
