@@ -20,7 +20,7 @@ bar. Station names are sample data.
 - Live song titles from the stream (ICY metadata)
 - Smooth 1-second crossfade when you switch stations
 - Five-band equalizer with presets
-- Favorites and recently played, saved locally
+- Favorites and recently played, saved locally; export and import favorites as a file
 - Light and dark themes that follow your system
 - Plays MP3, AAC and HE-AAC, Ogg Vorbis and FLAC streams
 - Reconnects by itself after network drops and sleep

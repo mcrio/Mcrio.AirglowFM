@@ -152,6 +152,13 @@
     "dark": "ダーク",
     "closeToTray": "閉じるとトレイに格納",
     "closeToTrayHint": "ウィンドウを閉じてもトレイで再生を続けます",
+    "exportFavorites": "お気に入りをエクスポート",
+    "exportFavoritesHint": "バックアップや別のパソコン用にファイルへ保存します",
+    "importFavorites": "お気に入りをインポート",
+    "importFavoritesHint": "エクスポートしたファイルの局をお気に入りに追加します",
+    "favoritesFile": "Airglow FM のお気に入り",
+    "favoritesExported": "エクスポートした局：{n}",
+    "favoritesImported": "追加：{added}、登録済み：{existing}",
     "about": "Airglow FM について"
   },
   "tray": {
@@ -180,6 +187,10 @@
     "noAudioFormat": "ストリームの音声形式がありません",
     "codec": "対応していない音声コーデックです",
     "stream": "ストリームのエラー",
+    "favoritesSave": "お気に入りファイルを保存できません",
+    "favoritesRead": "お気に入りファイルを読み込めません",
+    "favoritesFormat": "Airglow FM のお気に入りファイルではありません",
+    "favoritesNewer": "このお気に入りファイルは新しいバージョンの Airglow FM で作成されています。インポートするにはアプリを更新してください。",
     "decode": "ストリームをデコードできません",
     "decodeStart": "デコードを開始できません",
     "resample": "リサンプリングを設定できません"

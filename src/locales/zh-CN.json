@@ -152,6 +152,13 @@
     "dark": "深色",
     "closeToTray": "关闭时最小化到托盘",
     "closeToTrayHint": "关闭窗口后在托盘中继续播放",
+    "exportFavorites": "导出收藏",
+    "exportFavoritesHint": "保存为文件，用作备份或在另一台电脑上使用",
+    "importFavorites": "导入收藏",
+    "importFavoritesHint": "将导出文件中的电台添加到收藏",
+    "favoritesFile": "Airglow FM 收藏",
+    "favoritesExported": "已导出电台：{n}",
+    "favoritesImported": "已添加：{added}，已在收藏中：{existing}",
     "about": "关于 Airglow FM"
   },
   "tray": {
@@ -180,6 +187,10 @@
     "noAudioFormat": "缺少音频流的音频格式",
     "codec": "不支持的音频编码",
     "stream": "音频流错误",
+    "favoritesSave": "无法保存收藏文件",
+    "favoritesRead": "无法读取收藏文件",
+    "favoritesFormat": "这不是 Airglow FM 的收藏文件",
+    "favoritesNewer": "此收藏文件来自更新版本的 Airglow FM。请更新应用后再导入。",
     "decode": "无法解码音频流",
     "decodeStart": "无法开始解码",
     "resample": "无法设置重采样"

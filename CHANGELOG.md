@@ -6,6 +6,12 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 
 ## [Unreleased]
 
+### Added
+
+- Export and import favorites (Settings, Favorites): save them to a file as a backup or to move them
+  to another computer. Importing adds the file's stations below the favorites you already have and
+  skips the ones already there.
+
 ### Changed
 
 - The dark theme is now the default. A theme you already picked in Settings is kept, and System

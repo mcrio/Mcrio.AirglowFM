@@ -29,6 +29,18 @@ export const useLibraryStore = defineStore("library", () => {
     void libraryFile.set("favorites", favorites.value);
   }
 
+  /** Adds the stations that aren't favorites yet below the current ones, in their own order.
+   *  Returns how many were new. */
+  function addFavorites(stations: Station[]): number {
+    const known = new Set(favoriteIds.value);
+    const added = stations.filter((s) => !known.has(s.stationuuid) && known.add(s.stationuuid));
+    if (added.length) {
+      favorites.value = [...favorites.value, ...added];
+      void libraryFile.set("favorites", favorites.value);
+    }
+    return added.length;
+  }
+
   function addRecent(station: Station) {
     recents.value = [station, ...recents.value.filter((s) => s.stationuuid !== station.stationuuid)].slice(
       0,
@@ -55,5 +67,5 @@ export const useLibraryStore = defineStore("library", () => {
     }
   }
 
-  return { favorites, recents, load, isFavorite, toggleFavorite, addRecent, refresh };
+  return { favorites, recents, load, isFavorite, toggleFavorite, addFavorites, addRecent, refresh };
 });

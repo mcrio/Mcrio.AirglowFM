@@ -53,6 +53,7 @@ src/                      Vue UI
 src-tauri/src/
   lib.rs                  app setup, plugins, managed state
   commands.rs             the whole invoke surface; keep commands thin
+  favorites.rs            favorites export/import: file dialogs (tauri-plugin-dialog, from Rust only), file format, checks
   tray.rs                 tray icon + menu (station, song, Play/Stop, Show window, Hide window while open, Quit), "close to tray"
   media_controls/         system media controls + media keys: mpris.rs (Linux, zbus), windows.rs (SMTC),
                           macos.rs (Now Playing)
@@ -201,6 +202,13 @@ reported as paused, so the Play key resumes it. Next, previous and seeking are o
 shortcuts in the app (a deliberate choice): media keys come only through these system controls. The MPRIS
 name is `org.mpris.MediaPlayer2.<FLATPAK_ID>` in Flatpak (owned without extra finish-args) and
 `org.mpris.MediaPlayer2.airglow_fm` elsewhere. Windows and macOS work on the main thread only.
+
+Favorites file: Settings exports and imports `{format: "airglow-fm-favorites", version: 1, stations}`. Import
+only adds (new stations go below the current favorites, duplicates are skipped). `favorites.rs` checks ids
+and links, since the file may come from someone else. Keep tauri-plugin-dialog on its default `gtk3` feature:
+GTK's native chooser uses the portal in a Flatpak (no finish-args needed), while `xdg-portal` would switch
+zbus to tokio for MPRIS too. Write the picked file directly, not via a temp file and rename (the portal grants only
+that file).
 
 Linux builds need `libasound2-dev` plus the Tauri WebKitGTK packages (see README).
 Building on Windows/macOS needs a C++ toolchain for FDK AAC.

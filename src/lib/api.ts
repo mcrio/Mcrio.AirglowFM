@@ -6,6 +6,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import type {
   Category,
   EqSettings,
+  FileDialogText,
   MediaCommand,
   MediaInfo,
   PlayerEvent,
@@ -42,6 +43,11 @@ export const api = {
   /** The "close to tray" setting the backend uses now (its platform default before the UI sets it). */
   closeToTray: () => invoke<boolean>("close_to_tray"),
   setCloseToTray: (on: boolean) => invoke<void>("set_close_to_tray", { on }),
+  /** Asks where to save the stations; false if the user cancelled. */
+  exportFavorites: (stations: Station[], fileName: string, text: FileDialogText) =>
+    invoke<boolean>("export_favorites", { stations, fileName, text }),
+  /** Asks for a favorites file and returns its stations; null if the user cancelled. */
+  importFavorites: (text: FileDialogText) => invoke<Station[] | null>("import_favorites", { text }),
 };
 
 /** Play/Stop picked in the tray menu. */

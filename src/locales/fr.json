@@ -152,6 +152,13 @@
     "dark": "Sombre",
     "closeToTray": "Fermer dans la zone de notification",
     "closeToTrayHint": "Continuer la lecture dans la zone de notification quand la fenêtre est fermée",
+    "exportFavorites": "Exporter les favoris",
+    "exportFavoritesHint": "Les enregistrer dans un fichier, comme sauvegarde ou pour un autre ordinateur",
+    "importFavorites": "Importer des favoris",
+    "importFavoritesHint": "Ajouter à vos favoris les stations d’un fichier exporté",
+    "favoritesFile": "Favoris Airglow FM",
+    "favoritesExported": "Stations exportées : {n}.",
+    "favoritesImported": "Ajoutées : {added}. Déjà dans vos favoris : {existing}.",
     "about": "À propos d’Airglow FM"
   },
   "tray": {
@@ -180,6 +187,10 @@
     "noAudioFormat": "Le format audio du flux est manquant",
     "codec": "Codec audio non pris en charge",
     "stream": "Erreur de flux",
+    "favoritesSave": "Impossible d’enregistrer le fichier de favoris",
+    "favoritesRead": "Impossible de lire le fichier de favoris",
+    "favoritesFormat": "Ce fichier n’est pas un fichier de favoris Airglow FM",
+    "favoritesNewer": "Ce fichier de favoris vient d’une version plus récente d’Airglow FM. Mettez l’application à jour pour l’importer.",
     "decode": "Impossible de décoder le flux",
     "decodeStart": "Impossible de démarrer le décodage",
     "resample": "Impossible de configurer le rééchantillonnage"

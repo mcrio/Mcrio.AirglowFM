@@ -152,6 +152,13 @@
     "dark": "Dunkel",
     "closeToTray": "In den Infobereich schließen",
     "closeToTrayHint": "Beim Schließen des Fensters im Infobereich weiterspielen",
+    "exportFavorites": "Favoriten exportieren",
+    "exportFavoritesHint": "In einer Datei speichern, als Sicherung oder für einen anderen Computer",
+    "importFavorites": "Favoriten importieren",
+    "importFavoritesHint": "Sender aus einer exportierten Datei zu deinen Favoriten hinzufügen",
+    "favoritesFile": "Airglow-FM-Favoriten",
+    "favoritesExported": "Exportierte Sender: {n}.",
+    "favoritesImported": "Hinzugefügt: {added}. Bereits in deinen Favoriten: {existing}.",
     "about": "Über Airglow FM"
   },
   "tray": {
@@ -180,6 +187,10 @@
     "noAudioFormat": "Das Audioformat des Streams fehlt",
     "codec": "Nicht unterstützter Audio-Codec",
     "stream": "Stream-Fehler",
+    "favoritesSave": "Die Favoritendatei kann nicht gespeichert werden",
+    "favoritesRead": "Die Favoritendatei kann nicht gelesen werden",
+    "favoritesFormat": "Das ist keine Favoritendatei von Airglow FM",
+    "favoritesNewer": "Diese Favoritendatei stammt aus einer neueren Version von Airglow FM. Aktualisiere die App, um sie zu importieren.",
     "decode": "Der Stream kann nicht dekodiert werden",
     "decodeStart": "Die Dekodierung kann nicht gestartet werden",
     "resample": "Die Abtastratenkonvertierung kann nicht eingerichtet werden"

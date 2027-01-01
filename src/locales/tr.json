@@ -152,6 +152,13 @@
     "dark": "Koyu",
     "closeToTray": "Kapatınca tepsiye küçült",
     "closeToTrayHint": "Pencere kapatıldığında tepside çalmaya devam et",
+    "exportFavorites": "Favorileri dışa aktar",
+    "exportFavoritesHint": "Yedek olarak veya başka bir bilgisayar için dosyaya kaydedin",
+    "importFavorites": "Favorileri içe aktar",
+    "importFavoritesHint": "Dışa aktarılmış bir dosyadaki istasyonları favorilerinize ekleyin",
+    "favoritesFile": "Airglow FM favorileri",
+    "favoritesExported": "Dışa aktarılan istasyon: {n}.",
+    "favoritesImported": "Eklenen: {added}. Zaten favorilerinizde: {existing}.",
     "about": "Airglow FM hakkında"
   },
   "tray": {
@@ -180,6 +187,10 @@
     "noAudioFormat": "Yayının ses biçimi eksik",
     "codec": "Desteklenmeyen ses codec'i",
     "stream": "Yayın hatası",
+    "favoritesSave": "Favoriler dosyası kaydedilemiyor",
+    "favoritesRead": "Favoriler dosyası okunamıyor",
+    "favoritesFormat": "Bu bir Airglow FM favoriler dosyası değil",
+    "favoritesNewer": "Bu favoriler dosyası Airglow FM'in daha yeni bir sürümünden. İçe aktarmak için uygulamayı güncelleyin.",
     "decode": "Yayının kodu çözülemiyor",
     "decodeStart": "Kod çözme başlatılamıyor",
     "resample": "Yeniden örnekleme ayarlanamıyor"
