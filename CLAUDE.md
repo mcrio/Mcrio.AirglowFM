@@ -15,25 +15,26 @@ Tauri 2 + Rust backend, Vue 3 + TypeScript + Tailwind CSS 4 + Pinia frontend, bu
 
 - Tauri, not Electron: small download and memory use.
 - Audio plays through Rust (cpal), never through the webview `<audio>` element.
-- Station data from the Radio Browser API only. Rules: descriptive user agent
+- Station data from the Radio Browser API only, plus stations the user adds by URL (local only, see below). Rules: descriptive user agent
   (`AirglowFM/<version>`), pick a mirror from `all.api.radio-browser.info` with failover,
-  report a click (`/json/url/{uuid}`) every time the user starts a station.
+  report a click (`/json/url/{uuid}`) every time the user starts a directory station.
 - Theme is Dark by default; Settings (gear on the player) offers System, Light, Dark. A saved choice is kept.
   `index.html` starts with `class="dark"` and the window's `backgroundColor` is the dark bg, so nothing
   flashes light on startup.
 - AAC is decoded by Fraunhofer FDK AAC (HE-AAC support). Its license is not GPL-compatible:
   never relicense the app as GPL, and keep `licenses/FDK-AAC-NOTICE.txt` bundled.
-- Out of scope: adding stations to the directory, map view, Opus and HLS streams (v1).
+- Out of scope: submitting stations to the public directory, map view, Opus and HLS streams (v1).
   HLS stations are filtered out of search results.
 
 ## Layout
 
 ```
 src/                      Vue UI
-  App.vue                 screen switch (no router; 5 design screens + Song history, Settings, Language, About, Licenses; Browse kept alive)
-  screens/                one component per design screen, Song history (clock on the player), plus Settings (gear on the player: theme, equalizer, schedule, language,
+  App.vue                 screen switch (no router; 5 design screens + Add station, Song history, Settings, Language, About, Licenses; Browse kept alive)
+  screens/                one component per design screen, Add station (+ next to Favorites; also edits), Song history (clock on the player), plus Settings (gear on the player: theme, equalizer, schedule, language,
                           About), Schedule (from Settings), Language and About (from Settings) and Licenses (from About)
   components/             StationTile (logo + initials fallback), StationRow, NowPlayingBar, ToggleSwitch,
+                          DeleteStationDialog (asks before deleting a station added by URL),
                           CategoryPicker (Browse "All countries/…" list),
                           WaveBars, EqSlider, TimeField, AppIcon, LanguagePicker (self-contained list, used by the Language screen)
   stores/                 Pinia: player (playback + volume + EQ), library (favorites, recents), theme,
@@ -51,6 +52,7 @@ src/                      Vue UI
   lib/types.ts            TS mirrors of the Rust types (keep in sync)
   lib/persist.ts          tauri-plugin-store files: settings.json, library.json, history.json
   lib/history.ts          song history rules, pure; tested by tests/history.test.mjs
+  lib/customStation.ts    stations added by URL: ids, link checks, pure; tested by tests/customStation.test.mjs
   lib/schedule.ts         weekly schedule date logic, pure; tested by tests/schedule.test.mjs
   lib/about.ts            publisher, website, support email (keep in step with the Flatpak metainfo)
   generated/licenses.json every shipped crate/npm package + license texts; from scripts/gen-licenses.mjs
@@ -213,6 +215,12 @@ most, only on the computer. Lines without letters or digits, or equal to the sta
 as songs. A station that plays 30 s without a title gets one entry with `line: null` ("No song info from
 this station"), replaced if titles arrive after all. The same line on the same station within 15 minutes,
 or in the same listen (reconnects), is logged once. "Search online" opens a Google search in the browser.
+
+Stations added by URL: a normal `Station` record with an id starting `custom-` (`isCustom`, `CUSTOM_ID_PREFIX` in
+`commands.rs`), saved only in the favorites. No clicks, votes, online check or directory lookup for them. A link
+is saved only after `check_stream` (`audio/check.rs`, 20 s limit) decoded sound from it; the name comes from
+`icy-name` unless the user typed one. `url` keeps the typed link (a playlist is resolved on each play). Taking
+away the heart deletes the station, so that asks first. Export and import include them.
 
 Weekly schedule: off by default; start and stop times per day, 24-hour, local time. `stores/schedule.ts`
 acts only when a start or stop time passes (also one missed during sleep), so a manual Play or Stop

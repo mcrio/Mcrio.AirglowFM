@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const dir = new URL("../src/locales/", import.meta.url);
-const KEEP = ["Airglow FM", "Radio Browser", "HLS", "LLM", "MIT"];
+const KEEP = ["Airglow FM", "Radio Browser", "HLS", "LLM", "MIT", "URL", "http://", "https://", ".pls", ".m3u"];
 const DIGRAPHS = { Lj: "Љ", LJ: "Љ", lj: "љ", Nj: "Њ", NJ: "Њ", nj: "њ", Dž: "Џ", DŽ: "Џ", dž: "џ" };
 const LETTERS = Object.fromEntries(
   [..."ABCČĆDĐEFGHIJKLMNOPRSŠTUVZŽ"].map((c, i) => [c, [..."АБЦЧЋДЂЕФГХИЈКЛМНОПРСШТУВЗЖ"][i]]),
@@ -27,7 +27,7 @@ function convertPlain(s) {
 }
 
 function convert(s) {
-  const keep = new RegExp(`(\\{[^}]*\\}|${KEEP.map((k) => k.replace(/ /g, "\\s")).join("|")})`);
+  const keep = new RegExp(`(\\{[^}]*\\}|${KEEP.map((k) => k.replace(/\./g, "\\.").replace(/ /g, "\\s")).join("|")})`);
   return s
     .split(keep)
     .map((part, i) => (i % 2 ? part : convertPlain(part)))

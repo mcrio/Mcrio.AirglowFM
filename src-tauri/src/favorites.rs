@@ -211,6 +211,14 @@ mod tests {
     }
 
     #[test]
+    fn keeps_stations_added_by_url() {
+        let custom = station("custom-0123456789abcdef0123456789abcdef", "http://example.com:8000/live");
+        let read = parse(&file(FORMAT, VERSION, serde_json::json!([custom]))).unwrap();
+        assert_eq!(read[0].stationuuid, custom.stationuuid);
+        assert_eq!(read[0].url, custom.url);
+    }
+
+    #[test]
     fn missing_file_is_a_plain_sentence() {
         let error = read(Path::new("/no/such/favorites.json")).unwrap_err().to_string();
         assert!(error.starts_with("Can't read the favorites file: "), "{error}");

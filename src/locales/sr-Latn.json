@@ -12,7 +12,8 @@
     "reconnecting": "Ponovno povezivanje…",
     "addToFavorites": "Dodaj u omiljene",
     "removeFromFavorites": "Ukloni iz omiljenih",
-    "notListed": "Nije navedeno"
+    "notListed": "Nije navedeno",
+    "cancel": "Otkaži"
   },
   "titleBar": {
     "minimize": "Umanji",
@@ -126,7 +127,6 @@
     "clearTitle": "Obrisati istoriju pesama?",
     "clearText": "Sve sačuvane pesme biće uklonjene. To ne može da se opozove.",
     "clearConfirm": "Obriši",
-    "cancel": "Otkaži",
     "savedHint": "Čuva se samo na ovom računaru. Pamti poslednjih {n} pesama.",
     "empty": "Još nema pesama",
     "emptyHint": "Pesme koje čuješ pojaviće se ovde sa stanicom i vremenom. Neke stanice ne šalju naslove pesama, pa se prikazuje samo stanica.",
@@ -156,6 +156,28 @@
     "linkCopied": "Link strima je kopiran.",
     "copyFailed": "Link nije mogao da se kopira: {error}",
     "openFailed": "Veb-sajt nije mogao da se otvori: {error}"
+  },
+  "customStation": {
+    "addTitle": "Dodaj stanicu",
+    "editTitle": "Izmeni stanicu",
+    "link": "Link strima",
+    "linkHint": "Direktan strim ili .pls ili .m3u plejlista. Veb-stranica stanice neće raditi.",
+    "name": "Naziv",
+    "namePlaceholder": "Popunjava se ako ga stanica šalje",
+    "testing": "Provera linka…",
+    "works": "Link radi: {format}",
+    "invalidLink": "Upiši link koji počinje sa http:// ili https://",
+    "duplicate": "Ovaj link je već u omiljenim: {name}",
+    "nameMissing": "Upiši naziv stanice",
+    "save": "Sačuvaj",
+    "localHint": "Čuva se samo na ovom računaru, ne u javnom direktorijumu stanica.",
+    "addByUrl": "Dodaj stanicu preko URL-a",
+    "browseHint": "Ako znaš link strima neke stanice, možeš da je dodaš i ručno.",
+    "addedByYou": "Tvoja stanica",
+    "edit": "Izmeni",
+    "delete": "Obriši",
+    "deleteTitle": "Obrisati {name}?",
+    "deleteText": "Stanica će biti uklonjena iz omiljenih. Da je vratiš, moraćeš ponovo da upišeš link."
   },
   "language": {
     "title": "Jezik",
@@ -223,6 +245,7 @@
     "outputStuck": "Izlaz zvuka ne odgovara",
     "ended": "Stanica je prekinula strim",
     "lost": "Veza sa stanicom je izgubljena",
+    "webPage": "Ovaj link otvara veb-stranicu, a ne strim",
     "unknownFormat": "Nepoznat format strima",
     "noAudio": "Strim nema zvuk",
     "noAudioFormat": "Nedostaje audio-format strima",

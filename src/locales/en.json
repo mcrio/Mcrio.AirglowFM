@@ -12,7 +12,8 @@
     "reconnecting": "Reconnecting…",
     "addToFavorites": "Add to favorites",
     "removeFromFavorites": "Remove from favorites",
-    "notListed": "Not listed"
+    "notListed": "Not listed",
+    "cancel": "Cancel"
   },
   "titleBar": {
     "minimize": "Minimize",
@@ -126,7 +127,6 @@
     "clearTitle": "Clear song history?",
     "clearText": "All saved songs will be removed. You can't undo this.",
     "clearConfirm": "Clear",
-    "cancel": "Cancel",
     "savedHint": "Saved only on this computer. Keeps the last {n} songs.",
     "empty": "No songs yet",
     "emptyHint": "Songs you hear will show up here with the station and time. Some stations don't send song titles, so only the station is listed.",
@@ -156,6 +156,28 @@
     "linkCopied": "Stream link copied.",
     "copyFailed": "Couldn't copy the link: {error}",
     "openFailed": "Couldn't open the homepage: {error}"
+  },
+  "customStation": {
+    "addTitle": "Add station",
+    "editTitle": "Edit station",
+    "link": "Stream link",
+    "linkHint": "A direct stream or a .pls or .m3u playlist. A station's web page won't work.",
+    "name": "Name",
+    "namePlaceholder": "Filled in if the station sends it",
+    "testing": "Testing the link…",
+    "works": "The link works: {format}",
+    "invalidLink": "Enter a link that starts with http:// or https://",
+    "duplicate": "This link is already in your favorites: {name}",
+    "nameMissing": "Type a name for the station",
+    "save": "Save",
+    "localHint": "Saved only on this computer, not in the public station directory.",
+    "addByUrl": "Add station by URL",
+    "browseHint": "If you know a station's stream link, you can add it yourself.",
+    "addedByYou": "Added by you",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteTitle": "Delete {name}?",
+    "deleteText": "It will be removed from your favorites. To get it back, you would have to enter its link again."
   },
   "language": {
     "title": "Language",
@@ -223,6 +245,7 @@
     "outputStuck": "Audio output is not responding",
     "ended": "The station ended the stream",
     "lost": "Lost the connection to the station",
+    "webPage": "This link opens a web page, not a stream",
     "unknownFormat": "Unrecognised stream format",
     "noAudio": "The stream has no audio",
     "noAudioFormat": "The stream's audio format is missing",
