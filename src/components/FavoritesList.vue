@@ -148,11 +148,17 @@ function drop(to: number) {
   // The click that follows the release must not open the station.
   swallowClick = true;
   setTimeout(() => (swallowClick = false));
-  void glide(() => {
-    rows.forEach((el) => (el.style.transform = ""));
-    draggedId.value = null;
-    library.moveFavorite(id, to);
-  }, id);
+  void glide(
+    () => {
+      // Vue measures the rows while it updates; without this, clearing the shift would start their
+      // CSS transition there and they would jump back before gliding.
+      rows.forEach((el) => Object.assign(el.style, { transition: "none", transform: "" }));
+      draggedId.value = null;
+      library.moveFavorite(id, to);
+    },
+    id,
+    () => rows.forEach((el) => (el.style.transition = "")),
+  );
 }
 
 function endPress() {
@@ -205,8 +211,19 @@ async function glide(change: () => void, topId: string, settle?: () => void) {
   glides = moves
     .filter(({ dy }) => Math.abs(dy) >= 0.5)
     .map(({ id, el, dy }) => {
-      const zIndex = id === topId ? 1 : 0;
-      return el.animate([{ transform: `translateY(${dy}px)`, zIndex }, { transform: "none", zIndex }], {
+      const from = { transform: `translateY(${dy}px)` };
+      const to = { transform: "none" };
+      // The moved row stays solid until it is nearly in place, so names don't show through each other.
+      const solid = { backgroundColor: "var(--ag-dialog)", borderRadius: "14px" };
+      const frames: Keyframe[] =
+        id === topId
+          ? [
+              { ...from, ...solid, zIndex: 1 },
+              { ...solid, offset: 0.8 },
+              { ...to, backgroundColor: "transparent", borderRadius: "14px", zIndex: 1 },
+            ]
+          : [from, to];
+      return el.animate(frames, {
         duration: 200,
         easing: "cubic-bezier(0.2, 0, 0, 1)",
       });
