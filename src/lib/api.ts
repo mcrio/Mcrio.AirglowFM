@@ -42,7 +42,14 @@ export const api = {
   /** The "close to tray" setting the backend uses now (its platform default before the UI sets it). */
   closeToTray: () => invoke<boolean>("close_to_tray"),
   setCloseToTray: (on: boolean) => invoke<void>("set_close_to_tray", { on }),
+  /** Turns the schedule's once-a-minute tick on or off (see `onScheduleTick`). */
+  setScheduleClock: (on: boolean) => invoke<void>("set_schedule_clock", { on }),
 };
+
+/** A new minute started; sent only while the schedule clock is on. */
+export function onScheduleTick(handler: () => void): Promise<UnlistenFn> {
+  return listen("schedule://tick", () => handler());
+}
 
 /** Play/Stop picked in the tray menu. */
 export function onTrayTogglePlay(handler: () => void): Promise<UnlistenFn> {

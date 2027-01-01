@@ -150,9 +150,25 @@
     "system": "System",
     "light": "Hell",
     "dark": "Dunkel",
+    "playback": "Wiedergabe",
     "closeToTray": "In den Infobereich schließen",
     "closeToTrayHint": "Beim Schließen des Fensters im Infobereich weiterspielen",
     "about": "Über Airglow FM"
+  },
+  "schedule": {
+    "title": "Wochenplan",
+    "on": "Ein",
+    "off": "Aus",
+    "enable": "Nach Zeitplan abspielen",
+    "enableHint": "Startet und stoppt den zuletzt gehörten Sender zu den Zeiten unten",
+    "nextStart": "Nächster Start: {time}",
+    "nextStop": "Nächster Stopp: {time}",
+    "noStation": "Wähle zuerst einen Sender, damit etwas abgespielt werden kann.",
+    "startTime": "{day}: Startzeit",
+    "stopTime": "{day}: Stoppzeit",
+    "nextDay": "Stoppt am nächsten Tag",
+    "everyDay": "{start}–{stop} für alle Tage",
+    "whileRunning": "Der Zeitplan funktioniert nur, wenn der Computer wach ist und Airglow FM läuft, im Fenster oder im Infobereich."
   },
   "tray": {
     "show": "Fenster anzeigen",

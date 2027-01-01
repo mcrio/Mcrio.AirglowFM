@@ -150,9 +150,25 @@
     "system": "Système",
     "light": "Clair",
     "dark": "Sombre",
+    "playback": "Lecture",
     "closeToTray": "Fermer dans la zone de notification",
     "closeToTrayHint": "Continuer la lecture dans la zone de notification quand la fenêtre est fermée",
     "about": "À propos d’Airglow FM"
+  },
+  "schedule": {
+    "title": "Programme hebdomadaire",
+    "on": "Activé",
+    "off": "Désactivé",
+    "enable": "Lire selon un programme",
+    "enableHint": "Lance et arrête la dernière station écoutée aux heures ci-dessous",
+    "nextStart": "Prochain démarrage : {time}",
+    "nextStop": "Prochain arrêt : {time}",
+    "noStation": "Choisissez d’abord une station pour qu’il y ait quelque chose à lire.",
+    "startTime": "{day} : heure de début",
+    "stopTime": "{day} : heure d’arrêt",
+    "nextDay": "S’arrête le lendemain",
+    "everyDay": "Utiliser {start}–{stop} tous les jours",
+    "whileRunning": "Le programme ne fonctionne que si l’ordinateur n’est pas en veille et qu’Airglow FM est ouvert, dans sa fenêtre ou dans la zone de notification."
   },
   "tray": {
     "show": "Afficher la fenêtre",

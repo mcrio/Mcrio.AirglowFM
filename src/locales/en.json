@@ -150,9 +150,25 @@
     "system": "System",
     "light": "Light",
     "dark": "Dark",
+    "playback": "Playback",
     "closeToTray": "Close to tray",
     "closeToTrayHint": "Keep playing in the tray when the window is closed",
     "about": "About Airglow FM"
+  },
+  "schedule": {
+    "title": "Weekly schedule",
+    "on": "On",
+    "off": "Off",
+    "enable": "Play on a schedule",
+    "enableHint": "Starts and stops the last station you played at the times below",
+    "nextStart": "Next start: {time}",
+    "nextStop": "Next stop: {time}",
+    "noStation": "Pick a station first, so there is something to play.",
+    "startTime": "{day}: start time",
+    "stopTime": "{day}: stop time",
+    "nextDay": "Stops the next day",
+    "everyDay": "Use {start}–{stop} every day",
+    "whileRunning": "The schedule works only while the computer is awake and Airglow FM is running, in its window or in the tray."
   },
   "tray": {
     "show": "Show window",

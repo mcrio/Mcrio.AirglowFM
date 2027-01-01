@@ -7,6 +7,7 @@ mod error;
 mod locale;
 mod media_controls;
 mod radio_browser;
+mod schedule_clock;
 mod tray;
 
 use tauri::{Emitter, LogicalSize, Manager, WebviewWindow, WindowEvent};
@@ -46,6 +47,7 @@ pub fn run() {
             app.manage(Player::new(events, 0.6, EqSettings::default()));
             app.manage(RadioBrowser::new()?);
             app.manage(tray::TrayState::new());
+            app.manage(schedule_clock::ScheduleClock::default());
             // Without a tray (GNOME without an extension, or no StatusNotifier host) the app still
             // works; "close to tray" then just hides the window, and a second launch shows it.
             if let Err(e) = tray::create(app.handle()) {
@@ -95,6 +97,7 @@ pub fn run() {
             commands::set_media_info,
             commands::close_to_tray,
             commands::set_close_to_tray,
+            commands::set_schedule_clock,
         ])
         .build(tauri::generate_context!())
         .expect("error while building Airglow FM");

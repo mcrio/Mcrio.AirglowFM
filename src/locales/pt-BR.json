@@ -150,9 +150,25 @@
     "system": "Sistema",
     "light": "Claro",
     "dark": "Escuro",
+    "playback": "Reprodução",
     "closeToTray": "Fechar para a bandeja",
     "closeToTrayHint": "Continuar tocando na bandeja quando a janela for fechada",
     "about": "Sobre o Airglow FM"
+  },
+  "schedule": {
+    "title": "Programação semanal",
+    "on": "Ativada",
+    "off": "Desativada",
+    "enable": "Tocar em horários programados",
+    "enableHint": "Inicia e para a última estação ouvida nos horários abaixo",
+    "nextStart": "Próximo início: {time}",
+    "nextStop": "Próxima parada: {time}",
+    "noStation": "Escolha primeiro uma estação para ter o que tocar.",
+    "startTime": "{day}: hora de início",
+    "stopTime": "{day}: hora de parada",
+    "nextDay": "Para no dia seguinte",
+    "everyDay": "Usar {start}–{stop} todos os dias",
+    "whileRunning": "A programação só funciona com o computador ligado e fora da suspensão e com o Airglow FM aberto, na janela ou na bandeja."
   },
   "tray": {
     "show": "Mostrar janela",

@@ -32,13 +32,14 @@ Tauri 2 + Rust backend, Vue 3 + TypeScript + Tailwind CSS 4 + Pinia frontend, bu
 ```
 src/                      Vue UI
   App.vue                 screen switch (no router; 5 design screens + Settings, Language, About, Licenses; Browse kept alive)
-  screens/                one component per design screen, plus Settings (gear on the player: theme, language,
-                          About), Language and About (from Settings) and Licenses (from About)
+  screens/                one component per design screen, plus Settings (gear on the player: theme, schedule, language,
+                          About), Schedule (from Settings), Language and About (from Settings) and Licenses (from About)
   components/             StationTile (logo + initials fallback), StationRow, NowPlayingBar, ToggleSwitch,
                           CategoryPicker (Browse "All countries/…" list),
-                          WaveBars, EqSlider, AppIcon, LanguagePicker (self-contained list, used by the Language screen)
+                          WaveBars, EqSlider, TimeField, AppIcon, LanguagePicker (self-contained list, used by the Language screen)
   stores/                 Pinia: player (playback + volume + EQ), library (favorites, recents), theme,
                           browse (search, genre/country/language picks, Filters options), language,
+                          schedule (weekly start/stop times),
                           tray (sends the tray menu's text, "Close to tray" setting),
                           mediaControls (sends what the system media controls show, handles media keys)
   i18n/index.ts           vue-i18n setup, LANGUAGES (endonyms, sorted), matchLocale (OS tags → our locale)
@@ -48,6 +49,7 @@ src/                      Vue UI
   lib/api.ts              typed wrappers for every Rust command + the player event
   lib/types.ts            TS mirrors of the Rust types (keep in sync)
   lib/persist.ts          tauri-plugin-store files: settings.json, library.json
+  lib/schedule.ts         weekly schedule date logic, pure; tested by tests/schedule.test.mjs
   lib/about.ts            publisher, website, support email (keep in step with the Flatpak metainfo)
   generated/licenses.json every shipped crate/npm package + license texts; from scripts/gen-licenses.mjs
   styles/main.css         Tailwind + Glow tokens (CSS variables, light in :root, dark in .dark)
@@ -55,6 +57,7 @@ src-tauri/src/
   lib.rs                  app setup, plugins, managed state
   commands.rs             the whole invoke surface; keep commands thin
   tray.rs                 tray icon + menu (station, song, Play/Stop, Show window, Hide window while open, Quit), "close to tray"
+  schedule_clock.rs       once-a-minute tick for the weekly schedule, only while it is on
   media_controls/         system media controls + media keys: mpris.rs (Linux, zbus), windows.rs (SMTC),
                           macos.rs (Now Playing)
   audio/                  playback engine (see below)
@@ -129,7 +132,7 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
 - Accessibility as in the design: real `<button>`s, `aria-label` on icon-only buttons,
   44 px touch targets.
 - Persist user data only through `lib/persist.ts`. Saved settings: theme, language, volume, muted,
-  equalizer, filters, lastStation, recentPicks, closeToTray (settings.json); favorites, recents (library.json). The store plugin
+  equalizer, filters, lastStation, recentPicks, closeToTray, schedule (settings.json); favorites, recents (library.json). The store plugin
   saves 300 ms after a change and again on exit.
 
 ## Translations
@@ -157,6 +160,7 @@ npm install
 npm run tauri dev                    # run with hot reload
 npx vue-tsc --noEmit                 # type-check UI
 npm run build                        # build UI only
+npm test                             # UI logic tests (node --test, needs Node 22.18+)
 cd src-tauri
 cargo test                           # unit + local-HTTP pipeline tests (no network needed)
 cargo clippy --all-targets -- -D warnings
@@ -193,6 +197,12 @@ Linux the tray image is written to the app cache folder so the host can read it 
 the Flatpak builds libayatana-appindicator from `flatpak/modules/` (copied from Flathub's
 shared-modules) and talks to `org.kde.StatusNotifierWatcher`. On macOS a Dock click reopens the
 window.
+
+Weekly schedule: off by default; start and stop times per day, 24-hour, local time. `stores/schedule.ts`
+acts only when a start or stop time passes (also one missed during sleep), so a manual Play or Stop
+holds until the next one; opening the app during scheduled hours counts as a start. The tick comes from
+Rust because webviews throttle timers in hidden windows. If the station fails during scheduled hours
+it is retried every minute. Changing the schedule never starts or stops anything by itself.
 
 Media keys and system media controls: `media_controls/` shows what the UI sends (`set_media_info`:
 station, song, state text, logo URL, playing/paused/stopped) in MPRIS (Linux), SMTC (Windows, tied

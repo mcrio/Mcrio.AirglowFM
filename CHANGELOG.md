@@ -6,6 +6,12 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 
 ## [Unreleased]
 
+### Added
+
+- Weekly schedule (Settings, Playback): starts the last station and stops it at the times you set
+  for each day of the week. Off by default. It works while the app is running, in its window or in
+  the tray. Opening the app during the scheduled hours starts the station.
+
 ### Changed
 
 - The dark theme is now the default. A theme you already picked in Settings is kept, and System

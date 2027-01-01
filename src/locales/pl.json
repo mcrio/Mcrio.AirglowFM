@@ -150,9 +150,25 @@
     "system": "Systemowy",
     "light": "Jasny",
     "dark": "Ciemny",
+    "playback": "Odtwarzanie",
     "closeToTray": "Zamykaj do zasobnika",
     "closeToTrayHint": "Graj dalej w zasobniku po zamknięciu okna",
     "about": "O aplikacji Airglow FM"
+  },
+  "schedule": {
+    "title": "Harmonogram tygodniowy",
+    "on": "Wł.",
+    "off": "Wył.",
+    "enable": "Odtwarzaj według harmonogramu",
+    "enableHint": "Włącza i zatrzymuje ostatnio słuchaną stację o godzinach podanych niżej",
+    "nextStart": "Następne włączenie: {time}",
+    "nextStop": "Następne zatrzymanie: {time}",
+    "noStation": "Najpierw wybierz stację, aby było co odtwarzać.",
+    "startTime": "{day}: godzina rozpoczęcia",
+    "stopTime": "{day}: godzina zakończenia",
+    "nextDay": "Kończy się następnego dnia",
+    "everyDay": "Ustaw {start}–{stop} na każdy dzień",
+    "whileRunning": "Harmonogram działa tylko wtedy, gdy komputer nie jest uśpiony, a Airglow FM jest uruchomiony, w oknie lub w zasobniku."
   },
   "tray": {
     "show": "Pokaż okno",
