@@ -2,6 +2,7 @@
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import AppIcon from "../components/AppIcon.vue";
+import SleepTimer from "../components/SleepTimer.vue";
 import StationRow from "../components/StationRow.vue";
 import StationTile from "../components/StationTile.vue";
 import WaveBars from "../components/WaveBars.vue";
@@ -89,16 +90,18 @@ const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid
             </span>
           </span>
         </button>
-        <button
-          v-if="player.station"
-          class="flex size-11 shrink-0 items-center justify-center rounded-full"
-          :class="isFavorite ? 'text-favorite' : 'text-muted'"
-          :aria-label="isFavorite ? t('common.removeFromFavorites') : t('common.addToFavorites')"
-          :aria-pressed="isFavorite"
-          @click="library.toggleFavorite(player.station)"
-        >
-          <AppIcon name="heart" :size="22" :filled="isFavorite" />
-        </button>
+        <div v-if="player.station" class="-mr-2 -ml-1.5 flex shrink-0">
+          <SleepTimer />
+          <button
+            class="flex size-11 items-center justify-center rounded-full"
+            :class="isFavorite ? 'text-favorite' : 'text-muted'"
+            :aria-label="isFavorite ? t('common.removeFromFavorites') : t('common.addToFavorites')"
+            :aria-pressed="isFavorite"
+            @click="library.toggleFavorite(player.station)"
+          >
+            <AppIcon name="heart" :size="22" :filled="isFavorite" />
+          </button>
+        </div>
       </div>
 
       <div class="relative">

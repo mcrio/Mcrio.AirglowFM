@@ -186,6 +186,11 @@
     "favoritesImported": "Добавлено: {added}. Уже в избранном: {existing}.",
     "about": "О программе Airglow FM"
   },
+  "sleepTimer": {
+    "title": "Таймер сна",
+    "running": "Таймер сна: {time}",
+    "off": "Выкл."
+  },
   "schedule": {
     "title": "Расписание на неделю",
     "on": "Вкл.",

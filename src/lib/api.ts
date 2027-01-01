@@ -22,6 +22,8 @@ export const api = {
       url: station.url_resolved || station.url,
     }),
   stop: () => invoke<void>("stop"),
+  /** Null turns the sleep timer off. `sleepTimer` player events report the minutes left. */
+  setSleepTimer: (minutes: number | null) => invoke<void>("set_sleep_timer", { minutes }),
   setVolume: (volume: number) => invoke<void>("set_volume", { volume }),
   setMuted: (muted: boolean) => invoke<void>("set_muted", { muted }),
   setNormalizeVolume: (on: boolean) => invoke<void>("set_normalize_volume", { on }),

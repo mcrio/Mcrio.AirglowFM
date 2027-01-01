@@ -68,7 +68,9 @@ export type PlayerEvent =
       bitrateKbps: number | null;
       message: string | null;
     }
-  | { kind: "title"; stationId: string; title: string };
+  | { kind: "title"; stationId: string; title: string }
+  /** 0 when the sleep timer has just stopped the radio. */
+  | { kind: "sleepTimer"; minutesLeft: number };
 
 /** Mirrors `tray::TrayInfo`: the tray menu's contents in the UI language. */
 export interface TrayInfo {

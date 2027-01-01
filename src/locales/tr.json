@@ -186,6 +186,11 @@
     "favoritesImported": "Eklenen: {added}. Zaten favorilerinizde: {existing}.",
     "about": "Airglow FM hakkında"
   },
+  "sleepTimer": {
+    "title": "Uyku zamanlayıcısı",
+    "running": "Uyku zamanlayıcısı: {time}",
+    "off": "Kapalı"
+  },
   "schedule": {
     "title": "Haftalık program",
     "on": "Açık",

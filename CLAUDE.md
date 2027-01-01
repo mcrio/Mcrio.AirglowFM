@@ -35,11 +35,12 @@ src/                      Vue UI
                           About), Schedule (from Settings), Language and About (from Settings) and Licenses (from About)
   components/             StationTile (logo + initials fallback), StationRow, NowPlayingBar, ToggleSwitch,
                           CategoryPicker (Browse "All countries/…" list),
-                          WaveBars, EqSlider, TimeField, AppIcon, LanguagePicker (self-contained list, used by the Language screen)
+                          SleepTimer (moon button + menu on the player), WaveBars, EqSlider, TimeField, AppIcon, LanguagePicker (self-contained list, used by the Language screen)
   stores/                 Pinia: player (playback + volume + EQ), library (favorites, recents), theme,
                           history (songs heard, watches the player store),
                           browse (search, genre/country/language picks, Filters options), language,
                           schedule (weekly start/stop times),
+                          sleep (sleep timer: minutes left, as the backend reports them),
                           startup ("Play when the computer starts"),
                           tray (sends the tray menu's text, "Close to tray" setting),
                           mediaControls (sends what the system media controls show, handles media keys)
@@ -219,6 +220,12 @@ acts only when a start or stop time passes (also one missed during sleep), so a 
 holds until the next one; opening the app during scheduled hours counts as a start. The tick comes from
 Rust because webviews throttle timers in hidden windows. If the station fails during scheduled hours
 it is retried every minute. Changing the schedule never starts or stops anything by itself.
+
+Sleep timer: `audio/sleep.rs`, counted on the audio control thread (webview timers are throttled when hidden)
+and by the wall clock too, so one that ran out while the computer slept stops the radio instead of
+letting the wake-up restart it. The fade-out (last 30 s) is a gain of its own in the output callback. Never saved; any stop
+cancels it, switching stations or an error doesn't. When it ends, `stores/sleep.ts` also stops the player
+store, so the schedule's and the startup's retries (only after an error) don't start the radio again.
 
 Media keys and system media controls: `media_controls/` shows what the UI sends (`set_media_info`:
 station, song, state text, logo URL, playing/paused/stopped) in MPRIS (Linux), SMTC (Windows, tied

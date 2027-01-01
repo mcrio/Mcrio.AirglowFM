@@ -20,6 +20,9 @@ export const usePlayerStore = defineStore("player", () => {
   const normalizeVolume = ref(false);
   const eq = ref<EqSettings>({ ...DEFAULT_EQ, gainsDb: [...DEFAULT_EQ.gainsDb] });
 
+  /** False once the radio was stopped: a start still on its way to the backend is then called off. */
+  let wanted = false;
+
   const isActive = computed(
     () => state.value === "playing" || state.value === "connecting" || state.value === "reconnecting",
   );
@@ -38,6 +41,7 @@ export const usePlayerStore = defineStore("player", () => {
     ]);
 
     await onPlayerEvent((e) => {
+      if (e.kind === "sleepTimer") return;
       // Ignore late events from a station we've already switched away from.
       if (!station.value || e.stationId !== station.value.stationuuid) return;
       if (e.kind === "title") {
@@ -56,6 +60,7 @@ export const usePlayerStore = defineStore("player", () => {
   }
 
   async function play(s: Station) {
+    wanted = true;
     station.value = s;
     state.value = "connecting";
     title.value = null;
@@ -66,6 +71,7 @@ export const usePlayerStore = defineStore("player", () => {
     void settingsFile.set("lastStation", s);
     try {
       await api.playStation(s);
+      if (!wanted) await api.stop();
     } catch (e) {
       state.value = "error";
       error.value = String(e);
@@ -75,11 +81,16 @@ export const usePlayerStore = defineStore("player", () => {
   async function togglePlay() {
     if (!station.value) return;
     if (isActive.value) {
-      state.value = "stopped";
-      await api.stop();
+      await stop();
     } else {
       await play(station.value);
     }
+  }
+
+  async function stop() {
+    wanted = false;
+    state.value = "stopped";
+    await api.stop();
   }
 
   function setVolume(v: number) {
@@ -131,6 +142,7 @@ export const usePlayerStore = defineStore("player", () => {
     init,
     play,
     togglePlay,
+    stop,
     setVolume,
     setMuted,
     setNormalizeVolume,

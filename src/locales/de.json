@@ -186,6 +186,11 @@
     "favoritesImported": "Hinzugefügt: {added}. Bereits in deinen Favoriten: {existing}.",
     "about": "Über Airglow FM"
   },
+  "sleepTimer": {
+    "title": "Schlummertimer",
+    "running": "Schlummertimer: noch {time}",
+    "off": "Aus"
+  },
   "schedule": {
     "title": "Wochenplan",
     "on": "Ein",

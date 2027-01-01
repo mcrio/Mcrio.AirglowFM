@@ -186,6 +186,11 @@
     "favoritesImported": "Dodane: {added}. Już w ulubionych: {existing}.",
     "about": "O aplikacji Airglow FM"
   },
+  "sleepTimer": {
+    "title": "Wyłącznik czasowy",
+    "running": "Wyłącznik czasowy: {time}",
+    "off": "Wył."
+  },
   "schedule": {
     "title": "Harmonogram tygodniowy",
     "on": "Wł.",
