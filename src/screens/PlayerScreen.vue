@@ -171,7 +171,7 @@ async function toggleFavorite(s: Station) {
           v-for="list in ['favorites', 'recent'] as const"
           :key="list"
           class="relative -my-2.5 flex h-11 items-center font-bold"
-          :class="library.playerList === list ? 'text-fg' : 'text-muted'"
+          :class="library.playerList === list ? 'text-fg' : 'text-muted/85 dark:text-muted/65'"
           :aria-pressed="library.playerList === list"
           @click="library.playerList = list"
         >
