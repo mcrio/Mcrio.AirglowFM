@@ -1,4 +1,4 @@
-//! Opening a station's HTTP stream: playlist resolution and ICY metadata.
+//! Opening a station's HTTP stream: playlist resolution and ICY metadata. HLS is in `hls/`.
 
 use std::io::Read;
 use std::sync::Mutex;
@@ -8,6 +8,8 @@ use icy_metadata::{IcyHeaders, IcyMetadataReader};
 use reqwest::blocking::{Client, Response};
 use reqwest::header::{CONTENT_TYPE, HeaderMap};
 
+use super::hls::{self, Sections};
+
 /// What we learn about a stream from its HTTP response.
 #[derive(Clone, Debug, Default)]
 pub struct StreamInfo {
@@ -15,6 +17,8 @@ pub struct StreamInfo {
     pub bitrate_kbps: Option<u32>,
     /// The station's own name, if the server sends one.
     pub name: Option<String>,
+    /// Only for HLS: where the stream goes on when a reader ends because the format changed.
+    pub sections: Option<Sections>,
 }
 
 /// Most bytes handed over per read. The ICY reader waits until it has filled the whole request, and
@@ -26,6 +30,12 @@ const MAX_READ_BYTES: usize = 512;
 pub struct StreamReader {
     body: Mutex<Box<dyn Read + Send>>,
     deadline: Option<Instant>,
+}
+
+impl StreamReader {
+    pub fn new(body: Box<dyn Read + Send>, deadline: Option<Instant>) -> Self {
+        Self { body: Mutex::new(body), deadline }
+    }
 }
 
 impl Read for StreamReader {
@@ -41,9 +51,9 @@ impl Read for StreamReader {
 /// Max playlist hops (a .pls pointing at an .m3u pointing at the stream).
 const MAX_PLAYLIST_DEPTH: usize = 3;
 /// Playlists are a few lines; this stops a "playlist" link that is really an endless stream.
-const MAX_PLAYLIST_BYTES: u64 = 256 * 1024;
+pub(super) const MAX_PLAYLIST_BYTES: u64 = 256 * 1024;
 
-/// Connects to `url`, follows .pls/.m3u playlists, asks for ICY metadata and returns a reader
+/// Connects to `url`, follows .pls/.m3u playlists (HLS ones too), asks for ICY metadata and returns a reader
 /// of pure audio bytes, which fail once `deadline` has passed (None: read for as long as it plays).
 /// `on_title` is called with each new song title.
 pub fn open_stream(
@@ -68,21 +78,28 @@ pub fn open_stream(
             .map(|s| s.split(';').next().unwrap_or("").trim().to_ascii_lowercase());
 
         if is_playlist(content_type.as_deref(), &url) {
+            let base = response.url().clone();
             let mut body = Vec::new();
             response
                 .take(MAX_PLAYLIST_BYTES)
                 .read_to_end(&mut body)
                 .map_err(|e| format!("Can't read the playlist: {e}"))?;
             let body = String::from_utf8_lossy(&body);
-            if body.contains("#EXT-X-") {
-                return Err("This station uses HLS, which Airglow FM doesn't support yet".into());
+            if hls::is_hls(&body) {
+                let (body, info) = hls::open(client, base, &body, deadline, on_title)?;
+                return Ok((StreamReader::new(body, deadline), info));
             }
             url = first_stream_url(&body).ok_or("The station's playlist has no stream address")?;
             continue;
         }
 
         let icy = IcyHeaders::parse_from_headers(response.headers());
-        let info = StreamInfo { content_type, bitrate_kbps: icy.bitrate(), name: station_name(response.headers()) };
+        let info = StreamInfo {
+            content_type,
+            bitrate_kbps: icy.bitrate(),
+            name: station_name(response.headers()),
+            sections: None,
+        };
         let reader = IcyMetadataReader::new(response, icy.metadata_interval(), move |meta| {
             if let Ok(meta) = meta {
                 if let Some(title) = meta.stream_title() {
@@ -93,7 +110,7 @@ pub fn open_stream(
                 }
             }
         });
-        return Ok((StreamReader { body: Mutex::new(Box::new(reader)), deadline }, info));
+        return Ok((StreamReader::new(Box::new(reader), deadline), info));
     }
     Err("The station's playlist points to too many other playlists".into())
 }
@@ -115,7 +132,7 @@ fn station_name(headers: &HeaderMap) -> Option<String> {
 }
 
 /// Error text without the request URL (reqwest includes it, and it's long and noisy in the UI).
-fn without_url(e: &reqwest::Error) -> String {
+pub(super) fn without_url(e: &reqwest::Error) -> String {
     let mut msg = e.to_string();
     if let Some(url) = e.url() {
         msg = msg.replace(&format!(" for url ({url})"), "").replace(&format!(" ({url})"), "");

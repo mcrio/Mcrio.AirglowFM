@@ -13,6 +13,7 @@
 pub mod check;
 pub mod decode;
 pub mod eq;
+pub mod hls;
 pub mod limiter;
 pub mod loudness;
 pub mod mixer;

@@ -240,7 +240,7 @@
     "noStreamAddress": "Esta rádio não tem um endereço de transmissão reproduzível",
     "connect": "Não foi possível conectar à rádio",
     "playlistRead": "Não foi possível ler a playlist da rádio",
-    "hls": "Esta rádio usa HLS, que o Airglow FM ainda não suporta",
+    "encrypted": "A transmissão desta rádio é criptografada, o que o Airglow FM não suporta",
     "playlistEmpty": "A playlist da rádio não tem endereço de transmissão",
     "playlistLoop": "A playlist da rádio aponta para playlists demais",
     "noDevice": "Nenhum dispositivo de saída de áudio encontrado",

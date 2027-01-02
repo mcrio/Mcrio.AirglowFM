@@ -240,7 +240,7 @@
     "noStreamAddress": "Bu istasyonun çalınabilir bir yayın adresi yok",
     "connect": "İstasyona bağlanılamıyor",
     "playlistRead": "İstasyonun çalma listesi okunamıyor",
-    "hls": "Bu istasyon HLS kullanıyor; Airglow FM bunu henüz desteklemiyor",
+    "encrypted": "Bu istasyonun yayını şifreli; Airglow FM bunu desteklemiyor",
     "playlistEmpty": "İstasyonun çalma listesinde yayın adresi yok",
     "playlistLoop": "İstasyonun çalma listesi çok fazla başka listeye yönlendiriyor",
     "noDevice": "Ses çıkış aygıtı bulunamadı",

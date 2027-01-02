@@ -117,8 +117,9 @@ mod tests {
     fn explains_links_that_are_not_streams() {
         let page = serve("text/html; charset=utf-8", "<!doctype html><p>Radio</p>".repeat(50), false);
         assert_eq!(check_local(&page, TIME_LIMIT).unwrap_err(), "This link opens a web page, not a stream");
-        let hls = serve("application/vnd.apple.mpegurl", "#EXTM3U\n#EXT-X-VERSION:3\n".into(), false);
-        assert!(check_local(&hls, TIME_LIMIT).unwrap_err().starts_with("This station uses HLS"));
+        let locked = "#EXTM3U\n#EXT-X-TARGETDURATION:6\n#EXT-X-KEY:METHOD=AES-128,URI=\"key\"\n#EXTINF:6,\na.ts\n";
+        let hls = serve("application/vnd.apple.mpegurl", locked.into(), false);
+        assert!(check_local(&hls, TIME_LIMIT).unwrap_err().starts_with("This station's stream is encrypted"));
         assert!(check_local("file:///etc/passwd", TIME_LIMIT).is_err());
     }
 

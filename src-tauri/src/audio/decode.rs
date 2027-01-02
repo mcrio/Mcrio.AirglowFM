@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 
 use reqwest::blocking::Client;
 use rtrb::Producer;
-use symphonia::core::codecs::audio::{AudioDecoder, AudioDecoderOptions};
+use symphonia::core::codecs::audio::{AudioCodecParameters, AudioDecoder, AudioDecoderOptions};
 use symphonia::core::codecs::registry::CodecRegistry;
 use symphonia::core::errors::Error as SymError;
 use symphonia::core::formats::probe::Hint;
@@ -15,9 +15,10 @@ use symphonia::core::formats::{FormatOptions, FormatReader, TrackType};
 use symphonia::core::io::{MediaSourceStream, ReadOnlySource};
 use symphonia::core::meta::{MetadataOptions, StandardTag};
 
+use super::hls::Sections;
 use super::loudness::Leveler;
 use super::resample::StereoResampler;
-use super::source::{self, StreamInfo};
+use super::source::{self, StreamInfo, StreamReader};
 use super::{EventSink, PlayerEvent, PlayerState};
 
 /// Retries before giving up on a station that hasn't played yet (a broken station should fail fast).
@@ -152,21 +153,24 @@ pub(super) fn open(
     on_title: impl Fn(String) + Send + Sync + 'static,
 ) -> Result<OpenStream, String> {
     let (reader, info) = source::open_stream(client, url, deadline, on_title)?;
+    let format = probe(reader, &info)?;
+    let Track { track_id, decoder, codec_name } = find_track(format.as_ref(), &info)?;
+    Ok(OpenStream { format, track_id, decoder, codec_name, info })
+}
 
+/// Finds out the container format and reads its headers.
+fn probe(reader: StreamReader, info: &StreamInfo) -> Result<Box<dyn FormatReader>, String> {
     let mut hint = Hint::new();
     if let Some(ext) = source::hint_extension(info.content_type.as_deref()) {
         hint.with_extension(ext);
     }
     let mss = MediaSourceStream::new(Box::new(ReadOnlySource::new(reader)), Default::default());
-    let format = symphonia::default::get_probe()
-        .probe(&hint, mss, FormatOptions::default(), MetadataOptions::default())
-        .map_err(|e| match info.content_type.as_deref() {
+    symphonia::default::get_probe().probe(&hint, mss, FormatOptions::default(), MetadataOptions::default()).map_err(
+        |e| match info.content_type.as_deref() {
             Some("text/html" | "application/xhtml+xml") => "This link opens a web page, not a stream".to_string(),
             _ => format!("Unrecognised stream format: {e}"),
-        })?;
-
-    let Track { track_id, decoder, codec_name } = find_track(format.as_ref(), &info)?;
-    Ok(OpenStream { format, track_id, decoder, codec_name, info })
+        },
+    )
 }
 
 /// The audio track being played and the decoder for it.
@@ -184,6 +188,16 @@ fn find_track(format: &dyn FormatReader, info: &StreamInfo) -> Result<Track, Str
         .map_err(|e| format!("Unsupported audio codec: {e}"))?;
     let codec_name = codec_label(info, decoder.codec_info().short_name);
     Ok(Track { track_id: track.id, decoder, codec_name })
+}
+
+fn audio_params(format: &dyn FormatReader) -> Option<&AudioCodecParameters> {
+    format.default_track(TrackType::Audio)?.codec_params.as_ref()?.audio()
+}
+
+/// Whether one decoder can go on from the first stream to the second.
+fn same_codec(a: &dyn FormatReader, b: &dyn FormatReader) -> bool {
+    let (Some(a), Some(b)) = (audio_params(a), audio_params(b)) else { return false };
+    a.codec == b.codec && a.sample_rate == b.sample_rate && a.channels == b.channels && a.extra_data == b.extra_data
 }
 
 /// The song title from an Ogg stream's comments. Ogg stations send titles there instead of as ICY
@@ -208,7 +222,7 @@ fn ogg_title(format: &mut dyn FormatReader) -> Option<String> {
 fn play_once(s: &mut Session, played: &mut bool) -> Result<Outcome, String> {
     let events = s.events.clone();
     let station_id = s.station_id.clone();
-    let OpenStream { mut format, mut track_id, mut decoder, mut codec_name, info } =
+    let OpenStream { mut format, mut track_id, mut decoder, mut codec_name, mut info } =
         open(&s.client, &s.url, None, move |title| {
             events.emit(PlayerEvent::title(&station_id, title));
         })?;
@@ -228,11 +242,9 @@ fn play_once(s: &mut Session, played: &mut bool) -> Result<Outcome, String> {
             return Ok(Outcome::Cancelled);
         }
         let packet = match format.next_packet() {
-            Ok(Some(p)) => p,
-            Ok(None) => return Ok(Outcome::Ended),
-            Err(SymError::IoError(e)) if e.kind() == std::io::ErrorKind::UnexpectedEof => {
-                return Ok(Outcome::Ended);
-            }
+            Ok(Some(p)) => Some(p),
+            Ok(None) => None,
+            Err(SymError::IoError(e)) if e.kind() == std::io::ErrorKind::UnexpectedEof => None,
             // Ogg stations start a new section, with its own headers and comments, for each song.
             // The resampler stays, so the sound goes on without a gap.
             Err(SymError::ResetRequired) => {
@@ -247,6 +259,25 @@ fn play_once(s: &mut Session, played: &mut bool) -> Result<Outcome, String> {
                 continue;
             }
             Err(e) => return Err(format!("Stream error: {e}")),
+        };
+        let Some(packet) = packet else {
+            // An HLS station may go on in another format. The resampler stays here too.
+            let Some((body, content_type)) = info.sections.as_ref().and_then(Sections::next) else {
+                return Ok(Outcome::Ended);
+            };
+            info.content_type = Some(content_type.into());
+            let next_format = probe(StreamReader::new(body, None), &info)?;
+            let next = find_track(next_format.as_ref(), &info)?;
+            if next.codec_name != codec_name {
+                announced = false;
+            }
+            track_id = next.track_id;
+            codec_name = next.codec_name;
+            if !same_codec(format.as_ref(), next_format.as_ref()) {
+                decoder = next.decoder;
+            }
+            format = next_format;
+            continue;
         };
         if packet.track_id != track_id {
             continue;
@@ -457,15 +488,29 @@ pub(super) mod tests {
         assert_plays("tone-48k.opus", "audio/ogg", "OPUS");
     }
 
-    /// Plays an Ogg fixture from a server that sends no ICY title, and returns the events up to
-    /// the end of the stream plus the seconds of sound that came out.
+    /// Plays an Ogg fixture from a server that sends no ICY title.
     fn play_ogg_to_end(body: Vec<u8>) -> (Vec<PlayerEvent>, f32) {
+        play_url_to_end(serve_icy(body, "application/ogg", ""))
+    }
+
+    /// For the HLS tests: the codecs announced, the seconds of sound and the titles.
+    pub fn play_to_end(url: &str) -> (Vec<String>, f32, Vec<String>) {
+        let (events, secs) = play_url_to_end(url.to_string());
+        let codecs = events.iter().filter_map(|e| match e {
+            PlayerEvent::State { codec, .. } => codec.clone(),
+            _ => None,
+        });
+        (codecs.collect(), secs, titles(&events).into_iter().map(String::from).collect())
+    }
+
+    /// Returns the events up to the end of the stream plus the seconds of sound that came out.
+    fn play_url_to_end(url: String) -> (Vec<PlayerEvent>, f32) {
         let (producer, mut consumer) = rtrb::RingBuffer::new(48_000 * 2 * 10);
         let events = Arc::new(std::sync::Mutex::new(Vec::new()));
         let sink_events = events.clone();
         let mut session = Session {
             station_id: "test".into(),
-            url: serve_icy(body, "application/ogg", ""),
+            url,
             device_rate: 48_000,
             producer,
             cancel: Arc::new(AtomicBool::new(false)),

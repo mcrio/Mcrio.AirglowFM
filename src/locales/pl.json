@@ -240,7 +240,7 @@
     "noStreamAddress": "Ta stacja nie ma adresu strumienia, który da się odtworzyć",
     "connect": "Nie można połączyć się ze stacją",
     "playlistRead": "Nie można odczytać playlisty stacji",
-    "hls": "Ta stacja używa HLS, którego Airglow FM jeszcze nie obsługuje",
+    "encrypted": "Strumień tej stacji jest zaszyfrowany, a Airglow FM tego nie obsługuje",
     "playlistEmpty": "Playlista stacji nie zawiera adresu strumienia",
     "playlistLoop": "Playlista stacji odsyła do zbyt wielu innych playlist",
     "noDevice": "Nie znaleziono urządzenia wyjściowego audio",

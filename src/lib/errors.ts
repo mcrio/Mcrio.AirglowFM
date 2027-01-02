@@ -14,7 +14,7 @@ const PATTERNS: [string, ErrorKey][] = [
   ["This station has no playable stream address", "noStreamAddress"],
   ["Can't connect to the station", "connect"],
   ["Can't read the playlist", "playlistRead"],
-  ["This station uses HLS", "hls"],
+  ["This station's stream is encrypted", "encrypted"],
   ["The station's playlist has no stream address", "playlistEmpty"],
   ["The station's playlist points to too many other playlists", "playlistLoop"],
   ["No audio output device found", "noDevice"],
@@ -47,7 +47,7 @@ export function errorText(e: unknown): string {
     if (!message.startsWith(prefix)) continue;
     const text = i18n.global.t(`errors.${key}`);
     const rest = message.slice(prefix.length);
-    // "Can't connect to the station: timed out" keeps the detail; HLS's "…, which …" doesn't.
+    // "Can't connect to the station: timed out" keeps the detail; "…, which …" doesn't.
     const detail = rest.startsWith(": ") ? rest.slice(2).trim() : "";
     return detail ? `${text}: ${detail}` : text;
   }

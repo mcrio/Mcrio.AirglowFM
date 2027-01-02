@@ -240,7 +240,7 @@
     "noStreamAddress": "Esta emisora no tiene una dirección de emisión reproducible",
     "connect": "No se puede conectar con la emisora",
     "playlistRead": "No se puede leer la lista de reproducción de la emisora",
-    "hls": "Esta emisora usa HLS, que Airglow FM aún no admite",
+    "encrypted": "La señal de esta emisora está cifrada, algo que Airglow FM no admite",
     "playlistEmpty": "La lista de reproducción de la emisora no tiene ninguna dirección de emisión",
     "playlistLoop": "La lista de reproducción de la emisora remite a demasiadas listas",
     "noDevice": "No se encontró ningún dispositivo de salida de audio",
