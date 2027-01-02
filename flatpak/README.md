@@ -40,8 +40,8 @@ flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest rs.trime
 
 ## Releasing
 
-1. Bump `version` in `package.json`, add a `<release>` to the metainfo, merge, then tag
-   (`git tag v1.0.0 && git push --tags`). Keep `CHANGELOG.md` in step with the release notes.
+1. Run `npm run bump patch` (or `minor`, `major`), shorten the new `<release>` in the metainfo,
+   merge, then tag (`git tag v1.0.0 && git push origin v1.0.0`).
 2. The Flathub copy of the manifest is this file with the `type: dir` source replaced by the
    tagged release:
 

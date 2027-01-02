@@ -74,7 +74,7 @@ src-tauri/src/
 src-tauri/tests/fixtures/ short MP3 / AAC / Vorbis tones for the pipeline tests
 flatpak/                  Flathub manifest, metainfo, desktop file, offline sources (see flatpak/README.md)
 docs/screenshots/         README and Flathub screenshots, every main screen in dark and light (800 × 1504)
-scripts/                  gen-licenses.mjs, flatpak-sources.sh, linux-dev-desktop-entry.sh
+scripts/                  bump-version.mjs, gen-licenses.mjs, flatpak-sources.sh, linux-dev-desktop-entry.sh
 ```
 
 ## Audio pipeline
@@ -128,8 +128,10 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
   `flatpak/cargo-sources.json` and `flatpak/node-sources.json` (the Flatpak CI job checks them).
 - The version lives only in `package.json`: `tauri.conf.json` points at it and the UI gets it
   through Vite's `define` (`__APP_VERSION__`); `build.rs` passes it to Rust as `AIRGLOW_VERSION`
-  (the user agent), so Cargo.toml's version is unused. Bump it there, add a `<release>` to the
-  metainfo and an entry to `CHANGELOG.md`.
+  (the user agent), so Cargo.toml's version is unused. Bump it with
+  `npm run bump <major|minor|patch>` (`scripts/bump-version.mjs`, tested by `tests/bumpVersion.test.mjs`): it also
+  updates `package-lock.json`, dates the "Unreleased" part of `CHANGELOG.md` and adds a `<release>` to the
+  metainfo, whose list should then be shortened by hand. It never commits or tags.
 - Releases: pushing a `v*` tag runs `.github/workflows/release.yml`, which checks the tag against
   `package.json`, builds Linux (.deb, .rpm, AppImage on Ubuntu 22.04) and Windows (NSIS .exe,
   unsigned) and attaches them to a draft GitHub release; the maintainer publishes it by hand.
@@ -178,6 +180,7 @@ npm run tauri dev                    # run with hot reload
 npx vue-tsc --noEmit                 # type-check UI
 npm run build                        # build UI only
 npm test                             # UI logic tests (node --test, needs Node 22.18+)
+npm run bump <major|minor|patch>     # prepare a release (edits files only)
 cd src-tauri
 cargo test                           # unit + local-HTTP pipeline tests (no network needed)
 cargo clippy --all-targets -- -D warnings
