@@ -240,7 +240,7 @@
     "noStreamAddress": "Ova stanica nema adresu strima koja može da se pusti",
     "connect": "Povezivanje sa stanicom nije uspelo",
     "playlistRead": "Plejlista stanice ne može da se pročita",
-    "hls": "Ova stanica koristi HLS, koji Airglow FM još ne podržava",
+    "encrypted": "Strim ove stanice je šifrovan, a Airglow FM to ne podržava",
     "playlistEmpty": "Plejlista stanice nema adresu strima",
     "playlistLoop": "Plejlista stanice upućuje na previše drugih plejlista",
     "noDevice": "Nije pronađen uređaj za izlaz zvuka",

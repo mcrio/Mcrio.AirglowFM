@@ -240,7 +240,7 @@
     "noStreamAddress": "此电台没有可播放的音频流地址",
     "connect": "无法连接到电台",
     "playlistRead": "无法读取电台的播放列表",
-    "hls": "此电台使用 HLS，Airglow FM 暂不支持",
+    "encrypted": "此电台的音频流已加密，Airglow FM 不支持",
     "playlistEmpty": "电台的播放列表中没有音频流地址",
     "playlistLoop": "电台的播放列表指向了过多其他播放列表",
     "noDevice": "未找到音频输出设备",

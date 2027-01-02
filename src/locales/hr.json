@@ -240,7 +240,7 @@
     "noStreamAddress": "Ova postaja nema adresu streama koja se može reproducirati",
     "connect": "Nije moguće spojiti se na postaju",
     "playlistRead": "Nije moguće pročitati popis za reprodukciju postaje",
-    "hls": "Ova postaja koristi HLS, koji Airglow FM još ne podržava",
+    "encrypted": "Stream ove postaje je šifriran, a Airglow FM to ne podržava",
     "playlistEmpty": "Popis za reprodukciju postaje nema adresu streama",
     "playlistLoop": "Popis za reprodukciju postaje upućuje na previše drugih popisa",
     "noDevice": "Nije pronađen uređaj za reprodukciju zvuka",

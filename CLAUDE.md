@@ -23,8 +23,10 @@ Tauri 2 + Rust backend, Vue 3 + TypeScript + Tailwind CSS 4 + Pinia frontend, bu
   flashes light on startup.
 - AAC is decoded by Fraunhofer FDK AAC (HE-AAC support). Its license is not GPL-compatible:
   never relicense the app as GPL, and keep `licenses/FDK-AAC-NOTICE.txt` bundled.
-- Out of scope: submitting stations to the public directory, map view, HLS streams (v1).
-  HLS stations are filtered out of search results.
+- Out of scope: submitting stations to the public directory, map view.
+- HLS stations play (by URL), but are still filtered out of search results until they have proved themselves
+  (`radio_browser/mod.rs`). Left out of HLS on purpose: switching quality while playing, encrypted streams,
+  low-latency mode, rewinding.
 
 ## Layout
 
@@ -71,7 +73,8 @@ src-tauri/src/
                           macos.rs (Now Playing)
   audio/                  playback engine (see below)
   radio_browser/          API client, mirror failover (servers.rs), models
-src-tauri/tests/fixtures/ short MP3 / AAC / Vorbis / Opus tones for the pipeline tests (songs.ogg: two songs chained)
+src-tauri/tests/fixtures/ short MP3 / AAC / Vorbis / Opus tones for the pipeline tests (songs.ogg: two songs chained;
+                          hls/: one tone cut into pieces by ffmpeg, as MPEG-TS and as MP4)
 flatpak/                  Flathub manifest, metainfo, desktop file, offline sources (see flatpak/README.md)
 docs/screenshots/         README and Flathub screenshots, every main screen in dark and light (800 × 1504)
 scripts/                  bump-version.mjs, gen-licenses.mjs, flatpak-sources.sh, linux-dev-desktop-entry.sh
@@ -80,7 +83,7 @@ scripts/                  bump-version.mjs, gen-licenses.mjs, flatpak-sources.sh
 ## Audio pipeline
 
 ```
-HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip (icy-metadata)
+HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip (icy-metadata), or HLS pieces (`hls/`)
   → Symphonia probe/demux → decode (Symphonia MP3/Vorbis/FLAC, FDK for AAC, libopus for Opus)
   → stereo f32 → rubato resample to device rate → loudness measurement → rtrb ring buffer (one per station)
   → cpal callback: mixer (normalization gain per station, crossfade) → EQ (5 biquads) → volume → limiter → device format
@@ -101,6 +104,15 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
 - Ogg stations (Vorbis, Opus, FLAC) start a new chained section per song. Symphonia reports that as
   `ResetRequired`: `play_once` picks the track and decoder again and keeps the connection and resampler.
   Their song titles come from the section's comments (`ogg_title`), not from ICY.
+- HLS (`audio/hls/`): `source::open_stream` hands an HLS playlist to `hls::open`, which returns an ordinary reader,
+  so nothing after the demuxer knows about pieces. `download.rs` is a thread per stream that follows the playlist and
+  keeps about two pieces ahead (a bounded channel; dropping the reader stops it). It starts 3 pieces before the live end,
+  retries a piece twice, skips missing ones, and gives up after 3 in a row or when nothing new appears, which
+  ends in the usual reconnect. `unpack.rs` turns MPEG-TS (`ts.rs`), MP4, ADTS and MP3 pieces into plain audio plus song titles
+  (ID3). The playlist and MPEG-TS readers are our own because real streams are often a little off and the crates
+  reject or misread those. Quality: the best audio-only one up to 400 kbps, never changed while playing.
+  When the format changes mid-stream (adverts), the reader ends and `play_once` goes on with the next one from
+  `StreamInfo::sections`, keeping the resampler and, if it fits, the decoder.
 - Resampler follows the decoded buffer's rate, not the headers (HE-AAC doubles it).
 - Reconnects with backoff (1, 2, 4, 8, then 10 s): up to 4 retries before a station has ever
   played, then for up to 2 minutes after each drop (state `reconnecting`, error "Lost the

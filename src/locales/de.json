@@ -240,7 +240,7 @@
     "noStreamAddress": "Dieser Sender hat keine abspielbare Stream-Adresse",
     "connect": "Keine Verbindung zum Sender",
     "playlistRead": "Die Playlist des Senders kann nicht gelesen werden",
-    "hls": "Dieser Sender nutzt HLS, das Airglow FM noch nicht unterstützt",
+    "encrypted": "Der Stream dieses Senders ist verschlüsselt, was Airglow FM nicht unterstützt",
     "playlistEmpty": "Die Playlist des Senders enthält keine Stream-Adresse",
     "playlistLoop": "Die Playlist des Senders verweist auf zu viele andere Playlists",
     "noDevice": "Kein Audio-Ausgabegerät gefunden",
