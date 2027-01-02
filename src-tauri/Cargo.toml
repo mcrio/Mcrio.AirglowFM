@@ -35,6 +35,8 @@ icy-metadata = "0.6"
 # Audio pipeline
 symphonia = { version = "0.6", default-features = false, features = ["mp3", "aac", "isomp4", "ogg", "vorbis", "flac", "wav", "pcm", "adpcm"] }
 symphonia-adapter-fdk-aac = "0.2"
+# libopus, compiled in (needs CMake).
+symphonia-adapter-libopus = "0.3"
 rubato = "5"
 biquad = "0.6"
 cpal = "0.18"

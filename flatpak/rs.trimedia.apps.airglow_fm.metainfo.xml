@@ -160,22 +160,22 @@
       <li xml:lang="zh_CN">支持 14 种语言</li>
     </ul>
     <p>
-      Plays MP3, AAC and HE-AAC, Ogg Vorbis and FLAC streams. Station data comes from Radio Browser
+      Plays MP3, AAC and HE-AAC, Ogg Vorbis, Opus and FLAC streams. Station data comes from Radio Browser
       (radio-browser.info), which is not affiliated with Airglow FM.
     </p>
-    <p xml:lang="de">Spielt MP3-, AAC- und HE-AAC-, Ogg-Vorbis- und FLAC-Streams. Die Senderdaten stammen von Radio Browser (radio-browser.info), das nicht mit Airglow FM verbunden ist.</p>
-    <p xml:lang="es">Reproduce emisiones MP3, AAC y HE-AAC, Ogg Vorbis y FLAC. Los datos de las emisoras provienen de Radio Browser (radio-browser.info), sin relación con Airglow FM.</p>
-    <p xml:lang="fr">Lit les flux MP3, AAC et HE-AAC, Ogg Vorbis et FLAC. Les données des stations proviennent de Radio Browser (radio-browser.info), sans lien avec Airglow FM.</p>
-    <p xml:lang="hr">Reproducira MP3, AAC i HE-AAC, Ogg Vorbis i FLAC streamove. Podaci o postajama dolaze iz Radio Browsera (radio-browser.info), koji nije povezan s Airglow FM-om.</p>
-    <p xml:lang="it">Riproduce flussi MP3, AAC e HE-AAC, Ogg Vorbis e FLAC. I dati delle stazioni provengono da Radio Browser (radio-browser.info), non affiliato ad Airglow FM.</p>
-    <p xml:lang="ja">MP3、AAC と HE-AAC、Ogg Vorbis、FLAC のストリームを再生します。局のデータは Radio Browser（radio-browser.info）から取得しています。Airglow FM とは提携していません。</p>
-    <p xml:lang="pl">Odtwarza strumienie MP3, AAC i HE-AAC, Ogg Vorbis oraz FLAC. Dane stacji pochodzą z Radio Browser (radio-browser.info), niezwiązanego z Airglow FM.</p>
-    <p xml:lang="pt_BR">Toca transmissões MP3, AAC e HE-AAC, Ogg Vorbis e FLAC. Os dados das rádios vêm do Radio Browser (radio-browser.info), sem vínculo com o Airglow FM.</p>
-    <p xml:lang="ru">Воспроизводит потоки MP3, AAC и HE-AAC, Ogg Vorbis и FLAC. Данные о станциях берутся из Radio Browser (radio-browser.info), не связанного с Airglow FM.</p>
-    <p xml:lang="sr">Пушта MP3, AAC и HE-AAC, Ogg Vorbis и FLAC стримове. Подаци о станицама долазе из Radio Browser-а (radio-browser.info), који није повезан са Airglow FM-ом.</p>
-    <p xml:lang="sr@latin">Pušta MP3, AAC i HE-AAC, Ogg Vorbis i FLAC strimove. Podaci o stanicama dolaze iz Radio Browser-a (radio-browser.info), koji nije povezan sa Airglow FM-om.</p>
-    <p xml:lang="tr">MP3, AAC ve HE-AAC, Ogg Vorbis ve FLAC yayınlarını çalar. İstasyon verileri, Airglow FM ile bağlantısı olmayan Radio Browser'dan (radio-browser.info) gelir.</p>
-    <p xml:lang="zh_CN">支持 MP3、AAC 与 HE-AAC、Ogg Vorbis 和 FLAC 音频流。电台数据来自 Radio Browser（radio-browser.info），它与 Airglow FM 无关联。</p>
+    <p xml:lang="de">Spielt MP3-, AAC- und HE-AAC-, Ogg-Vorbis-, Opus- und FLAC-Streams. Die Senderdaten stammen von Radio Browser (radio-browser.info), das nicht mit Airglow FM verbunden ist.</p>
+    <p xml:lang="es">Reproduce emisiones MP3, AAC y HE-AAC, Ogg Vorbis, Opus y FLAC. Los datos de las emisoras provienen de Radio Browser (radio-browser.info), sin relación con Airglow FM.</p>
+    <p xml:lang="fr">Lit les flux MP3, AAC et HE-AAC, Ogg Vorbis, Opus et FLAC. Les données des stations proviennent de Radio Browser (radio-browser.info), sans lien avec Airglow FM.</p>
+    <p xml:lang="hr">Reproducira MP3, AAC i HE-AAC, Ogg Vorbis, Opus i FLAC streamove. Podaci o postajama dolaze iz Radio Browsera (radio-browser.info), koji nije povezan s Airglow FM-om.</p>
+    <p xml:lang="it">Riproduce flussi MP3, AAC e HE-AAC, Ogg Vorbis, Opus e FLAC. I dati delle stazioni provengono da Radio Browser (radio-browser.info), non affiliato ad Airglow FM.</p>
+    <p xml:lang="ja">MP3、AAC と HE-AAC、Ogg Vorbis、Opus、FLAC のストリームを再生します。局のデータは Radio Browser（radio-browser.info）から取得しています。Airglow FM とは提携していません。</p>
+    <p xml:lang="pl">Odtwarza strumienie MP3, AAC i HE-AAC, Ogg Vorbis, Opus oraz FLAC. Dane stacji pochodzą z Radio Browser (radio-browser.info), niezwiązanego z Airglow FM.</p>
+    <p xml:lang="pt_BR">Toca transmissões MP3, AAC e HE-AAC, Ogg Vorbis, Opus e FLAC. Os dados das rádios vêm do Radio Browser (radio-browser.info), sem vínculo com o Airglow FM.</p>
+    <p xml:lang="ru">Воспроизводит потоки MP3, AAC и HE-AAC, Ogg Vorbis, Opus и FLAC. Данные о станциях берутся из Radio Browser (radio-browser.info), не связанного с Airglow FM.</p>
+    <p xml:lang="sr">Пушта MP3, AAC и HE-AAC, Ogg Vorbis, Opus и FLAC стримове. Подаци о станицама долазе из Radio Browser-а (radio-browser.info), који није повезан са Airglow FM-ом.</p>
+    <p xml:lang="sr@latin">Pušta MP3, AAC i HE-AAC, Ogg Vorbis, Opus i FLAC strimove. Podaci o stanicama dolaze iz Radio Browser-a (radio-browser.info), koji nije povezan sa Airglow FM-om.</p>
+    <p xml:lang="tr">MP3, AAC ve HE-AAC, Ogg Vorbis, Opus ve FLAC yayınlarını çalar. İstasyon verileri, Airglow FM ile bağlantısı olmayan Radio Browser'dan (radio-browser.info) gelir.</p>
+    <p xml:lang="zh_CN">支持 MP3、AAC 与 HE-AAC、Ogg Vorbis、Opus 和 FLAC 音频流。电台数据来自 Radio Browser（radio-browser.info），它与 Airglow FM 无关联。</p>
   </description>
 
   <launchable type="desktop-id">rs.trimedia.apps.airglow_fm.desktop</launchable>

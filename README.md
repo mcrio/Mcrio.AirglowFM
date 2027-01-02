@@ -29,7 +29,7 @@ bar. Station names are sample data.
 - Sleep timer that fades the radio out
 - Song history with copy and online search, saved locally
 - Light and dark themes that follow your system
-- Plays MP3, AAC and HE-AAC, Ogg Vorbis and FLAC streams
+- Plays MP3, AAC and HE-AAC, Ogg Vorbis, Opus and FLAC streams
 - Reconnects by itself after network drops and sleep
 - Tray icon with playback controls; optionally keeps playing when the window is closed
 - Can start with your computer and play the last station
@@ -62,12 +62,13 @@ Prerequisites:
   On Debian/Ubuntu also `libasound2-dev` for audio output:
 
   ```sh
-  sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev \
+  sudo apt install libwebkit2gtk-4.1-dev build-essential cmake curl wget file libxdo-dev \
     libssl-dev libayatana-appindicator3-dev librsvg2-dev libasound2-dev pkg-config
   ```
 
-- A C++ compiler (the FDK AAC decoder is compiled from source): MSVC Build Tools on
-  Windows, Xcode Command Line Tools on macOS, `build-essential` on Linux.
+- A C++ compiler and CMake (the FDK AAC and Opus decoders are compiled from source): MSVC Build
+  Tools on Windows (they include CMake), Xcode Command Line Tools and `brew install cmake` on macOS,
+  `build-essential` and `cmake` on Linux.
 
 ```sh
 git clone https://github.com/mcrio/Mcrio.AirglowFM.git

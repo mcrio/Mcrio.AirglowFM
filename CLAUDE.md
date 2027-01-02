@@ -23,7 +23,7 @@ Tauri 2 + Rust backend, Vue 3 + TypeScript + Tailwind CSS 4 + Pinia frontend, bu
   flashes light on startup.
 - AAC is decoded by Fraunhofer FDK AAC (HE-AAC support). Its license is not GPL-compatible:
   never relicense the app as GPL, and keep `licenses/FDK-AAC-NOTICE.txt` bundled.
-- Out of scope: submitting stations to the public directory, map view, Opus and HLS streams (v1).
+- Out of scope: submitting stations to the public directory, map view, HLS streams (v1).
   HLS stations are filtered out of search results.
 
 ## Layout
@@ -71,7 +71,7 @@ src-tauri/src/
                           macos.rs (Now Playing)
   audio/                  playback engine (see below)
   radio_browser/          API client, mirror failover (servers.rs), models
-src-tauri/tests/fixtures/ short MP3 / AAC / Vorbis tones for the pipeline tests
+src-tauri/tests/fixtures/ short MP3 / AAC / Vorbis / Opus tones for the pipeline tests (songs.ogg: two songs chained)
 flatpak/                  Flathub manifest, metainfo, desktop file, offline sources (see flatpak/README.md)
 docs/screenshots/         README and Flathub screenshots, every main screen in dark and light (800 × 1504)
 scripts/                  bump-version.mjs, gen-licenses.mjs, flatpak-sources.sh, linux-dev-desktop-entry.sh
@@ -81,7 +81,7 @@ scripts/                  bump-version.mjs, gen-licenses.mjs, flatpak-sources.sh
 
 ```
 HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip (icy-metadata)
-  → Symphonia probe/demux → decode (Symphonia MP3/Vorbis/FLAC, FDK for AAC)
+  → Symphonia probe/demux → decode (Symphonia MP3/Vorbis/FLAC, FDK for AAC, libopus for Opus)
   → stereo f32 → rubato resample to device rate → loudness measurement → rtrb ring buffer (one per station)
   → cpal callback: mixer (normalization gain per station, crossfade) → EQ (5 biquads) → volume → limiter → device format
 ```
@@ -98,6 +98,9 @@ HTTP (reqwest blocking) → playlist (.pls/.m3u) resolve → ICY metadata strip 
 - The cpal callback must stay real-time safe: no allocation, no blocking locks (EQ updates use
   `try_lock` + a version counter), no logging.
 - Symphonia's own AAC decoder is deliberately **not** registered (it conflicts with FDK).
+- Ogg stations (Vorbis, Opus, FLAC) start a new chained section per song. Symphonia reports that as
+  `ResetRequired`: `play_once` picks the track and decoder again and keeps the connection and resampler.
+  Their song titles come from the section's comments (`ogg_title`), not from ICY.
 - Resampler follows the decoded buffer's rate, not the headers (HE-AAC doubles it).
 - Reconnects with backoff (1, 2, 4, 8, then 10 s): up to 4 retries before a station has ever
   played, then for up to 2 minutes after each drop (state `reconnecting`, error "Lost the
@@ -282,4 +285,4 @@ zbus to tokio for MPRIS too. Write the picked file directly, not via a temp file
 that file).
 
 Linux builds need `libasound2-dev` plus the Tauri WebKitGTK packages (see README).
-Building on Windows/macOS needs a C++ toolchain for FDK AAC.
+Building on Windows/macOS needs a C++ toolchain for FDK AAC, and every system needs CMake for libopus.
