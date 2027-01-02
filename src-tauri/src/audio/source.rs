@@ -164,7 +164,7 @@ pub fn hint_extension(content_type: Option<&str>) -> Option<&'static str> {
         "audio/mpeg" | "audio/mp3" | "audio/mpeg3" | "audio/x-mpeg" => "mp3",
         "audio/aac" | "audio/aacp" | "audio/x-aac" | "audio/x-aacp" => "aac",
         "audio/mp4" | "audio/x-m4a" => "m4a",
-        "audio/ogg" | "application/ogg" | "audio/vorbis" | "audio/x-ogg" => "ogg",
+        "audio/ogg" | "application/ogg" | "audio/vorbis" | "audio/opus" | "audio/x-ogg" => "ogg",
         "audio/flac" | "audio/x-flac" => "flac",
         "audio/wav" | "audio/x-wav" | "audio/wave" => "wav",
         _ => return None,

@@ -20,6 +20,11 @@ through the `fdk-aac-sys` crate and `symphonia-adapter-fdk-aac`.
 
 Audio demuxing and MP3/Vorbis/FLAC decoding: [Symphonia](https://github.com/pdeljanov/Symphonia), MPL-2.0.
 
+## Opus
+
+Opus decoding: [libopus](https://opus-codec.org/), BSD-3-Clause, compiled in through the `opusic-sys` crate and
+`symphonia-adapter-libopus`.
+
 ## DM Sans
 
 UI font, bundled through `@fontsource-variable/dm-sans`: SIL Open Font License 1.1.

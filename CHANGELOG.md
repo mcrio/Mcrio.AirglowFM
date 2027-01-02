@@ -8,6 +8,8 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 
 ### Added
 
+- Opus stations play.
+- Song titles on Ogg stations (Vorbis, Opus and FLAC), which send them inside the stream.
 - "Surprise me" on Browse plays a random station from what is selected there: the search, genre,
   country, language and filters. With nothing selected it can be any station. Click again for another.
 - Song history: the clock button on the player lists the songs you heard by day, with the artist,
@@ -60,6 +62,7 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 
 ### Fixed
 
+- Ogg stations no longer reconnect, with a possible gap in the sound, each time the song changes.
 - A station could stay silent while its song title showed, usually on the first Play after opening
   the app, until you stopped it and played it again.
 - Low-bitrate stations (about 64 kbps and below) no longer go quiet for a few seconds shortly after

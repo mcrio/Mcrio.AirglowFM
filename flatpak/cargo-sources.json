@@ -3642,6 +3642,19 @@
     {
         "type": "archive",
         "archive-type": "tar-gzip",
+        "url": "https://static.crates.io/crates/opusic-sys/opusic-sys-0.7.9.crate",
+        "sha256": "7c7b752cb64088a92cecccb3de3a6f23db8c237faa3ed2191f3ba4479af91532",
+        "dest": "cargo/vendor/opusic-sys-0.7.9"
+    },
+    {
+        "type": "inline",
+        "contents": "{\"package\": \"7c7b752cb64088a92cecccb3de3a6f23db8c237faa3ed2191f3ba4479af91532\", \"files\": {}}",
+        "dest": "cargo/vendor/opusic-sys-0.7.9",
+        "dest-filename": ".cargo-checksum.json"
+    },
+    {
+        "type": "archive",
+        "archive-type": "tar-gzip",
         "url": "https://static.crates.io/crates/ordered-stream/ordered-stream-0.2.0.crate",
         "sha256": "9aa2b01e1d916879f73a53d01d1d6cee68adbb31d6d9177a8cfce093cced1d50",
         "dest": "cargo/vendor/ordered-stream-0.2.0"
@@ -5184,6 +5197,19 @@
         "type": "inline",
         "contents": "{\"package\": \"b9cc5d16c27e9cd23e028655c3740ec78e31eb6cb513f1837d36afed82b2dd44\", \"files\": {}}",
         "dest": "cargo/vendor/symphonia-adapter-fdk-aac-0.2.0",
+        "dest-filename": ".cargo-checksum.json"
+    },
+    {
+        "type": "archive",
+        "archive-type": "tar-gzip",
+        "url": "https://static.crates.io/crates/symphonia-adapter-libopus/symphonia-adapter-libopus-0.3.0.crate",
+        "sha256": "c6febe6f88f9a9483db7e5b72a2dad916d8f8eb588d18905a39c861319fc7fa1",
+        "dest": "cargo/vendor/symphonia-adapter-libopus-0.3.0"
+    },
+    {
+        "type": "inline",
+        "contents": "{\"package\": \"c6febe6f88f9a9483db7e5b72a2dad916d8f8eb588d18905a39c861319fc7fa1\", \"files\": {}}",
+        "dest": "cargo/vendor/symphonia-adapter-libopus-0.3.0",
         "dest-filename": ".cargo-checksum.json"
     },
     {

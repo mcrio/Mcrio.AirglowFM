@@ -13,7 +13,7 @@ use symphonia::core::errors::Error as SymError;
 use symphonia::core::formats::probe::Hint;
 use symphonia::core::formats::{FormatOptions, FormatReader, TrackType};
 use symphonia::core::io::{MediaSourceStream, ReadOnlySource};
-use symphonia::core::meta::MetadataOptions;
+use symphonia::core::meta::{MetadataOptions, StandardTag};
 
 use super::loudness::Leveler;
 use super::resample::StereoResampler;
@@ -45,6 +45,7 @@ fn codecs() -> &'static CodecRegistry {
         registry.register_audio_decoder::<MpaDecoder>();
         registry.register_audio_decoder::<symphonia_adapter_fdk_aac::AacDecoder>();
         registry.register_audio_decoder::<VorbisDecoder>();
+        registry.register_audio_decoder::<symphonia_adapter_libopus::OpusDecoder>();
         registry.register_audio_decoder::<FlacDecoder>();
         registry.register_audio_decoder::<PcmDecoder>();
         registry.register_audio_decoder::<AdpcmDecoder>();
@@ -164,23 +165,56 @@ pub(super) fn open(
             _ => format!("Unrecognised stream format: {e}"),
         })?;
 
+    let Track { track_id, decoder, codec_name } = find_track(format.as_ref(), &info)?;
+    Ok(OpenStream { format, track_id, decoder, codec_name, info })
+}
+
+/// The audio track being played and the decoder for it.
+struct Track {
+    track_id: u32,
+    decoder: Box<dyn AudioDecoder>,
+    codec_name: String,
+}
+
+fn find_track(format: &dyn FormatReader, info: &StreamInfo) -> Result<Track, String> {
     let track = format.default_track(TrackType::Audio).ok_or("The stream has no audio")?;
-    let track_id = track.id;
     let params = track.codec_params.as_ref().and_then(|p| p.audio()).ok_or("The stream's audio format is missing")?;
     let decoder = codecs()
         .make_audio_decoder(params, &AudioDecoderOptions::default())
         .map_err(|e| format!("Unsupported audio codec: {e}"))?;
-    let codec_name = codec_label(&info, decoder.codec_info().short_name);
-    Ok(OpenStream { format, track_id, decoder, codec_name, info })
+    let codec_name = codec_label(info, decoder.codec_info().short_name);
+    Ok(Track { track_id: track.id, decoder, codec_name })
+}
+
+/// The song title from an Ogg stream's comments. Ogg stations send titles there instead of as ICY
+/// metadata. Other formats are left out: their tags describe a file, not the song on air.
+fn ogg_title(format: &mut dyn FormatReader) -> Option<String> {
+    if format.format_info().short_name != "ogg" {
+        return None;
+    }
+    let mut metadata = format.metadata();
+    let tags = &metadata.skip_to_latest()?.media.tags;
+    let find = |pick: fn(&StandardTag) -> Option<&Arc<String>>| {
+        tags.iter().filter_map(|t| t.std.as_ref()).find_map(pick).map(|s| s.trim()).filter(|s| !s.is_empty())
+    };
+    let title = find(|t| if let StandardTag::TrackTitle(s) = t { Some(s) } else { None })?;
+    let artist = find(|t| if let StandardTag::Artist(s) = t { Some(s) } else { None });
+    Some(match artist {
+        Some(artist) => format!("{artist} - {title}"),
+        None => title.to_string(),
+    })
 }
 
 fn play_once(s: &mut Session, played: &mut bool) -> Result<Outcome, String> {
     let events = s.events.clone();
     let station_id = s.station_id.clone();
-    let OpenStream { mut format, track_id, mut decoder, codec_name, info } =
+    let OpenStream { mut format, mut track_id, mut decoder, mut codec_name, info } =
         open(&s.client, &s.url, None, move |title| {
             events.emit(PlayerEvent::title(&station_id, title));
         })?;
+    if let Some(title) = ogg_title(format.as_mut()) {
+        s.events.emit(PlayerEvent::title(&s.station_id, title));
+    }
 
     let mut interleaved: Vec<f32> = Vec::new();
     let mut stereo: Vec<f32> = Vec::new();
@@ -198,6 +232,19 @@ fn play_once(s: &mut Session, played: &mut bool) -> Result<Outcome, String> {
             Ok(None) => return Ok(Outcome::Ended),
             Err(SymError::IoError(e)) if e.kind() == std::io::ErrorKind::UnexpectedEof => {
                 return Ok(Outcome::Ended);
+            }
+            // Ogg stations start a new section, with its own headers and comments, for each song.
+            // The resampler stays, so the sound goes on without a gap.
+            Err(SymError::ResetRequired) => {
+                let next = find_track(format.as_ref(), &info)?;
+                if next.codec_name != codec_name {
+                    announced = false;
+                }
+                Track { track_id, decoder, codec_name } = next;
+                if let Some(title) = ogg_title(format.as_mut()) {
+                    s.events.emit(PlayerEvent::title(&s.station_id, title));
+                }
+                continue;
             }
             Err(e) => return Err(format!("Stream error: {e}")),
         };
@@ -403,6 +450,77 @@ pub(super) mod tests {
     #[test]
     fn plays_ogg_vorbis_stream() {
         assert_plays("tone-22k.ogg", "application/ogg", "VORBIS");
+    }
+
+    #[test]
+    fn plays_ogg_opus_stream() {
+        assert_plays("tone-48k.opus", "audio/ogg", "OPUS");
+    }
+
+    /// Plays an Ogg fixture from a server that sends no ICY title, and returns the events up to
+    /// the end of the stream plus the seconds of sound that came out.
+    fn play_ogg_to_end(body: Vec<u8>) -> (Vec<PlayerEvent>, f32) {
+        let (producer, mut consumer) = rtrb::RingBuffer::new(48_000 * 2 * 10);
+        let events = Arc::new(std::sync::Mutex::new(Vec::new()));
+        let sink_events = events.clone();
+        let mut session = Session {
+            station_id: "test".into(),
+            url: serve_icy(body, "application/ogg", ""),
+            device_rate: 48_000,
+            producer,
+            cancel: Arc::new(AtomicBool::new(false)),
+            finished: Arc::new(AtomicBool::new(false)),
+            leveler: Leveler::new(48_000, "test", Default::default(), Default::default()),
+            resume: false,
+            client: Client::builder().no_proxy().build().unwrap(),
+            events: EventSink::new(move |e| sink_events.lock().unwrap().push(e)),
+        };
+        // The ring holds more than the fixture, so this returns without a reader.
+        let outcome = play_once(&mut session, &mut false);
+        assert!(matches!(outcome, Ok(Outcome::Ended)), "{:?}", outcome.err());
+        let samples = std::iter::from_fn(|| consumer.pop().ok()).count();
+        let events = std::mem::take(&mut *events.lock().unwrap());
+        (events, samples as f32 / 2.0 / 48_000.0)
+    }
+
+    fn titles(events: &[PlayerEvent]) -> Vec<&str> {
+        events
+            .iter()
+            .filter_map(|e| match e {
+                PlayerEvent::Title { title, .. } => Some(title.as_str()),
+                _ => None,
+            })
+            .collect()
+    }
+
+    /// songs.ogg is two songs of 1.5 s joined the way Ogg stations send them, each with its own
+    /// headers and title, at different sample rates.
+    #[test]
+    fn ogg_stream_plays_on_through_a_song_change() {
+        let (events, secs) = play_ogg_to_end(fixture("songs.ogg"));
+        assert_eq!(titles(&events), ["First Artist - First Song", "Second Artist - Second Song"]);
+        assert!((2.8..3.2).contains(&secs), "{secs} s of sound");
+        let playing = events.iter().filter(|e| matches!(e, PlayerEvent::State { .. })).count();
+        assert_eq!(playing, 1, "{events:?}");
+    }
+
+    #[test]
+    fn ogg_stream_can_change_codec() {
+        let (events, secs) = play_ogg_to_end([fixture("tone-48k.opus"), fixture("songs.ogg")].concat());
+        assert_eq!(titles(&events).first(), Some(&"Opus Artist - Opus Song"));
+        assert!((5.8..6.2).contains(&secs), "{secs} s of sound");
+        let codecs: Vec<_> = events
+            .iter()
+            .filter_map(|e| match e {
+                PlayerEvent::State { codec, .. } => codec.as_deref(),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(codecs, ["OPUS", "VORBIS"]);
+    }
+
+    fn fixture(name: &str) -> Vec<u8> {
+        std::fs::read(format!("{}/tests/fixtures/{name}", env!("CARGO_MANIFEST_DIR"))).unwrap()
     }
 
     #[test]
