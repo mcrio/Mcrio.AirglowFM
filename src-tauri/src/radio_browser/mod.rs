@@ -72,9 +72,7 @@ impl RadioBrowser {
         if q.language.is_some() {
             params.push(("languageExact", "true".into()));
         }
-        let stations: Vec<Station> = self.get_json("/json/stations/search", &params).await?;
-        // HLS streams aren't supported by the player yet.
-        Ok(stations.into_iter().filter(|s| s.hls == 0).collect())
+        self.get_json("/json/stations/search", &params).await
     }
 
     pub async fn categories(&self, kind: CategoryKind, limit: u32) -> Result<Vec<Category>, String> {

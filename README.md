@@ -29,7 +29,7 @@ bar. Station names are sample data.
 - Sleep timer that fades the radio out
 - Song history with copy and online search, saved locally
 - Light and dark themes that follow your system
-- Plays MP3, AAC and HE-AAC, Ogg Vorbis, Opus and FLAC streams
+- Plays MP3, AAC and HE-AAC, Ogg Vorbis, Opus and FLAC streams, and HLS stations
 - Reconnects by itself after network drops and sleep
 - Tray icon with playback controls; optionally keeps playing when the window is closed
 - Can start with your computer and play the last station

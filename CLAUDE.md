@@ -24,9 +24,7 @@ Tauri 2 + Rust backend, Vue 3 + TypeScript + Tailwind CSS 4 + Pinia frontend, bu
 - AAC is decoded by Fraunhofer FDK AAC (HE-AAC support). Its license is not GPL-compatible:
   never relicense the app as GPL, and keep `licenses/FDK-AAC-NOTICE.txt` bundled.
 - Out of scope: submitting stations to the public directory, map view.
-- HLS stations play (by URL), but are still filtered out of search results until they have proved themselves
-  (`radio_browser/mod.rs`). Left out of HLS on purpose: switching quality while playing, encrypted streams,
-  low-latency mode, rewinding.
+- Left out of HLS on purpose: switching quality while playing, encrypted streams, low-latency mode, rewinding.
 
 ## Layout
 

@@ -8,8 +8,8 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 
 ### Added
 
-- HLS stations (.m3u8 links) play when you add them by URL. They don't show up in Browse yet, and
-  encrypted ones don't play.
+- HLS stations, which many large broadcasters use, show up in Browse and play. You can also add one by
+  URL (a .m3u8 link). Encrypted ones don't play.
 - Opus stations play.
 - Song titles on Ogg stations (Vorbis, Opus and FLAC), which send them inside the stream.
 - Recently played stations: a "Recent" tab next to Favorites on the player lists the last 30 stations

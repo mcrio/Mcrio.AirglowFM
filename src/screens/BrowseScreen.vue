@@ -207,8 +207,7 @@ async function search(append = false) {
       results.value = page;
       listEl.value?.scrollTo({ top: 0 });
     }
-    // HLS stations are dropped after the API's limit, so a full page can come back a little short.
-    hasMore.value = page.length >= PAGE / 2;
+    hasMore.value = page.length >= PAGE;
   } catch (e) {
     if (id === requestId) error.value = errorText(e);
   } finally {

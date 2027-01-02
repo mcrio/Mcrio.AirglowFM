@@ -3,6 +3,7 @@ import { computed, ref } from "vue";
 import { api, onPlayerEvent } from "../lib/api";
 import { settingsFile } from "../lib/persist";
 import { clampGain, DEFAULT_EQ, type EqGains, normalizeEq } from "../lib/eq";
+import { listedCodec } from "../lib/station";
 import type { EqSettings, PlayerState, Station } from "../lib/types";
 import { useLibraryStore } from "./library";
 
@@ -64,7 +65,7 @@ export const usePlayerStore = defineStore("player", () => {
     station.value = s;
     state.value = "connecting";
     title.value = null;
-    codec.value = s.codec || null;
+    codec.value = listedCodec(s.codec);
     bitrateKbps.value = s.bitrate || null;
     error.value = null;
     useLibraryStore().addRecent(s);

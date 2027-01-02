@@ -14,6 +14,7 @@ import { api } from "../lib/api";
 import { isCustom } from "../lib/customStation";
 import { errorText } from "../lib/errors";
 import { countryName, stationLanguages } from "../lib/names";
+import { listedCodec } from "../lib/station";
 import type { Station } from "../lib/types";
 import { useBrowseStore } from "../stores/browse";
 import { useLibraryStore } from "../stores/library";
@@ -86,7 +87,7 @@ const language = computed(
 const stream = computed(() => {
   const s = station.value;
   return (
-    [s.codec || null, s.bitrate ? t("common.kbps", { n: s.bitrate }) : null].filter(Boolean).join(" · ") ||
+    [listedCodec(s.codec), s.bitrate ? t("common.kbps", { n: s.bitrate }) : null].filter(Boolean).join(" · ") ||
     t("station.unknown")
   );
 });

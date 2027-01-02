@@ -47,6 +47,12 @@ export function stationMeta(s: Station): string {
   return [place, tags].filter(Boolean).join(" · ");
 }
 
+/** The directory's codec for display: it lists some HLS stations as "UNKNOWN" or with video, "AAC,H.264". */
+export function listedCodec(codec: string): string | null {
+  const audio = codec.split(",")[0].trim();
+  return audio && audio.toUpperCase() !== "UNKNOWN" ? audio : null;
+}
+
 export function formatLabel(codec: string | null | undefined, kbps: number | null | undefined): string {
   return [codec, kbps ? i18n.global.t("common.kbps", { n: kbps }) : null].filter(Boolean).join(" ");
 }
