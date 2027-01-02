@@ -3,7 +3,7 @@ import { computed, ref } from "vue";
 import { api, onPlayerEvent } from "../lib/api";
 import { settingsFile } from "../lib/persist";
 import { clampGain, DEFAULT_EQ, type EqGains, normalizeEq } from "../lib/eq";
-import { listedCodec } from "../lib/station";
+import { listedCodec } from "../lib/codec";
 import type { EqSettings, PlayerState, Station } from "../lib/types";
 import { useLibraryStore } from "./library";
 

@@ -24,6 +24,7 @@ Tauri 2 + Rust backend, Vue 3 + TypeScript + Tailwind CSS 4 + Pinia frontend, bu
 - AAC is decoded by Fraunhofer FDK AAC (HE-AAC support). Its license is not GPL-compatible:
   never relicense the app as GPL, and keep `licenses/FDK-AAC-NOTICE.txt` bundled.
 - Out of scope: submitting stations to the public directory, map view.
+- TV channels are hidden in Browse and "Surprise me" (`hasVideo` in `lib/codec.ts`, from the codec the directory lists).
 - Left out of HLS on purpose: switching quality while playing, encrypted streams, low-latency mode, rewinding.
 
 ## Layout
@@ -54,6 +55,7 @@ src/                      Vue UI
   lib/persist.ts          tauri-plugin-store files: settings.json, library.json, history.json
   lib/history.ts          song history rules, pure; tested by tests/history.test.mjs
   lib/customStation.ts    stations added by URL: ids, link checks, pure; tested by tests/customStation.test.mjs
+  lib/codec.ts            the directory's codec field: TV channels, display name, pure; tested by tests/codec.test.mjs
   lib/reorder.ts          drag-to-sort rules, pure; tested by tests/reorder.test.mjs
   lib/schedule.ts         weekly schedule date logic, pure; tested by tests/schedule.test.mjs
   lib/surprise.ts         "Surprise me" pick, pure; tested by tests/surprise.test.mjs
