@@ -32,7 +32,9 @@
     "muted": "Mudo",
     "volume": "Volume",
     "favorites": "Favoritos",
-    "favoritesEmpty": "Toque no coração de uma rádio para guardá-la aqui."
+    "favoritesEmpty": "Toque no coração de uma rádio para guardá-la aqui.",
+    "recent": "Recentes",
+    "recentEmpty": "As rádios que você ouvir aparecerão aqui."
   },
   "nowPlaying": {
     "openPlayer": "Abrir o player",

@@ -32,7 +32,9 @@
     "muted": "Stumm",
     "volume": "Lautstärke",
     "favorites": "Favoriten",
-    "favoritesEmpty": "Tippe bei einem Sender auf das Herz, um ihn hier zu speichern."
+    "favoritesEmpty": "Tippe bei einem Sender auf das Herz, um ihn hier zu speichern.",
+    "recent": "Zuletzt",
+    "recentEmpty": "Sender, die du hörst, erscheinen hier."
   },
   "nowPlaying": {
     "openPlayer": "Player öffnen",

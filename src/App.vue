@@ -96,6 +96,7 @@ function stationSaved(s: Station) {
     detail.value = s;
     screen.value = "station";
   } else {
+    library.playerList = "favorites";
     screen.value = "player";
   }
 }
