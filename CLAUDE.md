@@ -275,7 +275,8 @@ Touch scrolls the list and doesn't sort.
 Recent tab (next to Favorites on the player): the last 30 stations played, latest on top, so it can't be
 sorted (a deliberate choice: no dragging there). Rows have a heart; on a station added by URL it asks before
 deleting, like the player's. The open tab is `playerList` in `stores/library.ts`, kept while the app runs but
-not saved; adding a station by URL switches to Favorites. The + shows only on Favorites.
+not saved; adding a station by URL switches to Favorites. The + shows only on Favorites. The inactive
+title is dimmer than `text-muted` on purpose; don't go fainter, its contrast is already about 4:1.
 
 Favorites file: Settings exports and imports `{format: "airglow-fm-favorites", version: 1, stations}`. Import
 only adds (new stations go below the current favorites, duplicates are skipped). `favorites.rs` checks ids
