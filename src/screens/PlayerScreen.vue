@@ -170,17 +170,12 @@ async function toggleFavorite(s: Station) {
         <button
           v-for="list in ['favorites', 'recent'] as const"
           :key="list"
-          class="relative -my-2.5 flex h-11 items-center font-bold"
+          class="-my-2.5 flex h-11 items-center font-bold"
           :class="library.playerList === list ? 'text-fg' : 'text-muted/85 dark:text-muted/65'"
           :aria-pressed="library.playerList === list"
           @click="library.playerList = list"
         >
           {{ t(`player.${list}`) }}
-          <span
-            v-if="library.playerList === list"
-            class="absolute inset-x-0 bottom-1 h-0.5 rounded-full bg-accent"
-            aria-hidden="true"
-          />
         </button>
       </h2>
       <!-- Just a quiet plus, centered over the play buttons below; the hit area is still 44 px. -->
