@@ -6,6 +6,7 @@ import CategoryPicker from "../components/CategoryPicker.vue";
 import NowPlayingBar from "../components/NowPlayingBar.vue";
 import StationRow from "../components/StationRow.vue";
 import { api } from "../lib/api";
+import { hasVideo } from "../lib/codec";
 import { looksLikeLink } from "../lib/customStation";
 import { useDragScroll } from "../lib/dragScroll";
 import { errorText } from "../lib/errors";
@@ -27,6 +28,7 @@ const browse = useBrowseStore();
 const { t } = useI18n();
 
 const PAGE = 50;
+const MAX_EMPTY_PAGES = 5;
 const TABS = computed<{ value: CategoryTab; label: string }[]>(() => [
   { value: "tags", label: t("browse.genres") },
   { value: "countries", label: t("browse.countries") },
@@ -45,6 +47,8 @@ const error = ref<string | null>(null);
 const hasMore = ref(false);
 const appending = ref(false);
 let requestId = 0;
+/** Where the directory's next page starts: past the TV channels too, which aren't shown. */
+let nextOffset = 0;
 
 /** Each tab's list, most stations first. */
 const categories = ref<Record<CategoryTab, (Pick & { count: number })[] | null>>({
@@ -197,9 +201,18 @@ async function search(append = false) {
   appending.value = append;
   error.value = null;
   try {
-    const offset = append ? results.value.length : 0;
-    const page = await api.searchStations({ ...browse.searchQuery, limit: PAGE, offset });
-    if (id !== requestId) return;
+    let offset = append ? nextOffset : 0;
+    let page: Station[] = [];
+    let more = true;
+    // A page may hold nothing but TV channels.
+    for (let tries = 0; more && !page.length && tries < MAX_EMPTY_PAGES; tries++) {
+      const listed = await api.searchStations({ ...browse.searchQuery, limit: PAGE, offset });
+      if (id !== requestId) return;
+      offset += listed.length;
+      more = listed.length >= PAGE;
+      page = listed.filter((s) => !hasVideo(s.codec));
+    }
+    nextOffset = offset;
     if (append) {
       const seen = new Set(results.value.map((s) => s.stationuuid));
       results.value = [...results.value, ...page.filter((s) => !seen.has(s.stationuuid))];
@@ -207,8 +220,7 @@ async function search(append = false) {
       results.value = page;
       listEl.value?.scrollTo({ top: 0 });
     }
-    // HLS stations are dropped after the API's limit, so a full page can come back a little short.
-    hasMore.value = page.length >= PAGE / 2;
+    hasMore.value = more;
   } catch (e) {
     if (id === requestId) error.value = errorText(e);
   } finally {
@@ -265,7 +277,8 @@ async function surprise() {
   const before = player.station?.stationuuid ?? null;
   const playsBefore = plays;
   try {
-    const page = await api.searchStations({ ...browse.searchQuery, order: "random", limit: PAGE });
+    const listed = await api.searchStations({ ...browse.searchQuery, order: "random", limit: PAGE });
+    const page = listed.filter((s) => !hasVideo(s.codec));
     // The user started a station meanwhile: theirs wins.
     if (plays !== playsBefore || (player.station?.stationuuid ?? null) !== before) return;
     const pick = pickSurprise(page, before, surprised);

@@ -11,6 +11,7 @@ import DeleteStationDialog from "../components/DeleteStationDialog.vue";
 import NowPlayingBar from "../components/NowPlayingBar.vue";
 import StationTile from "../components/StationTile.vue";
 import { api } from "../lib/api";
+import { listedCodec } from "../lib/codec";
 import { isCustom } from "../lib/customStation";
 import { errorText } from "../lib/errors";
 import { countryName, stationLanguages } from "../lib/names";
@@ -86,7 +87,7 @@ const language = computed(
 const stream = computed(() => {
   const s = station.value;
   return (
-    [s.codec || null, s.bitrate ? t("common.kbps", { n: s.bitrate }) : null].filter(Boolean).join(" · ") ||
+    [listedCodec(s.codec), s.bitrate ? t("common.kbps", { n: s.bitrate }) : null].filter(Boolean).join(" · ") ||
     t("station.unknown")
   );
 });
