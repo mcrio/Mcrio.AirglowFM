@@ -108,8 +108,16 @@ the Flatpak offline sources (`scripts/flatpak-sources.sh`).
 
 ## Releasing
 
-Bump the version in `package.json`, add the release to `CHANGELOG.md` and the Flatpak metainfo,
-then push a matching tag (`git tag v1.2.3 && git push origin v1.2.3`). The Release workflow builds
+```sh
+npm run bump patch     # or minor, or major
+```
+
+This raises the version in `package.json` and `package-lock.json`, turns "Unreleased" in
+`CHANGELOG.md` into the new version, and adds the release to the Flatpak metainfo with the first
+sentence of each changelog entry. Shorten that list, since it is the store text on Flathub. The
+command doesn't commit or tag.
+
+After merging, push a matching tag (`git tag v1.2.3 && git push origin v1.2.3`). The Release workflow builds
 the Linux and Windows installers, attaches them to a **draft** GitHub release with the changelog
 entry as its notes, and stops there: review the draft and publish it by hand.
 
