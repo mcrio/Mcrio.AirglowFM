@@ -33,7 +33,7 @@ src/                      Vue UI
   App.vue                 screen switch (no router; 5 design screens + Add station, Song history, Settings, Language, About, Licenses; Browse kept alive)
   screens/                one component per design screen, Add station (+ next to Favorites; also edits), Song history (clock on the player), plus Settings (gear on the player: theme, equalizer, schedule, language,
                           About), Schedule (from Settings), Language and About (from Settings) and Licenses (from About)
-  components/             StationTile (logo + initials fallback), StationRow, FavoritesList (player list: add/remove animation, drag to sort), NowPlayingBar, ToggleSwitch,
+  components/             StationTile (logo + initials fallback), StationRow, FavoritesList (player list: add/remove animation, drag to sort), RecentList (player's Recent tab), NowPlayingBar, ToggleSwitch,
                           DeleteStationDialog (asks before deleting a station added by URL),
                           CategoryPicker (Browse "All countries/…" list),
                           SleepTimer (moon button + menu on the player), WaveBars, EqSlider, TimeField, AppIcon, LanguagePicker (self-contained list, used by the Language screen)
@@ -268,6 +268,11 @@ Sorting favorites: `FavoritesList.vue` uses pointer events, not HTML5 drag and d
 clicks still work. During a drag it only sets transforms on the row elements; the order changes once, on the drop.
 The grip icon shows only on the row being dragged (a deliberate choice), and new favorites still go to the top.
 Touch scrolls the list and doesn't sort.
+
+Recent tab (next to Favorites on the player): the last 30 stations played, latest on top, so it can't be
+sorted (a deliberate choice: no dragging there). Rows have a heart; on a station added by URL it asks before
+deleting, like the player's. The open tab is `playerList` in `stores/library.ts`, kept while the app runs but
+not saved; adding a station by URL switches to Favorites. The + shows only on Favorites.
 
 Favorites file: Settings exports and imports `{format: "airglow-fm-favorites", version: 1, stations}`. Import
 only adds (new stations go below the current favorites, duplicates are skipped). `favorites.rs` checks ids

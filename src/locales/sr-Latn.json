@@ -32,7 +32,9 @@
     "muted": "Bez zvuka",
     "volume": "Jačina zvuka",
     "favorites": "Omiljene",
-    "favoritesEmpty": "Dodirni srce kod stanice da je sačuvaš ovde."
+    "favoritesEmpty": "Dodirni srce kod stanice da je sačuvaš ovde.",
+    "recent": "Nedavno",
+    "recentEmpty": "Stanice koje slušaš pojaviće se ovde."
   },
   "nowPlaying": {
     "openPlayer": "Otvori plejer",

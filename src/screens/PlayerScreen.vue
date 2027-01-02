@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, nextTick, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import AppIcon from "../components/AppIcon.vue";
 import DeleteStationDialog from "../components/DeleteStationDialog.vue";
 import FavoritesList from "../components/FavoritesList.vue";
+import RecentList from "../components/RecentList.vue";
 import SleepTimer from "../components/SleepTimer.vue";
 import StationTile from "../components/StationTile.vue";
 import WaveBars from "../components/WaveBars.vue";
@@ -45,14 +46,18 @@ const volumeLabel = computed(() =>
 );
 const isFavorite = computed(() => library.isFavorite(player.station?.stationuuid));
 
+/** The station the delete dialog asks about: the current one or one in the Recent list. */
+const deleting = ref<Station | null>(null);
 const deleteDialog = ref<InstanceType<typeof DeleteStationDialog> | null>(null);
 /** Only the heart animates the favorites list; the saved list appears at once when the app opens. */
 const animateFavorites = ref(false);
 /** A station added by URL exists only in the favorites, so taking its heart away deletes it: ask first. */
-function toggleFavorite(s: Station) {
+async function toggleFavorite(s: Station) {
   animateFavorites.value = true;
-  if (isCustom(s) && isFavorite.value) deleteDialog.value?.open();
-  else library.toggleFavorite(s);
+  if (!isCustom(s) || !library.isFavorite(s.stationuuid)) return library.toggleFavorite(s);
+  deleting.value = s;
+  await nextTick();
+  deleteDialog.value?.open();
 }
 </script>
 
@@ -161,9 +166,26 @@ function toggleFavorite(s: Station) {
     </section>
 
     <div class="flex shrink-0 items-center justify-between px-1">
-      <h2 class="m-0 text-[17px] font-bold">{{ t("player.favorites") }}</h2>
+      <h2 class="m-0 flex gap-5 text-[17px]">
+        <button
+          v-for="list in ['favorites', 'recent'] as const"
+          :key="list"
+          class="relative -my-2.5 flex h-11 items-center font-bold"
+          :class="library.playerList === list ? 'text-fg' : 'text-muted'"
+          :aria-pressed="library.playerList === list"
+          @click="library.playerList = list"
+        >
+          {{ t(`player.${list}`) }}
+          <span
+            v-if="library.playerList === list"
+            class="absolute inset-x-0 bottom-1 h-0.5 rounded-full bg-accent"
+            aria-hidden="true"
+          />
+        </button>
+      </h2>
       <!-- Just a quiet plus, centered over the play buttons below; the hit area is still 44 px. -->
       <button
+        v-if="library.playerList === 'favorites'"
         class="-my-2.5 -mr-1 flex size-11 shrink-0 items-center justify-center rounded-full text-muted"
         :aria-label="t('customStation.addByUrl')"
         :title="t('customStation.addByUrl')"
@@ -173,8 +195,14 @@ function toggleFavorite(s: Station) {
       </button>
     </div>
 
-    <FavoritesList class="-mt-1.5 min-h-0 grow" :animate="animateFavorites" @open="emit('open', $event)" />
+    <FavoritesList
+      v-if="library.playerList === 'favorites'"
+      class="-mt-1.5 min-h-0 grow"
+      :animate="animateFavorites"
+      @open="emit('open', $event)"
+    />
+    <RecentList v-else class="-mt-1.5 min-h-0 grow" @open="emit('open', $event)" @favorite="toggleFavorite" />
 
-    <DeleteStationDialog v-if="player.station" ref="deleteDialog" :station="player.station" />
+    <DeleteStationDialog v-if="deleting" ref="deleteDialog" :station="deleting" />
   </main>
 </template>

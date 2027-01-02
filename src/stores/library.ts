@@ -12,6 +12,9 @@ export const useLibraryStore = defineStore("library", () => {
   const favorites = ref<Station[]>([]);
   const recents = ref<Station[]>([]);
 
+  /** The list open on the player. Kept here so it survives a trip to another screen; not saved. */
+  const playerList = ref<"favorites" | "recent">("favorites");
+
   const favoriteIds = computed(() => new Set(favorites.value.map((s) => s.stationuuid)));
 
   async function load() {
@@ -85,5 +88,17 @@ export const useLibraryStore = defineStore("library", () => {
     }
   }
 
-  return { favorites, recents, load, isFavorite, toggleFavorite, moveFavorite, addFavorites, addRecent, remove, refresh };
+  return {
+    favorites,
+    recents,
+    playerList,
+    load,
+    isFavorite,
+    toggleFavorite,
+    moveFavorite,
+    addFavorites,
+    addRecent,
+    remove,
+    refresh,
+  };
 });

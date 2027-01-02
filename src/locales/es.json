@@ -32,7 +32,9 @@
     "muted": "Silencio",
     "volume": "Volumen",
     "favorites": "Favoritos",
-    "favoritesEmpty": "Toca el corazón de una emisora para guardarla aquí."
+    "favoritesEmpty": "Toca el corazón de una emisora para guardarla aquí.",
+    "recent": "Recientes",
+    "recentEmpty": "Las emisoras que escuches aparecerán aquí."
   },
   "nowPlaying": {
     "openPlayer": "Abrir el reproductor",

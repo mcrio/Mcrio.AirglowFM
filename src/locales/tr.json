@@ -32,7 +32,9 @@
     "muted": "Sessiz",
     "volume": "Ses düzeyi",
     "favorites": "Favoriler",
-    "favoritesEmpty": "Bir istasyonu burada tutmak için kalbine dokunun."
+    "favoritesEmpty": "Bir istasyonu burada tutmak için kalbine dokunun.",
+    "recent": "Son çalınanlar",
+    "recentEmpty": "Dinlediğiniz istasyonlar burada görünür."
   },
   "nowPlaying": {
     "openPlayer": "Oynatıcıyı aç",

@@ -32,7 +32,9 @@
     "muted": "已静音",
     "volume": "音量",
     "favorites": "收藏",
-    "favoritesEmpty": "点按电台旁的爱心，即可收藏到这里。"
+    "favoritesEmpty": "点按电台旁的爱心，即可收藏到这里。",
+    "recent": "最近播放",
+    "recentEmpty": "您播放过的电台会显示在这里。"
   },
   "nowPlaying": {
     "openPlayer": "打开播放器",

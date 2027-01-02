@@ -32,7 +32,9 @@
     "muted": "ミュート中",
     "volume": "音量",
     "favorites": "お気に入り",
-    "favoritesEmpty": "局のハートをタップすると、ここに保存されます。"
+    "favoritesEmpty": "局のハートをタップすると、ここに保存されます。",
+    "recent": "最近",
+    "recentEmpty": "再生した局がここに表示されます。"
   },
   "nowPlaying": {
     "openPlayer": "プレーヤーを開く",

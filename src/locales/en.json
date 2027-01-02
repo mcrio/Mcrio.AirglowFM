@@ -32,7 +32,9 @@
     "muted": "Muted",
     "volume": "Volume",
     "favorites": "Favorites",
-    "favoritesEmpty": "Tap the heart on a station to keep it here."
+    "favoritesEmpty": "Tap the heart on a station to keep it here.",
+    "recent": "Recent",
+    "recentEmpty": "Stations you play will show up here."
   },
   "nowPlaying": {
     "openPlayer": "Open player",

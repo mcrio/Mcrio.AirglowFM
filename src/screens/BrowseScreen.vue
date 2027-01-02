@@ -14,12 +14,14 @@ import { pickSurprise } from "../lib/surprise";
 import { type SystemPlace, systemPlace } from "../lib/systemLocale";
 import type { Category, Station } from "../lib/types";
 import { type CategoryEntry, type CategoryTab, type Pick, useBrowseStore } from "../stores/browse";
+import { useLibraryStore } from "../stores/library";
 import { usePlayerStore } from "../stores/player";
 
 /** Search by name plus browse by genre (tag), country and language. Picks in the three tabs combine,
  *  e.g. Jazz + France, and so do the Filters screen's options. */
 defineOptions({ name: "BrowseScreen" });
 const emit = defineEmits<{ navigate: ["player" | "filters"]; open: [Station]; add: [link?: string] }>();
+const library = useLibraryStore();
 const player = usePlayerStore();
 const browse = useBrowseStore();
 const { t } = useI18n();
@@ -443,6 +445,7 @@ onActivated(() => {
           with-favorite
           @play="play"
           @open="emit('open', $event)"
+          @favorite="library.toggleFavorite"
         />
         <button
           v-if="hasMore && results.length > 0 && !error"

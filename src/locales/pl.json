@@ -32,7 +32,9 @@
     "muted": "Wyciszone",
     "volume": "Głośność",
     "favorites": "Ulubione",
-    "favoritesEmpty": "Dotknij serca przy stacji, aby ją tu zachować."
+    "favoritesEmpty": "Dotknij serca przy stacji, aby ją tu zachować.",
+    "recent": "Ostatnie",
+    "recentEmpty": "Odtwarzane stacje pojawią się tutaj."
   },
   "nowPlaying": {
     "openPlayer": "Otwórz odtwarzacz",
