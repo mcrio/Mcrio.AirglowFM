@@ -7,7 +7,8 @@ import AppIcon from "./AppIcon.vue";
 import StationTile from "./StationTile.vue";
 
 // Rows are shrink-0: in a long scrolling list, flex would otherwise squeeze them below 52 px.
-// Pressing the logo or name opens Station details; `withFavorite` adds the heart from the Browse design.
+// Pressing the logo or name opens Station details; `withFavorite` adds the heart from the Browse design
+// (also in the Recent list); what it does is up to the parent, since a station added by URL asks first.
 // `sortable` and `dragging` are for the favorites (FavoritesList): the grip shows only while the row is dragged.
 defineProps<{
   station: Station;
@@ -16,7 +17,7 @@ defineProps<{
   sortable?: boolean;
   dragging?: boolean;
 }>();
-defineEmits<{ play: [Station]; open: [Station] }>();
+defineEmits<{ play: [Station]; open: [Station]; favorite: [Station] }>();
 const library = useLibraryStore();
 const { t } = useI18n();
 </script>
@@ -52,7 +53,7 @@ const { t } = useI18n();
           : t('stationRow.addFavorite', { name: station.name })
       "
       :aria-pressed="library.isFavorite(station.stationuuid)"
-      @click="library.toggleFavorite(station)"
+      @click="$emit('favorite', station)"
     >
       <AppIcon name="heart" :size="18" :filled="library.isFavorite(station.stationuuid)" />
     </button>

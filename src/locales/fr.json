@@ -32,7 +32,9 @@
     "muted": "Muet",
     "volume": "Volume",
     "favorites": "Favoris",
-    "favoritesEmpty": "Touchez le cœur d’une station pour la retrouver ici."
+    "favoritesEmpty": "Touchez le cœur d’une station pour la retrouver ici.",
+    "recent": "Récents",
+    "recentEmpty": "Les stations que vous écoutez s’afficheront ici."
   },
   "nowPlaying": {
     "openPlayer": "Ouvrir le lecteur",

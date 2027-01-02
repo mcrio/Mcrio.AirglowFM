@@ -10,6 +10,8 @@ and the project uses [Semantic Versioning](https://semver.org/). Release notes f
 
 - Opus stations play.
 - Song titles on Ogg stations (Vorbis, Opus and FLAC), which send them inside the stream.
+- Recently played stations: a "Recent" tab next to Favorites on the player lists the last 30 stations
+  you played, the latest on top. The heart on a row saves a station to your favorites.
 - "Surprise me" on Browse plays a random station from what is selected there: the search, genre,
   country, language and filters. With nothing selected it can be any station. Click again for another.
 - Song history: the clock button on the player lists the songs you heard by day, with the artist,

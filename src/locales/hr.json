@@ -32,7 +32,9 @@
     "muted": "Bez zvuka",
     "volume": "Glasnoća",
     "favorites": "Favoriti",
-    "favoritesEmpty": "Dodirni srce kod postaje da je spremiš ovdje."
+    "favoritesEmpty": "Dodirni srce kod postaje da je spremiš ovdje.",
+    "recent": "Nedavno",
+    "recentEmpty": "Postaje koje slušaš pojavit će se ovdje."
   },
   "nowPlaying": {
     "openPlayer": "Otvori player",
